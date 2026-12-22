@@ -1,0 +1,413 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://hands-on-lab.local/schema/lab.schema.json",
+  "title": "Hands-on Lab (labs/<id>/lab.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "subtitle", "version", "capturedAt", "viewport", "sections"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": {
+      "type": "string",
+      "description": "주제 ID. labs/<id>/ 폴더명과 같아야 함. 소문자·숫자·하이픈, '_' 로 시작하면 예시/내부용.",
+      "pattern": "^_?[a-z0-9][a-z0-9-]*$",
+      "maxLength": 48
+    },
+    "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "subtitle": { "type": "string", "maxLength": 160 },
+    "version": { "type": "string", "description": "semver. 스텝/액션 구조가 바뀌면 minor 이상 올릴 것.", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "capturedAt": { "type": "string", "description": "화면을 캡처한 날짜 (YYYY-MM-DD 또는 ISO 8601).", "pattern": "^\\d{4}-\\d{2}-\\d{2}(T[0-9:.+\\-Z]+)?$" },
+    "status": { "enum": ["example", "draft", "published"], "default": "published" },
+    "thumbnail": { "$ref": "#/definitions/imgPath", "description": "포털 카드 썸네일. 생략하면 첫 액션 이미지를 사용." },
+    "kind": {
+      "enum": ["lab", "challenge"],
+      "default": "lab",
+      "description": "lab = 기존 랩(클래스/혼자 체험). challenge = 포인트가 걸린 도전 과제(계정 로그인, 한 번만 포인트). challenge 는 섹션 1개 · points 필수 · 5~30분. docs/challenges.md"
+    },
+    "points": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "description": "challenge 전용(필수). 처음 끝까지 완주했을 때 한 번만 주는 포인트."
+    },
+    "estMinutes": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 30,
+      "description": "challenge 전용(선택). 예상 소요 시간(분). 생략하면 유일한 섹션의 estMinutes 를 써요. 둘 다 있으면 같아야 해요."
+    },
+    "order": { "type": "integer", "minimum": 0, "maximum": 9999, "description": "허브 목록 정렬(작을수록 앞). 생략하면 맨 뒤(id 순)." },
+    "category": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "maxLength": 32,
+      "description": "challenge 전용(필수). 허브·강사 화면에서 챌린지를 묶는 구간 id. 허용 값은 assets/js/shared/challenge-categories.js 한 곳에서 정의하고 validate 가 확인해요: copilot-cowork · code-runtime · studio-agent365 · quiz."
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 20 },
+      "description": "허브 필터/칩용 짧은 태그 (최대 5개, 각 20자 이하)."
+    },
+    "summary": { "type": "string", "maxLength": 140, "description": "카드에 보여 줄 한두 줄 소개." },
+    "game": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rounds"],
+      "description": "challenge 전용(선택). 이미지 클릭스루 대신 플레이어가 iframe 으로 여는 미니게임 챌린지. 한 라운드(문제)를 통과할 때마다 서버 액션 1개(kind 'round')를 보내요. docs/game-challenge.md. `kind: \"exam\"` 이면 iframe 게임이 아니라 시험지 화면(문제 10개를 한 번에 제출·채점)이에요. docs/exam-challenge.md",
+      "if": { "properties": { "kind": { "const": "exam" } }, "required": ["kind"] },
+      "then": { "properties": { "entry": false } },
+      "else": { "required": ["entry"] },
+      "properties": {
+        "kind": { "const": "exam", "description": "exam = 시험지 챌린지(entry 없음, labs/<id>/exam/questions.json 이 문제 글). 생략하면 iframe 게임." },
+        "entry": { "type": "string", "pattern": "^game/[A-Za-z0-9_-][A-Za-z0-9._/-]*\\.html$", "maxLength": 80, "description": "lab.json 기준 상대 경로. game/ 아래 HTML 한 파일." },
+        "rounds": { "type": "integer", "minimum": 1, "maximum": 50, "description": "라운드(문제) 수 = 서버 액션 수. 모든 액션이 kind 'round' 이고 개수가 같아야 해요." },
+        "minSecondsPerRound": { "type": "number", "minimum": 0, "maximum": 60, "description": "라운드 사이 최소 시간(초). 서버의 속도 하한(too_fast)을 이 값으로 올려요: (rounds − 1) × 값 보다 빨리 끝내면 포인트가 안 나가요. 서버 설정이 속도 하한을 끄면(0) 이 값도 꺼져요." },
+        "maxSecondsPerRound": { "type": "integer", "minimum": 3, "maximum": 120, "description": "문제 하나의 제한 시간(초, 선택). 없으면 시간 제한이 없어요. 서버가 라운드 시작 시각(POST /game/round 티켓)부터 이 값 + 4초 여유를 넘어 도착한 판정을 시간 초과 오답으로 처리해요(정답이어도 오답). 게임은 라운드 카운트다운을 시작할 때 호스트 메시지 `round` 를 보내야 해요. docs/game-challenge.md" },
+        "lives": { "type": "integer", "minimum": 1, "maximum": 5, "description": "목숨(선택). 한 판에서 오답(시간 초과 포함)을 이 개수째 틀릴 때까지 견뎌요: 서버가 앞의 (lives − 1)번 오답은 정답·해설을 알려 주고 다음 문제로 이어 가고, lives 번째 오답에서 판을 끝내요(1번부터 다시). 없거나 1 이면 첫 오답에서 끝나요(옛 규칙). 점수는 이번 판에서 맞힌 문제 수예요. 게임 화면의 ♥ 개수와 같아야 해요. docs/game-challenge.md" },
+        "tip": { "type": "string", "maxLength": 200, "description": "게임 화면 아래에 보여 줄 한 줄 안내(생략하면 4개 선로 러너용 기본 문구)." }
+      }
+    },
+    "prerequisites": {
+      "type": "array",
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": { "$ref": "#/definitions/labId" },
+      "description": "예약 필드(선행 챌린지 id). 아직 강제하지 않아요 — 검증기는 받아들이되 경고해요."
+    },
+    "viewport": {
+      "type": "object",
+      "description": "모든 캡처 이미지의 픽셀 크기. 모든 box 좌표는 이 좌표계(캡처 픽셀)를 사용.",
+      "additionalProperties": false,
+      "required": ["w", "h"],
+      "properties": {
+        "w": { "type": "integer", "minimum": 320, "maximum": 7680 },
+        "h": { "type": "integer", "minimum": 240, "maximum": 4320 }
+      }
+    },
+    "sections": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/section" } },
+    "meta": { "type": "object", "description": "도구용 자유 메타데이터 (플레이어는 무시)." }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "challenge" } }, "required": ["kind"] },
+      "then": { "required": ["points"], "properties": { "points": true } },
+      "else": { "properties": { "points": false, "estMinutes": false, "game": false, "category": false } }
+    }
+  ],
+  "definitions": {
+    "labId": { "type": "string", "pattern": "^_?[a-z0-9][a-z0-9-]*$", "maxLength": 48 },
+    "token": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$", "maxLength": 64 },
+    "imgPath": {
+      "type": "string",
+      "description": "lab.json 기준 상대 경로. shots/ 바로 아래 파일만 허용.",
+      "pattern": "^shots/[A-Za-z0-9_-][A-Za-z0-9._-]*\\.(png|webp|jpe?g)$"
+    },
+    "pngPath": {
+      "type": "string",
+      "description": "lab.json 기준 상대 경로. shots/ 바로 아래 PNG 파일만 허용 (크기 검사를 위해 PNG 고정).",
+      "pattern": "^shots/[A-Za-z0-9_-][A-Za-z0-9._-]*\\.png$"
+    },
+    "box": {
+      "type": "array",
+      "description": "[x, y, w, h] — 캡처 픽셀 좌표, 좌상단 기준. (action 에 scroll 이 있으면 click 의 box 는 스크롤 이미지의 콘텐츠 좌표 — docs/lab-contract.md '스크롤 캡처')",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "type": "number", "minimum": 0 }
+    },
+    "intBox": {
+      "type": "array",
+      "description": "[x, y, w, h] 정수 캡처 픽셀. 스크롤 창은 이미지를 잘라 붙이므로 정수만 허용.",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "type": "integer", "minimum": 0 }
+    },
+    "scrollRegion": {
+      "type": "object",
+      "description": "액션 화면 안의 스크롤 영역. box = 캡처 viewport 안의 스크롤 창, img = 그 영역 전체 내용을 이어 붙인 긴 PNG (너비 == box 너비, 높이 == contentHeight). 창 밖은 액션 img(고정 프레임) 그대로.",
+      "additionalProperties": false,
+      "required": ["box", "img", "contentHeight"],
+      "properties": {
+        "box": { "$ref": "#/definitions/intBox", "description": "viewport 좌표의 스크롤 창 [x, y, w, h]. w, h ≥ 64." },
+        "img": { "$ref": "#/definitions/pngPath", "description": "긴 콘텐츠 이미지. 같은 영역을 쓰는 여러 액션이 한 파일을 공유할 수 있어요." },
+        "contentHeight": { "type": "integer", "minimum": 64, "maximum": 6000, "description": "img 의 높이(px). box 높이 이상, 최대 6000." },
+        "startAt": { "type": "integer", "minimum": 0, "description": "처음 보이는 스크롤 위치(px, 콘텐츠 위에서부터). 기본 0. 0 ≤ startAt ≤ contentHeight − box.h." },
+        "meta": { "type": "object", "description": "캡처 도구용 자유 메타데이터 (프레임 수, 이음새 위치 등). 플레이어는 무시." }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "summary", "estMinutes", "steps"],
+      "properties": {
+        "id": { "$ref": "#/definitions/token", "description": "예: '1-1'. 강사의 게이트(섹션 열기) 키로 쓰임." },
+        "title": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "summary": { "type": "string", "maxLength": 200 },
+        "estMinutes": { "type": "integer", "minimum": 1, "maximum": 240 },
+        "intro": { "$ref": "#/definitions/intro" },
+        "steps": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/step" } }
+      }
+    },
+    "intro": {
+      "type": "object",
+      "description": "섹션 시작 설명 화면. 학습자가 섹션에 처음 들어갈 때 첫 스텝 전에 한 번 보여 줘요(\"시작하기\"를 눌러 들어감, 서버 액션 아님). 목차에서 다시 볼 수 있어요.",
+      "additionalProperties": false,
+      "required": ["title", "blocks"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 60, "description": "큰 제목. 한 화면 한 메시지." },
+        "lead": { "type": "string", "maxLength": 140, "description": "제목 아래 한 줄 요약 (html 일부 허용)." },
+        "blocks": { "type": "array", "minItems": 1, "maxItems": 6, "items": { "$ref": "#/definitions/introBlock" } },
+        "startLabel": { "type": "string", "minLength": 1, "maxLength": 20, "description": "하단 큰 버튼 글자. 기본 \"시작하기\"." }
+      }
+    },
+    "popup": {
+      "type": "object",
+      "description": "액션 직후 팝업(알림 카드). 한 가지 메시지를 큰 카드로 보여 주고 확인 버튼을 눌러야 닫혀요. 가이드의 \"설명 다시 보기\" 로 언제든 다시 열 수 있어요. 입력해서 따라 하는 copy 블록은 못 써요.",
+      "additionalProperties": false,
+      "required": ["title", "blocks"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 60, "description": "큰 제목." },
+        "lead": { "type": "string", "maxLength": 140, "description": "제목 아래 한 줄 요약 (html 일부 허용)." },
+        "blocks": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "$ref": "#/definitions/introBlock" } },
+        "confirmLabel": { "type": "string", "minLength": 1, "maxLength": 20, "description": "하단 큰 버튼 글자. 기본 \"알겠어요\"." }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "url", "body", "actions"],
+      "properties": {
+        "id": { "$ref": "#/definitions/token", "description": "lab 전체에서 유일. 예: '1-1-03'." },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "url": { "type": "string", "description": "브라우저 프레임 주소창에 보여줄 문자열 (실제 이동 아님).", "maxLength": 200 },
+        "body": { "type": "array", "items": { "$ref": "#/definitions/block" } },
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "description": "순서대로 모두 수행해야 다음 스텝으로 넘어감.",
+          "items": { "$ref": "#/definitions/action" }
+        }
+      }
+    },
+    "iconName": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "플레이어 아이콘 이름(assets/js/shared/icons.js). 모르는 이름은 `npm run validate` 가 알려 줘요." },
+    "block": {
+      "description": "step.body 에서 쓰는 모든 블록.",
+      "oneOf": [
+        { "$ref": "#/definitions/blockP" },
+        { "$ref": "#/definitions/blockUl" },
+        { "$ref": "#/definitions/blockNote" },
+        { "$ref": "#/definitions/blockCopy" },
+        { "$ref": "#/definitions/blockCompare" },
+        { "$ref": "#/definitions/blockCards" },
+        { "$ref": "#/definitions/blockFlow" }
+      ]
+    },
+    "introBlock": {
+      "description": "intro.blocks 에서 쓰는 블록. 입력해서 따라 하는 copy 는 스텝 안에서만 써요.",
+      "oneOf": [
+        { "$ref": "#/definitions/blockP" },
+        { "$ref": "#/definitions/blockUl" },
+        { "$ref": "#/definitions/blockNote" },
+        { "$ref": "#/definitions/blockCompare" },
+        { "$ref": "#/definitions/blockCards" },
+        { "$ref": "#/definitions/blockFlow" }
+      ]
+    },
+    "blockP": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["t", "html"],
+      "properties": { "t": { "const": "p" }, "html": { "type": "string", "minLength": 1 } }
+    },
+    "blockUl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["t", "items"],
+      "properties": {
+        "t": { "const": "ul" },
+        "items": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "blockNote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["t", "tone", "html"],
+      "properties": {
+        "t": { "const": "note" },
+        "tone": { "enum": ["info", "warn", "tip"] },
+        "html": { "type": "string", "minLength": 1 }
+      }
+    },
+    "blockCopy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["t", "label", "text"],
+      "properties": {
+        "t": { "const": "copy" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "text": { "type": "string", "minLength": 1 }
+      }
+    },
+    "blockCompare": {
+      "type": "object",
+      "description": "2~3열 비교 카드 (예: Chat 과 Cowork). 좁은 화면에서는 세로로 쌓여요. 한 열의 picked 는 \"이 실습에서 사용\" 표시(색에만 의존하지 않고 글자 배지 + 체크 아이콘).",
+      "additionalProperties": false,
+      "required": ["t", "columns"],
+      "properties": {
+        "t": { "const": "compare" },
+        "title": { "type": "string", "maxLength": 60 },
+        "columns": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "points"],
+            "properties": {
+              "label": { "type": "string", "minLength": 1, "maxLength": 30 },
+              "tag": { "type": "string", "minLength": 1, "maxLength": 24, "description": "라벨 위 작은 글자. 예: \"대화형\"." },
+              "icon": { "$ref": "#/definitions/iconName" },
+              "points": { "type": "array", "minItems": 1, "maxItems": 6, "items": { "type": "string", "minLength": 1, "maxLength": 90 } },
+              "bestFor": { "type": "string", "minLength": 1, "maxLength": 90, "description": "\"이럴 때 좋아요\" 한 줄." },
+              "picked": { "type": "boolean", "description": "이 실습에서 쓰는 쪽. 한 블록에 최대 1개." }
+            }
+          }
+        },
+        "note": { "type": "string", "maxLength": 160, "description": "표 아래 한 줄 설명 (html 일부 허용)." }
+      }
+    },
+    "blockCards": {
+      "type": "object",
+      "description": "아이콘 + 제목 + 짧은 설명 카드 1~6장. 넓은 화면에서는 2~3열, 좁은 화면에서는 세로.",
+      "additionalProperties": false,
+      "required": ["t", "items"],
+      "properties": {
+        "t": { "const": "cards" },
+        "title": { "type": "string", "maxLength": 60 },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "text"],
+            "properties": {
+              "icon": { "$ref": "#/definitions/iconName" },
+              "title": { "type": "string", "minLength": 1, "maxLength": 30 },
+              "text": { "type": "string", "minLength": 1, "maxLength": 110 }
+            }
+          }
+        }
+      }
+    },
+    "blockFlow": {
+      "type": "object",
+      "description": "가로 흐름 도식 2~5칸 (예: 나 → Copilot → 앱 → Microsoft 가 운영). 좁은 화면에서는 세로 흐름.",
+      "additionalProperties": false,
+      "required": ["t", "items"],
+      "properties": {
+        "t": { "const": "flow" },
+        "title": { "type": "string", "maxLength": 60 },
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title"],
+            "properties": {
+              "icon": { "$ref": "#/definitions/iconName" },
+              "title": { "type": "string", "minLength": 1, "maxLength": 24 },
+              "text": { "type": "string", "minLength": 1, "maxLength": 60 }
+            }
+          }
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "label", "hint"],
+      "properties": {
+        "id": { "$ref": "#/definitions/token", "description": "선택. 생략 시 '<stepId>.<index+1>' 로 간주. lab 전체에서 유일." },
+        "kind": { "enum": ["click", "input", "filepick", "folderpick", "scroll", "round"], "description": "round = 게임 챌린지의 라운드 1개(화면 없음, lab.game 이 있을 때만). 나머지는 모두 img 가 필요해요." },
+        "img": { "$ref": "#/definitions/imgPath", "description": "이 액션을 수행하는 시점의 실제 캡처 화면. filepick/folderpick 은 실제 OS 대화상자 캡처. scroll 이 있으면 스크롤 창 바깥의 고정 프레임. kind 'round' 에서는 쓰지 않아요." },
+        "box": { "$ref": "#/definitions/box", "description": "click: 눌러야 할 영역 (scroll 이 있으면 스크롤 이미지의 콘텐츠 좌표) / input: 입력칸 / filepick·folderpick: 대화상자에서 대상 항목 행. kind 'scroll' 에서는 쓰지 않아요(scroll.box 가 창)." },
+        "scroll": { "$ref": "#/definitions/scrollRegion", "description": "click 은 선택, kind 'scroll' 은 필수. 이 액션 화면 안의 스크롤 영역(액션당 최대 1개)." },
+        "reveal": { "$ref": "#/definitions/box", "description": "kind 'scroll' 전용(필수). 스크롤 이미지의 콘텐츠 좌표 [x, y, w, h] — 이 영역이 창 안에 완전히 보이면 액션 성공." },
+        "tolerancePx": { "type": "integer", "minimum": 0, "maximum": 64, "description": "kind 'scroll' 전용. reveal 이 창 위/아래로 이만큼까지 잘려도 성공으로 인정(기본 0)." },
+        "label": { "type": "string", "minLength": 1, "maxLength": 60, "description": "핫스팟 툴팁/접근성 이름. 예: '새 프로젝트 만들기 버튼'. scroll 이 있으면 스크롤 영역(role=region)의 aria-label 로도 쓰여요." },
+        "hint": { "type": "string", "minLength": 1, "maxLength": 240, "description": "힌트 버튼을 눌렀을 때만 보이는 안내. 정답을 대신 수행해 주지는 않음." },
+        "popup": { "$ref": "#/definitions/popup", "description": "이 액션이 성공 처리된 직후(수업 모드는 서버가 받아들인 직후) 화면 위에 알림 카드로 띄우는 설명. 닫아야 다음 액션으로 진행해요. 서버 액션이 아니고 진행도/오답/매니페스트에 영향 없음." },
+        "value": { "type": "string", "description": "input 전용. 기대하는 입력 텍스트. 생략하면 비어 있지 않은 아무 텍스트." },
+        "match": { "enum": ["exact", "contains", "normalized"], "description": "input 전용. 기본 'normalized' (NFC·앞뒤 공백 제거·연속 공백 1칸·대소문자 무시)." },
+        "wait": {
+          "type": "object",
+          "description": "액션 성공 직후 다음 화면 전에 보여 주는 로딩/생성 중 프레임 (클릭 불가).",
+          "additionalProperties": false,
+          "required": ["img", "ms"],
+          "properties": {
+            "img": { "$ref": "#/definitions/imgPath" },
+            "ms": { "type": "integer", "minimum": 200, "maximum": 60000 },
+            "label": { "type": "string", "maxLength": 80, "description": "예: 'Copilot이 대시보드를 만드는 중…'" }
+          }
+        },
+        "choices": {
+          "type": "object",
+          "description": "filepick/folderpick 전용. 대화상자에서 대상을 고르고 확인 버튼을 누르는 흐름.",
+          "additionalProperties": false,
+          "required": ["target", "confirm"],
+          "properties": {
+            "target": { "type": "string", "minLength": 1, "description": "골라야 하는 파일명/폴더 경로 (화면 안내·검증용 텍스트)." },
+            "selectedImg": { "$ref": "#/definitions/imgPath", "description": "대상을 선택한 뒤의 실제 대화상자 캡처. 생략하면 img 를 그대로 사용." },
+            "confirm": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["box"],
+              "properties": {
+                "box": { "$ref": "#/definitions/box", "description": "selectedImg(없으면 img) 위의 확인 버튼 ('열기' / '폴더 선택')." },
+                "label": { "type": "string", "maxLength": 40 }
+              }
+            },
+            "decoys": {
+              "type": "array",
+              "description": "눌러도 틀린 것으로 처리되는 다른 항목들 (img 기준 좌표).",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["box"],
+                "properties": { "box": { "$ref": "#/definitions/box" }, "label": { "type": "string", "maxLength": 60 } }
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "click" } }, "required": ["kind"] },
+          "then": { "required": ["img", "box"], "properties": { "img": true, "box": true, "value": false, "match": false, "choices": false, "reveal": false, "tolerancePx": false } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "input" } }, "required": ["kind"] },
+          "then": { "required": ["img", "box"], "properties": { "img": true, "box": true, "choices": false, "scroll": false, "reveal": false, "tolerancePx": false } }
+        },
+        {
+          "if": { "properties": { "kind": { "enum": ["filepick", "folderpick"] } }, "required": ["kind"] },
+          "then": { "required": ["img", "box", "choices"], "properties": { "img": true, "box": true, "choices": true, "value": false, "match": false, "scroll": false, "reveal": false, "tolerancePx": false } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "scroll" } }, "required": ["kind"] },
+          "then": { "required": ["img", "scroll", "reveal"], "properties": { "img": true, "scroll": true, "reveal": true, "box": false, "value": false, "match": false, "choices": false } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "round" } }, "required": ["kind"] },
+          "then": { "properties": { "img": false, "box": false, "scroll": false, "reveal": false, "tolerancePx": false, "value": false, "match": false, "choices": false, "wait": false, "popup": false } }
+        }
+      ]
+    }
+  }
+}

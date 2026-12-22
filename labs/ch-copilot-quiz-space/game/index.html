@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>오락실 전투기 퀴즈 — 이 설명은 무엇일까요?</title>
+  <link rel="stylesheet" href="../../../assets/css/tokens.css" />
+  <link rel="stylesheet" href="space.css" />
+  <script>
+    /* If the game files cannot be loaded (offline, blocked, cut connection) say so in plain words instead of leaving the loading card up. */
+    (function () {
+      var shown = false;
+      function loadFailed() {
+        if (shown || window.__spaceReady) return;
+        shown = true;
+        var text = document.getElementById('loader-text');
+        var offline = navigator.onLine === false;
+        if (text) text.textContent = offline ? '인터넷에 연결돼 있지 않아요. 연결을 확인한 뒤 다시 시도해 주세요.' : '연결이 불안정해서 게임 파일을 다 받지 못했어요. 잠시 뒤에 다시 시도해 주세요.';
+        var spinner = document.querySelector('#loader-overlay .loader-spinner');
+        if (spinner) spinner.remove();
+        var button = document.getElementById('loader-retry');
+        if (button) button.hidden = false;
+        try {
+          window.parent.postMessage({ hl: 'game', v: 2, type: 'error', code: 'assets', message: text ? text.textContent : '' }, location.origin === 'null' ? '*' : location.origin);
+        } catch (e) {}
+      }
+      window.addEventListener('error', function (event) {
+        var target = event.target;
+        if (target && target.tagName === 'SCRIPT') loadFailed();
+      }, true);
+      setTimeout(loadFailed, 12000);
+    })();
+  </script>
+  <script src="questions.js"></script>
+</head>
+<body>
+  <div id="app" class="space" data-phase="loading">
+    <div id="arcade" class="arcade">
+      <canvas id="screen" class="arcade__screen" aria-hidden="true"></canvas>
+      <div id="packs" class="packs" role="group" aria-label="힐팩 다섯 개"></div>
+
+      <section id="quiz-card" class="quiz" data-mode="off" data-urgent="0" aria-live="polite">
+        <div class="quiz__head">
+          <p class="quiz__kicker" id="quiz-kicker">알맞은 이름의 힐팩을 먹으세요</p>
+          <p class="quiz__time" id="quiz-time" role="timer" aria-live="off"><b>12</b>초</p>
+        </div>
+        <p class="quiz__text" id="quiz-text"></p>
+        <div class="quiz__bar" aria-hidden="true"><i id="quiz-bar"></i></div>
+        <p class="quiz__streak" id="quiz-streak"></p>
+      </section>
+
+      <div class="tools" role="toolbar" aria-label="게임 도구">
+        <button type="button" class="icon-btn" id="btn-help" aria-label="다섯 가지 뜻풀이 보기" title="뜻풀이 보기">?</button>
+        <button type="button" class="icon-btn" id="btn-mute" aria-label="소리 끄기" aria-pressed="false" title="소리 켜기/끄기">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="ico-speaker" d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="ico-wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="ico-off" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-pause" aria-label="잠깐 멈추기" title="잠깐 멈추기 (P)">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <button type="button" class="bomb-btn" id="btn-bomb" aria-label="폭탄 쓰기 (스페이스 키)" title="폭탄 B (스페이스 키)"></button>
+
+      <p id="note" class="note" role="status" aria-live="polite" hidden></p>
+      <p class="sr-only" id="sr-status" role="status">문제 <span id="hud-n">1</span> / <span id="hud-total">10</span> · 체력 <span id="hud-hp">100</span></p>
+    </div>
+
+    <div id="cover" class="cover" aria-hidden="true">
+      <div class="cover__side cover__side--left">
+        <p class="cover__kicker">챌린지 14 · COPILOT 오락실 전투기</p>
+        <p class="cover__title">이 설명은<br /><b>무엇일까요?</b></p>
+        <p class="cover__sub">5초마다 떨어지는 힐팩 중<br />알맞은 이름을 먹어요</p>
+      </div>
+      <ul class="cover__side cover__side--right cover__names">
+        <li style="--tone: #4f74ff">Copilot</li>
+        <li style="--tone: #12a58f">Code</li>
+        <li style="--tone: #e07a14">Cowork</li>
+        <li style="--tone: #e0307a">Autopilot</li>
+        <li style="--tone: #8a5cff">Copilot Studio</li>
+      </ul>
+    </div>
+
+    <!-- start -->
+    <div id="overlay-start" class="overlay visible" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="modal">
+        <p class="badge-top">COPILOT 오락실 전투기</p>
+        <h1 class="game-title" id="start-title">이 설명은 무엇일까요?</h1>
+        <p class="subtitle">전투기를 움직이며 적기를 쏘고 운석을 피해요. 5초마다 문제가 나와요. 알맞은 이름의 힐팩을 먹으면 체력이 차고, 틀린 힐팩을 먹으면 전투기가 터져요. <span data-rounds>10</span>문제를 처음부터 끝까지 모두 맞히면 완주예요.</p>
+        <ol class="how">
+          <li>방향키 또는 W A S D 로 움직여요. 마우스를 움직이면 전투기가 따라와요. 미사일은 저절로 나가요.</li>
+          <li>운석은 피하고 적기는 쏴서 떨어뜨려요. 체력이 0이 되면 끝나요. 폭탄 B 는 스페이스 키예요.</li>
+          <li>문제가 나오면 <span data-seconds>12</span>초 안에 알맞은 힐팩으로 날아가 먹어요. 시간이 지나면 틀린 거예요. 문제가 나온 동안에는 멈출 수 없고, 다른 탭으로 옮겨도 시간은 가요.</li>
+        </ol>
+        <p class="legend-title">다섯 가지 한눈에 보기</p>
+        <ul class="legend" id="legend-start"></ul>
+        <p class="basis">기준: Microsoft Learn 공식 문서 (2026년 11월). Code · Autopilot 은 아직 미리 보기라서 이름과 기능이 바뀔 수 있어요.</p>
+        <div class="btn-row"><button type="button" class="btn-primary" id="btn-start">시작하기</button></div>
+      </div>
+    </div>
+
+    <!-- pause / meanings -->
+    <div id="overlay-pause" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal">
+        <h2 class="card-title" id="pause-title">잠깐 멈췄어요</h2>
+        <p class="subtitle" id="pause-sub">전투 시간이 멈춰 있어요. 문제가 나오면 멈출 수 없고 시간이 계속 가요.</p>
+        <p class="legend-title">다섯 가지 한눈에 보기</p>
+        <ul class="legend" id="legend-pause"></ul>
+        <div class="btn-row"><button type="button" class="btn-primary" id="btn-resume">계속하기</button></div>
+      </div>
+    </div>
+
+    <!-- the plane exploded: wrong heal pack, the time ran out or no health left -->
+    <div id="overlay-gameover" class="overlay" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="modal">
+        <h2 class="card-title card-title--miss" id="gameover-title">전투기가 터졌어요</h2>
+        <p class="subtitle" id="gameover-sub"></p>
+        <p class="hl-best" id="gameover-best" role="status" hidden></p>
+        <section class="answer-box" id="gameover-answer-box" aria-labelledby="gameover-answer-label">
+          <p class="answer-box__label" id="gameover-answer-label">정답</p>
+          <p class="answer-box__name"><span class="chip chip--tone" id="gameover-answer-chip"></span></p>
+          <p class="explain" id="gameover-explain"></p>
+        </section>
+        <section class="picked-box" id="gameover-picked-box" aria-labelledby="gameover-picked-label">
+          <p class="picked-box__label" id="gameover-picked-label">내가 먹은 힐팩</p>
+          <p class="picked" id="gameover-picked"></p>
+        </section>
+        <p class="basis" id="gameover-note">다시 도전하면 처음부터 시작해요. 문제 <span data-bank>30</span>개 중 <span data-rounds>10</span>개가 무작위로 나와서, 다음 도전은 다른 문제가 나올 수 있어요.</p>
+        <div class="btn-row"><button type="button" class="btn-primary" id="btn-retry">다시 도전하기</button></div>
+      </div>
+    </div>
+
+    <!-- all questions right -->
+    <div id="overlay-victory" class="overlay" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+      <div class="modal">
+        <h2 class="card-title card-title--win" id="victory-title">완주! <span data-rounds>10</span>문제를 모두 맞혔어요</h2>
+        <p class="subtitle">이번에 나온 문제의 정답과 해설이에요. 결과는 게임 위쪽 띠에서 확인해요.</p>
+        <p class="hl-best" id="victory-best" role="status" hidden></p>
+        <ul class="review-list" id="victory-review"></ul>
+        <div class="btn-row"><button type="button" class="btn-primary" id="btn-play-again">다시 도전하기</button></div>
+      </div>
+    </div>
+
+    <div id="fatal" class="hl-fatal" role="alertdialog" aria-modal="true" aria-labelledby="fatal-title">
+      <div class="hl-fatal__card"><h2 id="fatal-title"></h2><p id="fatal-text"></p><button type="button" class="hl-fatal__btn" id="fatal-btn">다시 시작하기</button></div>
+    </div>
+
+    <div id="loader-overlay" class="loader" role="status" aria-live="polite">
+      <div class="loader-spinner" aria-hidden="true"></div>
+      <p class="loader-text" id="loader-text">게임을 불러오는 중이에요…</p>
+      <button type="button" class="hl-fatal__btn" id="loader-retry" hidden>다시 시도</button>
+    </div>
+  </div>
+
+  <script src="bridge.js"></script>
+  <script src="sprites.js"></script>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+  <script>
+    document.getElementById('loader-retry').addEventListener('click', function () { location.reload(); });
+  </script>
+</body>
+</html>

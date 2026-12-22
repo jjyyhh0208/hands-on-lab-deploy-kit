@@ -1,0 +1,89 @@
+{
+  "$schema": "../../../../schema/lab.schema.json",
+  "id": "e2e-scroll",
+  "title": "E2E 합성 랩 (스크롤 캡처)",
+  "subtitle": "스크롤 영역 계약 테스트용 합성 랩이에요. 게시되는 랩이 아니에요.",
+  "version": "1.0.0",
+  "capturedAt": "2026-11-25",
+  "status": "example",
+  "thumbnail": "shots/base-a.png",
+  "viewport": { "w": 1280, "h": 720 },
+  "sections": [
+    {
+      "id": "1-1",
+      "title": "긴 목록 스크롤",
+      "summary": "스크롤 창 안에서 끝까지 내려가고, 가운데 항목을 누르고, 다시 위로 올라와요.",
+      "estMinutes": 3,
+      "steps": [
+        {
+          "id": "1-1-01",
+          "title": "끝까지 내려가서 버튼 누르기",
+          "url": "e2e.test/feed",
+          "body": [{ "t": "p", "html": "목록을 <b>맨 아래</b>까지 내린 뒤 초록 버튼을 눌러요." }],
+          "actions": [
+            {
+              "id": "scroll-end",
+              "kind": "scroll",
+              "img": "shots/base-a.png",
+              "label": "긴 목록",
+              "hint": "마우스 휠이나 스크롤바로 맨 아래 초록색 줄이 보일 때까지 내려요.",
+              "scroll": { "box": [240, 120, 800, 480], "img": "shots/feed-2400.png", "contentHeight": 2400 },
+              "reveal": [120, 2220, 680, 120]
+            },
+            {
+              "id": "press-end",
+              "kind": "click",
+              "img": "shots/base-a.png",
+              "box": [300, 2250, 200, 60],
+              "label": "초록 버튼",
+              "hint": "방금 내려온 줄 가운데에 있는 초록색 버튼이에요.",
+              "scroll": { "box": [240, 120, 800, 480], "img": "shots/feed-2400.png", "contentHeight": 2400 },
+              "popup": { "title": "맨 아래까지 왔어요", "lead": "긴 화면은 이렇게 스크롤해서 찾아요.", "blocks": [{ "t": "p", "html": "다음은 <b>가운데</b> 항목이에요." }] }
+            }
+          ]
+        },
+        {
+          "id": "1-1-02",
+          "title": "가운데 파란 항목 누르기",
+          "url": "e2e.test/feed",
+          "body": [{ "t": "p", "html": "처음에는 보이지 않아요. <b>스크롤</b>해서 파란 줄을 찾아 눌러요." }],
+          "actions": [
+            {
+              "id": "press-blue",
+              "kind": "click",
+              "img": "shots/base-a.png",
+              "box": [40, 1500, 720, 100],
+              "label": "파란 항목",
+              "hint": "1500 눈금 바로 아래 파란 줄이에요. 아래로 스크롤하세요.",
+              "scroll": { "box": [240, 120, 800, 480], "img": "shots/feed-2400.png", "contentHeight": 2400 }
+            }
+          ]
+        },
+        {
+          "id": "1-1-03",
+          "title": "맨 위 TOP 줄 찾기",
+          "url": "e2e.test/feed",
+          "body": [{ "t": "p", "html": "이번에는 <b>위로</b> 스크롤해요. 시작 위치가 맨 아래예요." }],
+          "actions": [
+            {
+              "id": "scroll-top",
+              "kind": "scroll",
+              "img": "shots/base-a.png",
+              "label": "긴 목록",
+              "hint": "위로 스크롤해서 주황색 TOP 줄이 보이게 해요.",
+              "scroll": { "box": [240, 120, 800, 480], "img": "shots/feed-2400.png", "contentHeight": 2400, "startAt": 1920 },
+              "reveal": [120, 120, 680, 100]
+            }
+          ]
+        },
+        {
+          "id": "1-1-04",
+          "title": "끝내기",
+          "url": "e2e.test/done",
+          "body": [{ "t": "p", "html": "스크롤이 없는 평범한 클릭이에요." }],
+          "actions": [{ "id": "finish", "kind": "click", "img": "shots/base-b.png", "box": [1040, 90, 160, 52], "label": "완료 버튼", "hint": "오른쪽 위 파란 버튼이에요." }]
+        }
+      ]
+    }
+  ]
+}

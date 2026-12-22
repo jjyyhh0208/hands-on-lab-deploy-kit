@@ -1,0 +1,22 @@
+{
+  "_comment": "복사해서 deploy.local.json 으로 저장하세요 (gitignore 됨). `_` 로 시작하는 항목은 설명이라 스크립트가 무시해요. 모든 항목은 같은 뜻의 HOL_* 환경 변수로도 줄 수 있어요(목록: docs/configuration.md). 비밀 값은 넣지 마세요 — 강사 키/토큰 비밀은 배포 스크립트가 만들어 Function App 앱 설정에만 저장해요(Key Vault 는 쓰지 않아요).",
+  "_subscription": "【여기에 입력】 구독 이름 또는 ID (HOL_SUBSCRIPTION) — 예: My Subscription — 확인 방법: az account list -o table (현재 az 구독을 그대로 쓰려면 \"\" 로 비워요)",
+  "subscription": "<구독 이름 또는 ID>",
+  "_resourceGroup": "【여기에 입력】 리소스 그룹 이름, 필수 (HOL_RESOURCE_GROUP) — 예: rg-hands-on-lab — 확인 방법: az group list -o table (없으면 provision.ps1 이 만들어요)",
+  "resourceGroup": "<리소스 그룹 이름>",
+  "_location": "기본값 koreacentral (HOL_LOCATION) — Flex Consumption 을 지원하는 리전이면 바꿔도 돼요 — 확인 방법: az functionapp list-flexconsumption-locations -o table",
+  "location": "koreacentral",
+  "_baseName": "기본값 handson (HOL_BASE_NAME) — 리소스 이름 앞부분, 소문자·숫자·하이픈 3~20자. 뒤에 해시가 붙어서 이름이 겹치지 않아요 — 예: myhandson",
+  "baseName": "handson",
+  "_staticSiteLocation": "기본값 eastasia (HOL_SWA_LOCATION) — Static Web Apps Free 가 지원하는 리전: westus2, centralus, eastus2, westeurope, eastasia",
+  "staticSiteLocation": "eastasia",
+  "_deployStaticSite": "기본값 true (HOL_DEPLOY_STATIC_SITE=true|false) — false 면 정적 사이트(Static Web Apps)를 만들지 않아요(사이트를 GitHub Pages 등 다른 곳에 올릴 때)",
+  "deployStaticSite": true,
+  "_extraOrigins": "(선택) 추가 CORS 오리진 (HOL_EXTRA_ORIGINS), 쉼표 구분, 스킴+호스트만 — 예: https://lab.example.com — Static Web Apps 주소는 자동으로 들어가요",
+  "extraOrigins": "",
+  "_shotsMaxAgeSec": "기본값 3600 — 랩 스크린샷 브라우저 캐시 시간(초)",
+  "shotsMaxAgeSec": 3600,
+  "_adminKeyMinLength": "기본값 12 (HOL_ADMIN_KEY_MIN_LENGTH, 8~64) — 서버가 받아 주는 강사 키 최소 길이. 낮추면 무차별 대입에 약해져요",
+  "adminKeyMinLength": 12,
+  "_entra": "(선택) 로그인(Entra) 값을 이 파일에서 정하려면 \"entra\": { \"enabled\": true, \"tenantId\": \"...\", \"authorityHost\": \"...ciamlogin.com\", \"spaClientId\": \"...\", \"apiClientId\": \"...\" } 항목을 추가하세요. 안 쓰면 tools/deploy/entra.config.json 의 값을 써요(자세한 설명: docs/configuration.md)"
+}

@@ -1,0 +1,124 @@
+name: Deploy API
+
+# Builds, tests and deploys the Azure Functions API in /api (Flex Consumption) using OIDC — no stored Azure secrets.
+# 필요한 GitHub 설정은 docs/deploy.md 의 "5. GitHub Actions 배포 설정" 참고. 값이 없으면 deploy job 은 Azure 배포를 건너뛰고 성공해요.
+# 【여기에 입력】 저장소 Variables (Settings → Secrets and variables → Actions → Variables, 또는 production Environment). 비밀이 아니라 Variables 예요:
+#   AZURE_CLIENT_ID         OIDC 로그인용 앱 등록(페더레이션 자격 증명)의 클라이언트 ID — 예: 11111111-2222-3333-4444-555555555555 — 확인 방법: az ad app list --display-name <앱 이름> --query "[].appId" -o tsv
+#   AZURE_TENANT_ID         Azure 구독이 속한 Entra 테넌트 ID — 확인 방법: az account show --query tenantId -o tsv
+#   AZURE_SUBSCRIPTION_ID   구독 ID — 확인 방법: az account show --query id -o tsv
+#   AZURE_FUNCTIONAPP_NAME  Function App 이름 — 예: <baseName>-<해시 6자> — 확인 방법: az deployment group show -g <리소스 그룹> -n main --query properties.outputs.functionAppName.value -o tsv
+#   API_BASE_URL (선택)      배포 뒤 헬스체크용 API 주소 — 예: https://<앱 이름>.azurewebsites.net — 확인 방법: 위 명령의 outputs.apiBaseUrl.value
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'api/**'
+      - 'labs/index.json'
+      - '.github/workflows/deploy-api.yml'
+  pull_request:
+    paths:
+      - 'api/**'
+      - 'labs/index.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-api-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: '22'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+  build:
+    if: github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - name: Build (copies labs/index.json into api/data, compiles TypeScript)
+        working-directory: api
+        run: |
+          npm ci
+          npm run build
+          npm prune --omit=dev
+      - name: Assemble deployment package
+        run: |
+          mkdir -p package
+          cp -r api/dist api/data api/node_modules api/host.json api/package.json package/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: api-package
+          path: package
+          include-hidden-files: true
+          if-no-files-found: error
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      # Azure 를 아직 준비하지 않았다면(변수 없음) 이 job 은 아무것도 하지 않고 성공해요. 자동 배포는 변수를 넣은 뒤부터 동작해요.
+      - id: cfg
+        env:
+          APP: ${{ vars.AZURE_FUNCTIONAPP_NAME }}
+          CLIENT: ${{ vars.AZURE_CLIENT_ID }}
+        run: |
+          if [ -z "$APP" ] || [ -z "$CLIENT" ]; then
+            echo "::warning::AZURE_FUNCTIONAPP_NAME / AZURE_CLIENT_ID 변수가 없어서 Azure 배포를 건너뛰어요 (docs/deploy.md 5절)."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.cfg.outputs.configured == 'true'
+        with:
+          name: api-package
+          path: package
+      - uses: azure/login@v2
+        if: steps.cfg.outputs.configured == 'true'
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - uses: Azure/functions-action@v1
+        if: steps.cfg.outputs.configured == 'true'
+        with:
+          app-name: ${{ vars.AZURE_FUNCTIONAPP_NAME }}
+          package: package
+          sku: flexconsumption
+      - name: Health check
+        if: steps.cfg.outputs.configured == 'true' && vars.API_BASE_URL != ''
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            if curl --fail --silent --show-error "${{ vars.API_BASE_URL }}/api/health"; then echo; exit 0; fi
+            echo "not ready yet (attempt $attempt)"; sleep 10
+          done
+          exit 1

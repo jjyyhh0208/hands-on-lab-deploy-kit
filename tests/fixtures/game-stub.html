@@ -1,0 +1,63 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>game stub</title>
+<body style="margin: 0; background: #0c1018; color: #fff; font: 16px system-ui">
+  <p style="padding: 16px">game stub — tests drive it with HL_GAME.start() / HL_GAME.judge(round, qid, lane) / HL_GAME.emit('victory')</p>
+  <script>
+    /*
+     * The same contract as tools/game/hl-game.js (docs/game-challenge.md), without the 3D game:
+     *   game → page   ready · start {rounds} · round {round, qid} (a game with a time limit) · judge {req, round, qid, lane | timeout} · victory {rounds} · error {message}
+     *   page → game   attempt {order, bestRounds} · attempt-error {message} · verdict {req, correct, timeout?, answer, explanation} | {req, error} · wait {message}
+     * The stub knows no answers (like the real game): tests answer with the key they gave the mock API.
+     */
+    window.HL_GAME = {
+      events: [], // what this frame sent to the page
+      received: [], // what the page sent to this frame
+      pending: null, // the question order handed over for the next start
+      order: null, // the order of the running attempt
+      waits: [],
+      attemptErrors: [],
+      waiting: new Map(),
+      seq: 0,
+      emit(type, data = {}) {
+        const message = { hl: 'game', v: 2, type, ...data };
+        this.events.push(message);
+        parent.postMessage(message, location.origin);
+      },
+      start(rounds = 10) {
+        this.order = this.pending;
+        this.pending = null;
+        this.emit('start', { rounds });
+      },
+      /** Sends one answer for the page to judge; resolves with the page's reply (verdict or error). `lane` undefined = no choice (a game with a time limit); `extra` e.g. { timeout: true }. */
+      judge(round, qid, lane, extra = {}) {
+        const req = ++this.seq;
+        return new Promise((resolve) => {
+          this.waiting.set(req, resolve);
+          this.emit('judge', { req, round, qid, ...(lane === undefined ? {} : { lane }), ...extra });
+        });
+      },
+      /** The countdown of a round starts (a game with a time limit): the page fetches the server's clock for it. */
+      round(round, qid) {
+        this.emit('round', { round, qid });
+      },
+    };
+    window.addEventListener('message', (event) => {
+      const data = event.data;
+      if (event.source !== parent || !data || data.hl !== 'host') return;
+      HL_GAME.received.push(data);
+      if (data.type === 'attempt') {
+        HL_GAME.pending = data.order;
+        HL_GAME.bestRounds = data.bestRounds;
+        HL_GAME.attemptErrors = [];
+      } else if (data.type === 'attempt-error') HL_GAME.attemptErrors.push(data.message);
+      else if (data.type === 'wait') HL_GAME.waits.push(data.message);
+      else if (data.type === 'verdict') {
+        const resolve = HL_GAME.waiting.get(data.req);
+        HL_GAME.waiting.delete(data.req);
+        resolve?.(data);
+      }
+    });
+    HL_GAME.emit('ready');
+  </script>
+</body>

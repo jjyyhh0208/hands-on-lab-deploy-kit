@@ -1,0 +1,1069 @@
+{
+  "$schema": "../../schema/lab.schema.json",
+  "id": "ch-copilot-studio-agent",
+  "title": "챌린지: Copilot Studio 에이전트를 만들어 Teams 에서 불러 보기",
+  "subtitle": "말로 설명해 에이전트를 만들고, 미리 보기로 테스트한 뒤 게시해서 Teams 에서 호출해요 (실제 화면 캡처 2026-11-26)",
+  "version": "1.0.0",
+  "capturedAt": "2026-11-26",
+  "status": "published",
+  "kind": "challenge",
+  "points": 150,
+  "estMinutes": 10,
+  "order": 4,
+  "category": "studio-agent365",
+  "tags": [
+    "Copilot Studio",
+    "에이전트",
+    "Teams",
+    "게시"
+  ],
+  "summary": "가상 제품 시나리오로 Copilot Studio 에이전트를 말로 만들고, 미리 보기로 테스트해 게시한 뒤 Teams 에서 불러 써요.",
+  "thumbnail": "shots/1-1-001.png",
+  "viewport": {
+    "w": 1600,
+    "h": 1000
+  },
+  "sections": [
+    {
+      "id": "1-1",
+      "title": "말로 만들어 Teams 에서 호출하는 에이전트",
+      "summary": "Copilot Studio 에서 말로 설명해 에이전트를 만들고, 설정을 둘러본 뒤 미리 보기로 테스트하고 게시해서 Teams 에서 불러요.",
+      "estMinutes": 10,
+      "intro": {
+        "title": "말로 설명해 에이전트를 만들고 Teams 에서 불러 봐요",
+        "lead": "코드를 쓰지 않고 만든 에이전트를 테스트하고, 동료가 쓰는 Teams 까지 연결해요.",
+        "blocks": [
+          {
+            "t": "flow",
+            "title": "이번 챌린지의 흐름",
+            "items": [
+              {
+                "icon": "keyboard",
+                "title": "말로 설명",
+                "text": "만들 에이전트를 문장으로 적어요"
+              },
+              {
+                "icon": "sparkle",
+                "title": "에이전트 생성",
+                "text": "Copilot Studio 가 초안을 만들어요"
+              },
+              {
+                "icon": "check-circle",
+                "title": "미리 보기 테스트",
+                "text": "질문을 던져 답을 확인해요"
+              },
+              {
+                "icon": "upload",
+                "title": "게시",
+                "text": "Teams 와 Microsoft 365 에 올려요"
+              },
+              {
+                "icon": "chat",
+                "title": "Teams 에서 호출",
+                "text": "동료에게 묻듯 채팅으로 불러요"
+              }
+            ]
+          },
+          {
+            "t": "p",
+            "html": "가상의 회사 <b>한빛전자</b>가 새 제품 <b>모노 헬스밴드</b>를 내놓아요. 고객의 구매 전 질문에 답하고 관심 있는 구매자를 영업 담당자에게 연결하는 <b>프리세일즈 에이전트</b>를 만들어 봐요."
+          },
+          {
+            "t": "note",
+            "tone": "tip",
+            "html": "Copilot Studio 는 코드를 쓰지 않고 에이전트를 만드는 도구예요. 이 화면은 미리 보기 기능이라 조직 설정에 따라 보이는 메뉴가 다를 수 있어요."
+          }
+        ],
+        "startLabel": "챌린지 시작하기"
+      },
+      "steps": [
+        {
+          "id": "1-1-01",
+          "title": "만들고 싶은 에이전트를 말로 설명하기",
+          "url": "copilotstudio.preview.microsoft.com/home",
+          "body": [
+            {
+              "t": "p",
+              "html": "Copilot Studio 홈이에요. 가운데 큰 입력창에 <b>어떤 에이전트가 필요한지</b> 문장으로 적으면 돼요. 아래 문장을 <b>직접 입력</b>하세요."
+            },
+            {
+              "t": "copy",
+              "label": "입력할 설명",
+              "text": "고객이 모노 헬스밴드 제품에 대해 알아보고, 구매 전 질문에 답을 얻고, 관심 있는 구매자를 영업 담당자와 연결할 수 있도록 도와주세요."
+            },
+            {
+              "t": "ul",
+              "items": [
+                "<b>누가 쓰나</b>: 제품이 궁금한 고객",
+                "<b>무엇을 하나</b>: 구매 전 질문에 답하기",
+                "<b>마지막에는</b>: 관심 있는 구매자를 영업 담당자와 연결"
+              ]
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "가상의 회사 한빛전자가 새로 내놓는 <b>모노 헬스밴드</b>를 소개하는 에이전트를 만들어요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "input",
+              "img": "shots/1-1-001.png",
+              "box": [577, 217, 647, 34],
+              "label": "에이전트 설명 입력창",
+              "hint": "화면 가운데 큰 입력창이에요. \"빌드하려는 항목 설명\" 칸에 입력해요.",
+              "value": "고객이 모노 헬스밴드 제품에 대해 알아보고, 구매 전 질문에 답을 얻고, 관심 있는 구매자를 영업 담당자와 연결할 수 있도록 도와주세요.",
+              "match": "normalized"
+            }
+          ]
+        },
+        {
+          "id": "1-1-02",
+          "title": "보내고 Copilot Studio 가 정리하기를 기다리기",
+          "url": "copilotstudio.preview.microsoft.com/home",
+          "body": [
+            {
+              "t": "p",
+              "html": "<b>보내기</b>를 누르면 Copilot Studio 가 요청을 읽고 어떤 에이전트를 만들지 계획해요. 잠시 뒤 필요한 정보를 되물어 와요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "AI 가 요청을 분석하는 데 1~2분쯤 걸려요. 기다리는 화면도 실제 화면이에요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-002.png",
+              "box": [1231, 229, 33, 32],
+              "label": "보내기 버튼",
+              "hint": "입력창 오른쪽 끝의 파란 동그라미 화살표예요.",
+              "wait": {
+                "img": "shots/1-1-003.png",
+                "ms": 6000,
+                "label": "Copilot Studio 가 요청을 읽고 계획하는 중…"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-03",
+          "title": "질문 ① 제품 정보가 어디에 있는지 알려 주기",
+          "url": "copilotstudio.preview.microsoft.com/build",
+          "body": [
+            {
+              "t": "p",
+              "html": "에이전트가 답할 때 참고할 <b>제품 자료가 어디에 있는지</b> 물어봐요. 자료가 올라 있는 <b>SharePoint 사이트</b> 항목을 고르고 <b>계속</b>을 눌러요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "질문과 선택지 문장은 실행할 때마다 조금씩 달라요. 뜻이 같은 SharePoint 사이트 항목을 고르면 돼요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-004.png",
+              "box": [330, 719, 764, 38],
+              "label": "SharePoint 사이트 선택지",
+              "hint": "아래 질문 카드의 선택지 중 \"SharePoint 사이트\"가 들어 있는 줄이에요."
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-005.png",
+              "box": [1047, 945, 48, 34],
+              "label": "계속 버튼",
+              "hint": "질문 카드 오른쪽 아래의 파란 \"계속\" 버튼이에요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-04",
+          "title": "질문 ② 영업 담당자 연결 방식은 건너뛰기",
+          "url": "copilotstudio.preview.microsoft.com/build",
+          "body": [
+            {
+              "t": "p",
+              "html": "구매자를 영업 담당자에게 연결하는 방법도 물어봐요. 이 실습에서는 에이전트가 만든 기본 흐름을 그대로 쓰니까 <b>Skip</b>(건너뛰기)을 눌러 넘어가요."
+            },
+            {
+              "t": "note",
+              "tone": "tip",
+              "html": "모든 질문에 꼭 답할 필요는 없어요. 나중에 편집 화면에서 언제든 고칠 수 있어요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-006.png",
+              "box": [987, 945, 45, 34],
+              "label": "Skip 버튼",
+              "hint": "질문 카드 오른쪽 아래, \"계속\" 옆의 \"Skip\" 글자예요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-05",
+          "title": "질문 ③ SharePoint 사이트 주소 직접 입력하기",
+          "url": "copilotstudio.preview.microsoft.com/build",
+          "body": [
+            {
+              "t": "p",
+              "html": "제품 자료가 있는 사이트의 <b>주소(URL)</b>를 직접 적어 달라고 해요. 아래 주소를 입력하고 <b>Submit</b>을 눌러요."
+            },
+            {
+              "t": "copy",
+              "label": "입력할 사이트 주소",
+              "text": "https://hanbit.sharepoint.com/sites/monohealthband-launch"
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "연습용 가상 주소예요. 실제 업무에서는 우리 팀 SharePoint 사이트 주소를 넣어요. 화면에 보이는 주소는 개인정보 보호를 위해 흐리게 처리했어요."
+            },
+            {
+              "t": "p",
+              "html": "<b>Submit</b>을 누르면 에이전트를 만들기 시작해요. 2~3분쯤 걸려요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "input",
+              "img": "shots/1-1-007.png",
+              "box": [335, 887, 744, 41],
+              "label": "사이트 주소 입력칸",
+              "hint": "질문 카드 안의 \"여러분만의 답변을 입력하세요\" 칸이에요.",
+              "value": "https://hanbit.sharepoint.com/sites/monohealthband-launch",
+              "match": "normalized"
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-008.png",
+              "box": [1027, 945, 68, 34],
+              "label": "Submit 버튼",
+              "hint": "질문 카드 오른쪽 아래의 파란 \"Submit\" 버튼이에요.",
+              "wait": {
+                "img": "shots/1-1-009.png",
+                "ms": 8000,
+                "label": "에이전트와 기술을 만드는 중…"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-06",
+          "title": "만들어진 에이전트 열어 보기",
+          "url": "copilotstudio.preview.microsoft.com/build",
+          "body": [
+            {
+              "t": "p",
+              "html": "에이전트와 영업 연결에 쓰는 <b>기술(스킬)</b>이 함께 만들어졌어요. 오른쪽 <b>Artifacts</b>에도 결과물이 모여 있어요."
+            },
+            {
+              "t": "p",
+              "html": "대화창의 에이전트 카드에서 <b>열기</b> 아이콘을 눌러 편집 화면으로 가요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-010.png",
+              "box": [976, 542, 43, 35],
+              "label": "에이전트 열기 아이콘",
+              "hint": "대화창 가운데 에이전트 카드 오른쪽 끝의 네모 화살표(열기) 아이콘이에요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-07",
+          "title": "편집 화면 둘러보기: 모델",
+          "url": "copilotstudio.preview.microsoft.com/agents",
+          "body": [
+            {
+              "t": "p",
+              "html": "에이전트 편집 화면이에요. 왼쪽에는 에이전트가 따르는 규칙인 <b>지침</b>이, 오른쪽에는 <b>모델·채널·기술·도구·지식·연결된 에이전트·메모리</b> 설정이 있어요."
+            },
+            {
+              "t": "p",
+              "html": "먼저 오른쪽 위의 <b>모델</b> 단추를 눌러 목록을 열어 봐요. 에이전트가 쓰는 AI 모델을 고르는 곳이에요. 기본 모델이 이미 골라져 있어서 바꾸지 않아도 돼요. 확인했으면 같은 단추를 다시 눌러 닫아요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-011.png",
+              "box": [1416, 119, 155, 40],
+              "label": "모델 선택 단추",
+              "hint": "오른쪽 패널 맨 위, 현재 모델 이름이 적힌 단추예요."
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-012.png",
+              "box": [1416, 119, 155, 40],
+              "label": "모델 목록 닫기",
+              "hint": "같은 모델 단추를 다시 누르면 목록이 닫혀요. 모델은 바꾸지 않아도 돼요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-08",
+          "title": "기술(스킬) 열어 보기",
+          "url": "copilotstudio.preview.microsoft.com/agents",
+          "body": [
+            {
+              "t": "p",
+              "html": "<b>기술</b>은 에이전트가 특정 상황에서 따르는 업무 절차예요. 이번에 만들어진 기술은 구매에 관심 있는 고객을 영업 담당자에게 연결하는 절차예요."
+            },
+            {
+              "t": "p",
+              "html": "기술 이름을 눌러 내용을 확인한 뒤, <b>취소</b>로 닫아요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-013.png",
+              "box": [1205, 361, 141, 32],
+              "label": "기술 이름",
+              "hint": "오른쪽 패널 \"기술\" 아래, 책갈피 모양 아이콘이 붙은 이름이에요."
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-014.png",
+              "box": [1119, 843, 96, 32],
+              "label": "취소 버튼",
+              "hint": "기술 창 오른쪽 아래의 \"취소\"예요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-09",
+          "title": "도구 살펴보기: MCP 목록",
+          "url": "copilotstudio.preview.microsoft.com/agents",
+          "body": [
+            {
+              "t": "p",
+              "html": "<b>도구</b>는 에이전트가 메일·일정·파일 같은 외부 기능을 쓰게 해 줘요. <b>도구 추가</b>를 누르면 연결할 수 있는 도구 목록이 열려요."
+            },
+            {
+              "t": "p",
+              "html": "<b>MCP</b> 탭으로 가서 목록을 <b>아래로 스크롤</b>해 봐요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "MCP 는 AI 가 외부 도구와 데이터에 연결하는 공통 규격이에요. 이번 실습에서는 도구를 추가하지 않고 구경만 해요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-015.png",
+              "box": [1197, 413, 382, 46],
+              "label": "도구 추가 단추",
+              "hint": "오른쪽 패널 \"도구\" 제목 줄 오른쪽 끝의 + 아이콘이에요."
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-016.png",
+              "box": [530, 293, 83, 32],
+              "label": "MCP 탭",
+              "hint": "도구 창 위쪽 탭 줄의 두 번째 \"MCP\"예요."
+            },
+            {
+              "kind": "scroll",
+              "img": "shots/1-1-017.png",
+              "label": "아래쪽 MCP 도구",
+              "hint": "목록 안에서 마우스 휠을 아래로 굴리거나 화면을 아래로 밀어요. \"Dynamics 365 Sales MCP Server\" 도구가 보이면 돼요.",
+              "scroll": {
+                "box": [421, 345, 758, 494],
+                "img": "shots/1-1-018.png",
+                "contentHeight": 1000,
+                "meta": {
+                  "capture": {
+                    "frames": 3,
+                    "stepPx": 430,
+                    "overlapPx": 64,
+                    "scrollHeight": 6846,
+                    "insetPx": 112,
+                    "hiddenSelectors": [
+                      "div.fui-DialogSurface__backdrop"
+                    ],
+                    "seamMaxDiff": 0.08,
+                    "baseDiff": 2.04,
+                    "capturedAt": "2026-11-26"
+                  }
+                }
+              },
+              "reveal": [378, 595, 344, 58]
+            }
+          ]
+        },
+        {
+          "id": "1-1-10",
+          "title": "도구 살펴보기: 커넥터와 워크플로",
+          "url": "copilotstudio.preview.microsoft.com/agents",
+          "body": [
+            {
+              "t": "p",
+              "html": "<b>커넥터</b> 탭에는 연결할 수 있는 서비스가 아주 많아요. 이 목록도 <b>아래로 스크롤</b>해 봐요."
+            },
+            {
+              "t": "p",
+              "html": "<b>워크플로</b> 탭에는 에이전트가 호출할 자동화 흐름이 모여요. 이 환경에는 만든 워크플로가 아직 없어서 비어 있어요. 다 봤으면 오른쪽 위 <b>닫기</b>(X)를 눌러요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-019.png",
+              "box": [620, 293, 92, 32],
+              "label": "커넥터 탭",
+              "hint": "도구 창 탭 줄의 세 번째 \"커넥터\"예요."
+            },
+            {
+              "kind": "scroll",
+              "img": "shots/1-1-020.png",
+              "label": "아래쪽 커넥터",
+              "hint": "목록 안에서 마우스 휠을 아래로 굴려요. \"Azure AD Identity and Access\" 커넥터가 보이면 돼요.",
+              "scroll": {
+                "box": [421, 345, 758, 494],
+                "img": "shots/1-1-021.png",
+                "contentHeight": 1000,
+                "meta": {
+                  "capture": {
+                    "frames": 3,
+                    "stepPx": 430,
+                    "overlapPx": 64,
+                    "scrollHeight": 47508,
+                    "insetPx": 112,
+                    "hiddenSelectors": [
+                      "div.fui-DialogSurface__backdrop"
+                    ],
+                    "seamMaxDiff": 0.08,
+                    "baseDiff": 3.07,
+                    "capturedAt": "2026-11-26"
+                  }
+                }
+              },
+              "reveal": [21, 649, 344, 58]
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-020.png",
+              "box": [719, 293, 104, 32],
+              "label": "워크플로 탭",
+              "hint": "도구 창 탭 줄의 맨 오른쪽 \"워크플로\"예요."
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-023.png",
+              "box": [1123, 185, 32, 32],
+              "label": "창 닫기(X)",
+              "hint": "도구 창 오른쪽 위의 X 아이콘이에요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-11",
+          "title": "지식 확인하기",
+          "url": "copilotstudio.preview.microsoft.com/agents",
+          "body": [
+            {
+              "t": "p",
+              "html": "<b>지식</b>은 에이전트가 답할 때 근거로 삼는 자료예요. 아까 알려 준 SharePoint 사이트가 지식으로 연결돼 있어요."
+            },
+            {
+              "t": "p",
+              "html": "이름을 눌러 이름과 설명을 확인한 뒤, <b>취소</b>로 닫아요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "에이전트는 이 자료에서 찾은 내용으로 답해요. 자료에 없는 내용을 지어내지 않도록 지침에도 적혀 있어요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-011.png",
+              "box": [1205, 529, 177, 32],
+              "label": "지식 이름",
+              "hint": "오른쪽 패널 \"지식\" 아래, SharePoint 아이콘이 붙은 이름이에요."
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-025.png",
+              "box": [1131, 847, 96, 32],
+              "label": "취소 버튼",
+              "hint": "지식 창 오른쪽 아래의 \"취소\"예요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-12",
+          "title": "연결된 에이전트 추가하기",
+          "url": "copilotstudio.preview.microsoft.com/agents",
+          "body": [
+            {
+              "t": "p",
+              "html": "제품 정보를 정리해 두는 <b>다른 에이전트</b>가 있다면 연결해서 일을 나눌 수 있어요. 오른쪽 <b>연결된 에이전트</b>의 + 를 눌러요."
+            },
+            {
+              "t": "p",
+              "html": "목록에서 <b>제품 인텔리전스 에이전트</b>를 고르고, 필수인 <b>설명</b>을 입력한 뒤 <b>연결</b>을 눌러요."
+            },
+            {
+              "t": "copy",
+              "label": "입력할 설명",
+              "text": "제품 인텔리전스 연결"
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "이 에이전트는 연습을 위해 미리 만들어 게시해 둔 거예요. 같은 목록의 흐린 항목은 이 환경에 있는 다른 에이전트예요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-011.png",
+              "box": [1197, 581, 382, 46],
+              "label": "연결된 에이전트 추가 단추",
+              "hint": "오른쪽 패널 \"연결된 에이전트\" 제목 줄 오른쪽 끝의 + 아이콘이에요.",
+              "popup": {
+                "title": "연결된 에이전트가 뭐예요?",
+                "lead": "일을 나눠 맡기는 동료 에이전트를 붙이는 기능이에요.",
+                "blocks": [
+                  {
+                    "t": "cards",
+                    "items": [
+                      {
+                        "icon": "users",
+                        "title": "일을 나눠 맡겨요",
+                        "text": "제품 정보 정리처럼 전문적인 일은 다른 에이전트에게 넘겨요."
+                      },
+                      {
+                        "icon": "file",
+                        "title": "설명이 길잡이예요",
+                        "text": "어떤 일을 맡길지 설명을 보고 정해요. 짧고 분명하게 적어요."
+                      },
+                      {
+                        "icon": "cloud",
+                        "title": "게시된 에이전트만 연결돼요",
+                        "text": "연결할 에이전트는 먼저 게시돼 있어야 목록에 나와요."
+                      }
+                    ]
+                  }
+                ],
+                "confirmLabel": "알겠어요"
+              }
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-027.png",
+              "box": [807, 308, 367, 56],
+              "label": "제품 인텔리전스 에이전트",
+              "hint": "목록 오른쪽 위의 \"제품 인텔리전스 에이전트\" 카드예요. 이 이름이 적힌 카드만 눌러요. 흐리게 가려진 카드와 \"연결하기 전에 게시하세요\" 카드는 다른 에이전트예요."
+            },
+            {
+              "kind": "input",
+              "img": "shots/1-1-028.png",
+              "box": [426, 294, 748, 30],
+              "label": "연결된 에이전트 설명 칸",
+              "hint": "창 위쪽의 \"이 연결된 에이전트 설명\" 칸이에요. 필수 항목이라 비워 두면 연결할 수 없어요.",
+              "value": "제품 인텔리전스 연결",
+              "match": "normalized"
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-029.png",
+              "box": [975, 781, 96, 33],
+              "label": "연결 버튼",
+              "hint": "창 오른쪽 아래의 \"연결\" 버튼이에요. 설명을 입력하면 파랗게 켜져요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-13",
+          "title": "메모리 켜기",
+          "url": "copilotstudio.preview.microsoft.com/agents",
+          "body": [
+            {
+              "t": "p",
+              "html": "<b>메모리</b>를 켜면 에이전트가 이후 답변을 더 낫게 하려고 대화에서 알게 된 정보를 기억해 써요. 오른쪽 맨 아래 <b>스위치</b>를 눌러 켜요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-030.png",
+              "box": [1515, 696, 56, 36],
+              "label": "메모리 스위치",
+              "hint": "오른쪽 패널 맨 아래 \"메모리\" 제목 줄 오른쪽 끝의 스위치예요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-14",
+          "title": "미리 보기로 테스트하러 가기",
+          "url": "copilotstudio.preview.microsoft.com/agents",
+          "body": [
+            {
+              "t": "p",
+              "html": "설정을 마쳤으니 게시하기 전에 에이전트가 잘 답하는지 확인해요. 위쪽 <b>미리 보기</b> 탭을 눌러요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-031.png",
+              "box": [782, 43, 96, 33],
+              "label": "미리 보기 탭",
+              "hint": "화면 위쪽 가운데 \"빌드 | 미리 보기 | 평가 | 모니터\" 탭 줄의 두 번째예요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-15",
+          "title": "첫 질문: 제품이 뭔지 물어보기",
+          "url": "copilotstudio.preview.microsoft.com/agents",
+          "body": [
+            {
+              "t": "p",
+              "html": "고객이 처음 던질 만한 질문을 입력하고 보내요. 에이전트가 연결한 SharePoint 자료를 검색해서 답을 만들어요."
+            },
+            {
+              "t": "copy",
+              "label": "입력할 질문",
+              "text": "모노 헬스밴드가 뭐예요?"
+            },
+            {
+              "t": "p",
+              "html": "답변이 길어요. 대화 영역을 <b>아래로 스크롤</b>해서 끝까지 읽어 봐요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "답변 문장은 실행할 때마다 조금씩 달라요. 답변 아래 <b>인용</b>에 자료 파일 이름이 보이면 문서를 근거로 답했다는 뜻이에요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "input",
+              "img": "shots/1-1-032.png",
+              "box": [609, 871, 668, 28],
+              "label": "질문 입력창",
+              "hint": "화면 아래의 \"메시지 …\" 입력창이에요.",
+              "value": "모노 헬스밴드가 뭐예요?",
+              "match": "normalized"
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-033.png",
+              "box": [1257, 868, 32, 33],
+              "label": "보내기 버튼",
+              "hint": "입력창 오른쪽 끝의 보내기 화살표예요.",
+              "wait": {
+                "img": "shots/1-1-034.png",
+                "ms": 7000,
+                "label": "에이전트가 자료를 검색하고 답을 만드는 중…"
+              }
+            },
+            {
+              "kind": "scroll",
+              "img": "shots/1-1-035.png",
+              "label": "답변 맨 아래",
+              "hint": "대화 영역에서 마우스 휠을 아래로 굴려요. 답변이 끝나는 \"인용\" 줄이 보이면 돼요.",
+              "scroll": {
+                "box": [288, 158, 1280, 681],
+                "img": "shots/1-1-036.png",
+                "contentHeight": 1747,
+                "meta": {
+                  "capture": {
+                    "frames": 3,
+                    "stepPx": 617,
+                    "overlapPx": 64,
+                    "scrollHeight": 1747,
+                    "hiddenSelectors": [],
+                    "seamMaxDiff": 0.6,
+                    "baseDiff": 3.84,
+                    "capturedAt": "2026-11-26"
+                  }
+                }
+              },
+              "reveal": [248, 1606, 749, 21]
+            }
+          ]
+        },
+        {
+          "id": "1-1-16",
+          "title": "범위 밖 질문: 가격 물어보기",
+          "url": "copilotstudio.preview.microsoft.com/agents",
+          "body": [
+            {
+              "t": "p",
+              "html": "이번에는 자료에 없는 질문을 해 봐요. 에이전트가 모르는 내용을 지어내지 않고 영업 담당자 연결을 안내하는지 확인해요."
+            },
+            {
+              "t": "copy",
+              "label": "입력할 질문",
+              "text": "가격이 얼마예요?"
+            },
+            {
+              "t": "note",
+              "tone": "tip",
+              "html": "가격은 일부러 자료에 넣지 않았어요. 문장은 달라도 \"가격 정보가 없다\"고 알리고 담당자 연결을 권하면 잘 만든 에이전트예요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "input",
+              "img": "shots/1-1-037.png",
+              "box": [609, 871, 668, 28],
+              "label": "질문 입력창",
+              "hint": "화면 아래의 \"메시지 …\" 입력창이에요.",
+              "value": "가격이 얼마예요?",
+              "match": "normalized"
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-038.png",
+              "box": [1257, 868, 32, 33],
+              "label": "보내기 버튼",
+              "hint": "입력창 오른쪽 끝의 보내기 화살표예요.",
+              "popup": {
+                "title": "자료에 없는 질문은 어떻게 답해야 할까요?",
+                "lead": "좋은 에이전트는 모르는 것을 지어내지 않아요.",
+                "blocks": [
+                  {
+                    "t": "cards",
+                    "items": [
+                      {
+                        "icon": "shield",
+                        "title": "모르면 모른다고",
+                        "text": "자료에 없는 내용은 추측하지 않고 모른다고 알려요."
+                      },
+                      {
+                        "icon": "users",
+                        "title": "사람에게 넘기기",
+                        "text": "가격처럼 담당자가 답할 내용은 영업 담당자 연결을 안내해요."
+                      },
+                      {
+                        "icon": "file",
+                        "title": "지침과 자료가 범위를 정해요",
+                        "text": "답할 수 있는 범위는 지침과 지식(자료)으로 정해져요."
+                      }
+                    ]
+                  }
+                ],
+                "confirmLabel": "알겠어요"
+              },
+              "wait": {
+                "img": "shots/1-1-039.png",
+                "ms": 6000,
+                "label": "에이전트가 답을 만드는 중…"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-17",
+          "title": "게시할 채널 정하기",
+          "url": "copilotstudio.preview.microsoft.com/agents",
+          "body": [
+            {
+              "t": "p",
+              "html": "테스트가 끝났으니 사람들이 쓰도록 게시해요. 먼저 위쪽 <b>빌드</b> 탭으로 돌아가요. 그런 다음 에이전트를 만날 <b>채널</b>을 정해요. 오른쪽 <b>채널</b>에서 + → <b>Teams + Microsoft 365</b> → <b>채널 추가</b> 순서로 눌러요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "기본 선택인 \"Microsoft 365 Copilot 및 Microsoft Teams\"는 그대로 둬요. 게시한 뒤에는 이 설정을 바꿀 수 없다고 안내돼요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-040.png",
+              "box": [715, 43, 67, 33],
+              "label": "빌드 탭",
+              "hint": "화면 위쪽 가운데 \"빌드 | 미리 보기 | 평가 | 모니터\" 탭 줄의 맨 왼쪽이에요. 설정 화면으로 돌아가요."
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-041.png",
+              "box": [1197, 175, 382, 46],
+              "label": "채널 추가 단추",
+              "hint": "오른쪽 패널 \"채널\" 제목 줄 오른쪽 끝의 + 아이콘이에요."
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-042.png",
+              "box": [470, 296, 145, 20],
+              "label": "Teams + Microsoft 365",
+              "hint": "채널 창 왼쪽 위의 첫 번째 카드예요."
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-043.png",
+              "box": [1075, 781, 96, 33],
+              "label": "채널 추가 버튼",
+              "hint": "창 오른쪽 아래의 파란 \"채널 추가\" 버튼이에요. \"사용 가능 위치\"는 기본값 그대로 둬요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-18",
+          "title": "에이전트 게시하기",
+          "url": "copilotstudio.preview.microsoft.com/agents",
+          "body": [
+            {
+              "t": "p",
+              "html": "오른쪽 위의 <b>게시</b>를 누르고, 열린 창에서 <b>에이전트 게시</b>를 눌러요. 1분쯤 걸려요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "게시하는 동안의 화면과 완료 창도 실제 화면이에요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-044.png",
+              "box": [1488, 43, 96, 33],
+              "label": "게시 버튼",
+              "hint": "화면 오른쪽 위의 파란 \"게시\" 버튼이에요."
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-045.png",
+              "box": [967, 553, 108, 32],
+              "label": "에이전트 게시 버튼",
+              "hint": "게시 창 오른쪽 아래의 파란 \"에이전트 게시\" 버튼이에요.",
+              "wait": {
+                "img": "shots/1-1-046.png",
+                "ms": 8000,
+                "label": "에이전트를 게시하는 중…"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-19",
+          "title": "Teams 에서 열기",
+          "url": "copilotstudio.preview.microsoft.com/agents",
+          "body": [
+            {
+              "t": "p",
+              "html": "게시가 끝나면 <b>Teams + Microsoft 365에서 보기</b> 링크가 나와요. 눌러서 Teams 에서 에이전트 소개 창을 열어요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "실제 화면에서는 이 링크가 새 탭으로 열려요. 이 실습의 다음 화면은 같은 탭에서 Teams 를 연 모습이에요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-047.png",
+              "box": [860, 538, 215, 20],
+              "label": "Teams + Microsoft 365에서 보기",
+              "hint": "완료 창 가운데 오른쪽의 파란 링크예요.",
+              "popup": {
+                "title": "게시하면 어디서 쓸 수 있나요?",
+                "lead": "채널을 Teams 와 Microsoft 365 로 정했으니, 이렇게 이어져요.",
+                "blocks": [
+                  {
+                    "t": "flow",
+                    "items": [
+                      {
+                        "icon": "upload",
+                        "title": "게시",
+                        "text": "에이전트를 앱으로 등록해요"
+                      },
+                      {
+                        "icon": "plus",
+                        "title": "내 Teams 에 추가",
+                        "text": "앱 소개 창에서 추가해요"
+                      },
+                      {
+                        "icon": "chat",
+                        "title": "채팅으로 호출",
+                        "text": "동료에게 묻듯 질문해요"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "note",
+                    "tone": "info",
+                    "html": "관리자가 허용한 범위 안에서 조직 구성원이 같은 에이전트를 쓸 수 있어요."
+                  },
+                  {
+                    "t": "note",
+                    "tone": "tip",
+                    "html": "<b>더 넓게 쓰고 싶다면</b> 웹사이트에는 임베드 코드를 복사해 붙여 넣으면 돼요. 우리 회사 앱·고객 포털 같은 외부 맞춤 화면에도 배포할 수 있고, 보안·정책이 필요한 정식 앱은 Microsoft 365 Agents SDK 를 써요."
+                  }
+                ],
+                "confirmLabel": "알겠어요"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-20",
+          "title": "Teams 에 에이전트 추가하고 열기",
+          "url": "teams.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "에이전트 소개 창이 열려요. <b>추가</b>를 누르면 내 Teams 에 설치되고, 끝나면 <b>열기</b>가 나타나요. <b>열기</b>를 눌러 에이전트와의 채팅 화면으로 가요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "Teams 가 처음 열릴 때는 로그인 계정을 고르는 화면이 먼저 나올 수 있어요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-048.png",
+              "box": [492, 237, 96, 33],
+              "label": "추가 버튼",
+              "hint": "에이전트 소개 창 위쪽, 이름 아래의 파란 \"추가\" 버튼이에요.",
+              "wait": {
+                "img": "shots/1-1-049.png",
+                "ms": 4000,
+                "label": "Teams 에 에이전트를 추가하는 중…"
+              }
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-050.png",
+              "box": [712, 558, 174, 33],
+              "label": "열기 버튼",
+              "hint": "추가가 끝나면 나타나는 \"열기\" 버튼이에요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-21",
+          "title": "Teams 에서 에이전트 호출하기",
+          "url": "teams.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "Teams 채팅에서 에이전트에게 질문해 봐요. 미리 보기에서 했던 첫 질문을 그대로 물어봐요."
+            },
+            {
+              "t": "copy",
+              "label": "입력할 질문",
+              "text": "모노 헬스밴드가 뭐예요?"
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "답변 문장은 달라질 수 있어요. 방금 게시한 에이전트는 첫 답이 조금 늦을 수 있어요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "input",
+              "img": "shots/1-1-051.png",
+              "box": [378, 932, 672, 39],
+              "label": "메시지 입력칸",
+              "hint": "채팅 화면 아래의 \"메시지를 입력하세요.\" 칸이에요.",
+              "value": "모노 헬스밴드가 뭐예요?",
+              "match": "normalized"
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-052.png",
+              "box": [1251, 937, 32, 32],
+              "label": "보내기 버튼",
+              "hint": "입력칸 맨 오른쪽의 종이비행기 아이콘이에요.",
+              "wait": {
+                "img": "shots/1-1-053.png",
+                "ms": 6000,
+                "label": "에이전트가 답을 만드는 중…"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-22",
+          "title": "Teams 에서 받은 답 읽기",
+          "url": "teams.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "에이전트가 Teams 채팅으로 답했어요. 답이 길어서 한 화면에 다 안 담겨요. 채팅 화면을 <b>아래로 스크롤</b>해서 끝까지 읽어 봐요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "미리 보기에서 확인한 것과 같은 에이전트가 Teams 에서도 같은 자료로 답해요. 문장은 실행할 때마다 조금씩 달라요."
+            },
+            {
+              "t": "note",
+              "tone": "tip",
+              "html": "<b>Copilot = 업무 OS</b> — 말로 설명해서 만든 에이전트가 동료가 쓰는 Teams 에서 바로 질문에 답해요. 일하는 도구 안에서 불러 쓰는 에이전트가 업무 OS 로서의 Copilot 이에요. Teams 뿐 아니라 웹사이트에 붙이는 임베드 코드나, 우리 회사 앱·고객 포털 같은 외부 맞춤 화면에도 같은 에이전트를 배포할 수 있어요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "scroll",
+              "img": "shots/1-1-054.png",
+              "label": "답변 맨 아래",
+              "hint": "채팅 화면에서 마우스 휠을 아래로 굴려요. 답변 아래에 좋아요·싫어요 단추가 보이면 끝까지 본 거예요.",
+              "scroll": {
+                "box": [68, 145, 1532, 753],
+                "img": "shots/1-1-055.png",
+                "contentHeight": 1343,
+                "startAt": 343,
+                "meta": {
+                  "capture": {
+                    "frames": 2,
+                    "stepPx": 689,
+                    "overlapPx": 64,
+                    "scrollHeight": 1343,
+                    "hiddenSelectors": [],
+                    "seamMaxDiff": 0,
+                    "baseDiff": 3.46,
+                    "capturedAt": "2026-11-26"
+                  }
+                }
+              },
+              "reveal": [331, 1300, 24, 32]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "capture": {
+      "tool": "tools/capture",
+      "viewport": "1600x1000",
+      "locale": "ko-KR",
+      "note": "제품 화면은 자주 바뀌어요. 재캡처 방법은 tools/capture/README.md",
+      "notes": [
+        "이 챌린지의 시작 화면은 Copilot Studio 의 \"미리 보기\" 홈(큰 입력창으로 에이전트를 말로 만드는 화면)이에요. 일반 홈에는 이 입력창이 없어서 미리 보기 주소(copilotstudio.preview.microsoft.com)에서 캡처했어요. 조직 설정에 따라 메뉴가 다를 수 있어요.",
+        "되묻는 질문의 개수와 문장은 AI 가 정해서 실행할 때마다 조금씩 달라요. 이 캡처에서는 \"제품 정보 위치(SharePoint 사이트 선택) → 영업 연결 방식(건너뛰기) → 사이트 주소(직접 입력)\" 순서였고, 참고 데모에 있던 \"변경 사항 유지\" 확인 창은 나타나지 않았어요.",
+        "연결된 에이전트 목록에 보이는 연습용 에이전트(\"제품 인텔리전스 에이전트\")는 캡처 전에 미리 만들어 게시해 둔 것이에요. 같은 목록의 다른 에이전트는 blur 로 가렸어요.",
+        "사이트 주소 입력 화면의 테넌트 주소는 blur 로 가렸고, 학습자에게 보이는 입력값은 연습용 가상 주소예요.",
+        "모델 목록·기술·도구·지식·연결된 에이전트 창은 실제 화면이에요. 도구의 MCP·커넥터 목록은 스크롤 캡처(긴 이미지)로 찍었고, 워크플로 탭은 이 환경에 만든 워크플로가 없어 비어 있는 그대로예요.",
+        "이 환경에는 참고 데모의 \"Microsoft IQ\" 메뉴가 없어서 그 단계는 뺐어요.",
+        "게시 성공 창의 \"Teams + Microsoft 365에서 보기\" 링크는 실제로는 새 탭으로 열려요. 캡처는 같은 탭에서 같은 주소(Teams 앱 소개 창)로 이동해 찍었어요.",
+        "답변 문장은 실행할 때마다 조금씩 달라요. 안내 글은 답변 문장에 기대지 않고 쓰였어요. 합성(편집)한 화면은 없어요.",
+        "도구 창의 MCP·커넥터 목록은 맨 위의 검색창·탭 줄(머리글)은 그대로 두고 그 아래 목록만 스크롤 캡처했어요. Teams 의 답은 길어서 채팅 화면을 스크롤 캡처했어요. Teams 왼쪽의 채팅·팀 목록은 이 환경의 다른 대화가 있어 blur 로 가렸어요.",
+        "방금 게시한 에이전트는 Teams 에서 답할 준비가 되는 데 몇 분 걸려서(바로 물으면 답이 오지 않았어요) 캡처 도구가 질문 전에 기다렸어요. 화면은 같아서 단계는 그대로예요."
+      ]
+    }
+  }
+}

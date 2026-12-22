@@ -1,0 +1,14 @@
+*.js.map
+*.ts
+!dist/**/*.d.ts
+.git*
+.vscode
+.azurite
+local.settings*.json
+test
+src
+scripts
+coverage
+tsconfig*.json
+vitest.config.ts
+README.md

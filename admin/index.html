@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>강사 전용 · 핸즈온 랩</title>
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <link rel="stylesheet" href="../portal/kit.css" />
+    <link rel="stylesheet" href="admin.css" />
+    <link rel="stylesheet" href="challenges.css" />
+    <link rel="stylesheet" href="report.css" />
+    <script src="../assets/js/shared/theme-init.js"></script>
+    <script src="../assets/js/shared/config.js"></script>
+  </head>
+  <body class="hl-page">
+    <header class="hl-topbar adm-topbar-wrap">
+      <div class="hl-container hl-topbar__inner adm-topbar">
+        <div class="hl-cluster" style="--hl-gap: 10px">
+          <a class="hl-brand" href="../"><span class="hl-brand__mark" id="brandMark"></span><span class="adm-brand-text">핸즈온 랩</span></a>
+          <span class="hl-chip hl-chip--violet">강사 전용</span>
+        </div>
+        <div class="adm-topbar__session" id="sessionRow" hidden>
+          <nav class="adm-nav" aria-label="강사 화면">
+            <a class="adm-nav__link" data-nav href="./" id="nav-status">챌린지 현황</a>
+            <a class="adm-nav__link" data-nav href="?view=report" id="nav-report">리포트</a>
+          </nav>
+          <span class="hl-chip adm-session" id="session" hidden title="로그인은 8시간 동안 유지돼요">
+            <svg class="hl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+            <span id="sessionLong"></span>
+          </span>
+          <button class="hl-btn hl-btn--ghost hl-btn--sm" id="logout" type="button">로그아웃</button>
+        </div>
+        <div id="themeToggle"></div>
+      </div>
+    </header>
+
+    <main class="hl-main">
+      <div class="hl-container adm-modebar" id="modeBar" hidden>
+        <div class="hl-tabs adm-mode" role="tablist" aria-label="관리 모드" id="modeTabs">
+          <button class="hl-tab adm-mode__tab" role="tab" type="button" id="mode-class" data-mode="class" aria-selected="true" aria-controls="app"></button>
+          <button class="hl-tab adm-mode__tab" role="tab" type="button" id="mode-challenge" data-mode="challenge" aria-selected="false" aria-controls="app" tabindex="-1"></button>
+        </div>
+      </div>
+      <div class="hl-container" id="app"></div>
+    </main>
+    <noscript><p style="padding: 24px; text-align: center">이 페이지는 JavaScript가 필요해요.</p></noscript>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

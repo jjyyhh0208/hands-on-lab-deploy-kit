@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>challenge player embed harness</title>
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/components.css" />
+    <link rel="stylesheet" href="../../assets/player/player.css" />
+    <script src="../../assets/js/shared/theme-init.js"></script>
+    <script src="../../assets/js/shared/config.js"></script>
+  </head>
+  <body class="hl-page pl-page">
+    <main class="hl-main"><div class="pl-shell" id="root"></div></main>
+    <script type="module">
+      // Challenge mode without a server: the player in mode "challenge" with the host's word (outcome) given by the URL.
+      //   ?lab=ch-ok&outcome=first|repeat|tooFast|done&points=50&total=170   (omit outcome to play from the start with &start=N)
+      import { createPlayer } from '../../assets/player/index.js';
+      import { loadLab, pageLinks } from '../../assets/js/shared/registry.js';
+
+      const params = new URLSearchParams(location.search);
+      const lab = await loadLab(params.get('lab') || 'ch-ok');
+      const total = lab.sections.reduce((n, s) => n + s.steps.reduce((m, t) => m + t.actions.length, 0), 0);
+      const outcome = params.get('outcome');
+      window.__events = [];
+      window.__restarts = 0;
+      window.__player = createPlayer(document.getElementById('root'), {
+        lab,
+        mode: 'challenge',
+        resumePrompt: false,
+        startCursor: outcome ? total : Number(params.get('start') || 0),
+        hubUrl: pageLinks.hub(),
+        outcome: outcome ? { kind: outcome, points: Number(params.get('points') || 50), total: Number(params.get('total') || 50), pointsAwarded: Number(params.get('awarded') || 0) } : null,
+        stats: outcome ? { ms: 4 * 60 * 1000 + 12000, misses: 2, hints: 1, sections: {} } : undefined,
+        onEvent: (event) => void window.__events.push(event),
+        onRestart: async () => void window.__restarts++,
+      });
+      if (params.get('notice')) window.__player.setNotice(params.get('notice'));
+    </script>
+  </body>
+</html>

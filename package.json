@@ -1,0 +1,53 @@
+{
+  "name": "hands-on-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "강사가 주제별 클릭스루 핸즈온을 배포하고 수강생 진도를 확인하는 정적 사이트 (GitHub Pages + Azure Functions)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "validate": "node tools/build/validate-lab.mjs",
+    "validate:manifest": "node tools/build/build-manifest.mjs --check",
+    "build-manifest": "node tools/build/build-manifest.mjs",
+    "serve": "node tools/build/serve.mjs",
+    "make-example-shots": "node tools/build/make-example-shots.mjs",
+    "review-shots": "node tools/build/review-shots.mjs",
+    "smoke": "node tools/build/smoke.mjs",
+    "test:player": "node --test --test-concurrency=1 --test-timeout=240000 \"tests/player/*.test.mjs\"",
+    "test:player:unit": "node --test tests/player/model.test.mjs tests/player/scroll-model.test.mjs tests/player/challenge-model.test.mjs tests/player/game-score.test.mjs tests/player/game-header.test.mjs",
+    "test:game": "node --test --test-concurrency=1 --test-timeout=900000 tests/player/game-real.e2e.mjs tests/player/game-latency.e2e.mjs tests/player/game-device.e2e.mjs tests/player/game-browsers.e2e.mjs tests/player/whack-real.e2e.mjs tests/player/whack-latency.e2e.mjs tests/player/whack-browsers.e2e.mjs tests/player/space-real.e2e.mjs tests/player/space-latency.e2e.mjs tests/player/space-device.e2e.mjs tests/player/space-browsers.e2e.mjs tests/player/blocks-real.e2e.mjs tests/player/blocks-run.e2e.mjs tests/player/blocks-question.e2e.mjs tests/player/blocks-lives.e2e.mjs tests/player/blocks-fair.e2e.mjs tests/player/blocks-latency.e2e.mjs tests/player/blocks-device.e2e.mjs tests/player/blocks-browsers.e2e.mjs",
+    "pack-game": "node tools/game/pack-game.mjs",
+    "game-cover": "node tools/game/capture-cover.mjs",
+    "test:build": "node --test \"tests/build/*.test.mjs\"",
+    "test:fast": "npm run validate && npm run validate:manifest && npm run smoke && npm run test:build && npm run test:player:unit && npm run test:api",
+    "player-shots": "node tests/player/shots.mjs",
+    "player-challenge-shots": "node tests/player/challenge-shots.mjs",
+    "page-shots": "node tests/pages/screenshots.mjs",
+    "challenge-shots": "node tests/pages/challenges.shots.mjs",
+    "admin-challenges-shots": "node tests/pages/admin-challenges.shots.mjs",
+    "admin-prize-shots": "node tests/pages/admin-prize.shots.mjs",
+    "test:pages": "node --test --test-concurrency=1 --test-timeout=240000 \"tests/pages/*.test.mjs\"",
+    "test:api": "npm test --prefix api",
+    "test:e2e": "node tests/e2e/run.mjs all",
+    "test:e2e:mock": "node tests/e2e/run.mjs mock",
+    "test:e2e:real": "node tests/e2e/run.mjs real",
+    "test:e2e:accounts": "node tests/e2e/run.mjs accounts",
+    "test:all": "npm run validate && npm run validate:manifest && npm run smoke && npm run test:build && npm run test:player && npm run test:pages && npm run test:api && npm run test:e2e",
+    "dev:api": "npm run dev:local --prefix api",
+    "dev:real": "node tools/build/dev-real.mjs",
+    "build:site": "node tools/build/build-site.mjs --out dist/site",
+    "bundle-preview": "node tools/build/bundle-preview.mjs",
+    "e2e-shots": "node tests/e2e/screenshots.mjs",
+    "lab-review": "node tests/e2e/lab1-review.mjs",
+    "lab-audit": "node --test --test-timeout=300000 tests/e2e/labaudit.test.mjs",
+    "lab-layout-audit": "node tests/e2e/lab-layout-audit.mjs",
+    "overflow-audit": "node tests/e2e/overflow-audit.mjs",
+    "smoke:site": "node tests/e2e/site-smoke.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "playwright": "^1.65.1"
+  }
+}

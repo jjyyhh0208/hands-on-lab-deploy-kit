@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>가입 · 로그인 · 핸즈온 랩</title>
+    <meta name="description" content="이메일로 가입하고 챌린지에 도전해요." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <link rel="stylesheet" href="../portal/kit.css" />
+    <link rel="stylesheet" href="../assets/css/challenges.css" />
+    <link rel="stylesheet" href="./login.css" />
+    <script src="../assets/js/shared/theme-init.js"></script>
+    <script src="../assets/js/shared/config.js"></script>
+  </head>
+  <body class="hl-page">
+    <header class="hl-topbar">
+      <div class="hl-container hl-topbar__inner">
+        <a class="hl-brand" href="../"><span class="hl-brand__mark" id="brandMark"></span>핸즈온 랩</a>
+        <div id="themeToggle"></div>
+      </div>
+    </header>
+
+    <main class="hl-main">
+      <div class="hl-container hl-container--narrow hl-login">
+        <header class="hl-login__head">
+          <span class="kit-eyebrow">가입 · 로그인</span>
+          <h1 class="kit-title">가입하고 챌린지에 도전해요</h1>
+        </header>
+
+        <div id="notice"></div>
+        <div id="stage" aria-live="polite" aria-busy="true"></div>
+
+        <section class="hl-card hl-login__privacy" aria-labelledby="privacy-title" id="privacy">
+          <h2 id="privacy-title" class="hl-card__title">이메일은 이렇게 써요</h2>
+          <ul class="hl-login__rows">
+            <li class="hl-login__row">
+              <span class="hl-login__ico" aria-hidden="true"></span>
+              <div><strong>저장하는 것</strong><p>이메일 주소, 닉네임, 챌린지 진행 기록과 포인트를 저장해요. 챌린지를 언제 시작하고 끝냈는지, 문제마다 맞혔는지 틀렸는지도 시각과 함께 내 계정에 연결해 기록하고, 행사가 끝나 운영자가 삭제하면 함께 지워져요. 비밀번호·이름·전화번호는 받지 않아요.</p></div>
+            </li>
+            <li class="hl-login__row">
+              <span class="hl-login__ico" aria-hidden="true"></span>
+              <div><strong>누가 볼 수 있나요</strong><p>내 기록은 나만 볼 수 있어요. 교육을 운영하는 강사(관리자)는 이메일을 포함해 기록을 볼 수 있어요. 순위표나 다른 사람 목록은 없어요.</p></div>
+            </li>
+          </ul>
+          <p class="hl-ch-note" id="demoNote" hidden>지금은 체험 환경이에요. 입력한 이메일은 이 브라우저에만 저장돼요.</p>
+        </section>
+      </div>
+    </main>
+
+    <noscript><p style="padding: 24px; text-align: center">이 페이지는 JavaScript가 필요해요.</p></noscript>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

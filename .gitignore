@@ -1,0 +1,43 @@
+# dependencies
+node_modules/
+api/node_modules/
+api/dist/
+
+# secrets / local config
+.env
+.env.*
+!.env.example
+local.settings.json
+*.pem
+*.pfx
+
+# browser profiles & auth state (capture tooling must never commit these)
+.auth/
+**/.auth/
+playwright-profile/
+**/playwright-profile/
+browser-profile/
+**/browser-profile/
+auth-state*.json
+storage-state*.json
+storageState*.json
+
+# capture output (raw recordings / screenshots before curation)
+tools/capture/out/
+
+# deployment: local settings only (no secrets live here, but subscription ids stay out of the repo)
+tools/deploy/deploy.local.json
+
+# build output & test/review artifacts
+dist/
+.playwright/
+playwright-report/
+test-results/
+.tmp/
+
+# os / editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json

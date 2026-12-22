@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "labs": [
+    {
+      "id": "e2e-intro",
+      "title": "소개 화면 샘플 랩 (E2E)",
+      "subtitle": "섹션 소개 화면과 비교/카드/흐름 블록을 확인하는 테스트용 합성 랩이에요. 게시되는 랩이 아니에요.",
+      "version": "1.0.0",
+      "capturedAt": "2026-11-24",
+      "status": "example",
+      "path": "labs/e2e-intro/lab.json",
+      "thumbnail": "labs/e2e-intro/shots/home.png",
+      "viewport": {
+        "w": 1280,
+        "h": 720
+      },
+      "totals": {
+        "sections": 3,
+        "steps": 4,
+        "actions": 6,
+        "estMinutes": 5
+      },
+      "sections": [
+        {
+          "id": "1-1",
+          "title": "시작 전에 알아둘 것",
+          "summary": "앱이 어디서 어떻게 돌아가는지 먼저 알아봐요.",
+          "estMinutes": 2,
+          "stepCount": 2,
+          "actionCount": 3,
+          "steps": [
+            {
+              "id": "1-1-01",
+              "title": "시작 버튼 누르기",
+              "actions": 1
+            },
+            {
+              "id": "1-1-02",
+              "title": "문장 입력하고 보내기",
+              "actions": 2
+            }
+          ]
+        },
+        {
+          "id": "2-1",
+          "title": "채팅과 Cowork 비교",
+          "summary": "왜 채팅을 쓰고 Cowork 는 쓰지 않는지 알아봐요.",
+          "estMinutes": 2,
+          "stepCount": 1,
+          "actionCount": 2,
+          "steps": [
+            {
+              "id": "2-1-01",
+              "title": "채팅으로 물어보기",
+              "actions": 2
+            }
+          ]
+        },
+        {
+          "id": "3-1",
+          "title": "마무리",
+          "summary": "소개 화면이 없는 섹션이에요.",
+          "estMinutes": 1,
+          "stepCount": 1,
+          "actionCount": 1,
+          "steps": [
+            {
+              "id": "3-1-01",
+              "title": "공유하기",
+              "actions": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e2e-multi",
+      "title": "E2E 합성 랩 (3섹션)",
+      "subtitle": "통합 테스트용 합성 랩이에요. 게시되는 랩이 아니에요.",
+      "version": "1.0.0",
+      "capturedAt": "2026-11-23",
+      "status": "example",
+      "path": "labs/e2e-multi/lab.json",
+      "thumbnail": "labs/e2e-multi/shots/home.png",
+      "viewport": {
+        "w": 1280,
+        "h": 720
+      },
+      "totals": {
+        "sections": 3,
+        "steps": 4,
+        "actions": 6,
+        "estMinutes": 5
+      },
+      "sections": [
+        {
+          "id": "1-1",
+          "title": "시작과 입력",
+          "summary": "버튼을 누르고 문장을 입력해요.",
+          "estMinutes": 2,
+          "stepCount": 2,
+          "actionCount": 3,
+          "steps": [
+            {
+              "id": "1-1-01",
+              "title": "시작 버튼 누르기",
+              "actions": 1
+            },
+            {
+              "id": "1-1-02",
+              "title": "문장 입력하고 보내기",
+              "actions": 2
+            }
+          ]
+        },
+        {
+          "id": "2-1",
+          "title": "파일 올리기",
+          "summary": "대화상자에서 파일을 골라요.",
+          "estMinutes": 2,
+          "stepCount": 1,
+          "actionCount": 2,
+          "steps": [
+            {
+              "id": "2-1-01",
+              "title": "파일 올리기",
+              "actions": 2
+            }
+          ]
+        },
+        {
+          "id": "3-1",
+          "title": "마무리",
+          "summary": "결과를 공유해요.",
+          "estMinutes": 1,
+          "stepCount": 1,
+          "actionCount": 1,
+          "steps": [
+            {
+              "id": "3-1-01",
+              "title": "공유하기",
+              "actions": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

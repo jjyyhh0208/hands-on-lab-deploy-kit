@@ -1,0 +1,206 @@
+{
+  "v": 2,
+  "questions": "SURFER_DATA.questions",
+  "assets": {
+    "bldg_brick": {
+      "kind": "dataurl",
+      "mime": "image/jpeg",
+      "size": 134080,
+      "parts": [
+        "bldg_brick.488d54c75a.jpg"
+      ]
+    },
+    "bldg_glass": {
+      "kind": "dataurl",
+      "mime": "image/jpeg",
+      "size": 131216,
+      "parts": [
+        "bldg_glass.3ce3b3844a.jpg"
+      ]
+    },
+    "concrete_diff": {
+      "kind": "dataurl",
+      "mime": "image/jpeg",
+      "size": 85758,
+      "parts": [
+        "concrete_diff.39f6bff430.jpg"
+      ]
+    },
+    "concrete_nor": {
+      "kind": "dataurl",
+      "mime": "image/jpeg",
+      "size": 20203,
+      "parts": [
+        "concrete_nor.61d718fac9.jpg"
+      ]
+    },
+    "concrete_rough": {
+      "kind": "dataurl",
+      "mime": "image/jpeg",
+      "size": 24507,
+      "parts": [
+        "concrete_rough.2ce81e48a9.jpg"
+      ]
+    },
+    "gravel_diff": {
+      "kind": "dataurl",
+      "mime": "image/jpeg",
+      "size": 110607,
+      "parts": [
+        "gravel_diff.bbc705a970.jpg"
+      ]
+    },
+    "gravel_nor": {
+      "kind": "dataurl",
+      "mime": "image/jpeg",
+      "size": 58872,
+      "parts": [
+        "gravel_nor.17394ec280.jpg"
+      ]
+    },
+    "gravel_rough": {
+      "kind": "dataurl",
+      "mime": "image/jpeg",
+      "size": 47788,
+      "parts": [
+        "gravel_rough.f4fe62cc8b.jpg"
+      ]
+    },
+    "metal_diff": {
+      "kind": "dataurl",
+      "mime": "image/jpeg",
+      "size": 34163,
+      "parts": [
+        "metal_diff.86c2a3d094.jpg"
+      ]
+    },
+    "metal_nor": {
+      "kind": "dataurl",
+      "mime": "image/jpeg",
+      "size": 9225,
+      "parts": [
+        "metal_nor.b19bf2044a.jpg"
+      ]
+    },
+    "metal_rough": {
+      "kind": "dataurl",
+      "mime": "image/jpeg",
+      "size": 65728,
+      "parts": [
+        "metal_rough.5d0aeaf833.jpg"
+      ]
+    },
+    "train_front": {
+      "kind": "dataurl",
+      "mime": "image/jpeg",
+      "size": 80709,
+      "parts": [
+        "train_front.605320e467.jpg"
+      ]
+    },
+    "train_side": {
+      "kind": "dataurl",
+      "mime": "image/jpeg",
+      "size": 68163,
+      "parts": [
+        "train_side.f87928880f.jpg"
+      ]
+    },
+    "wall_diff": {
+      "kind": "dataurl",
+      "mime": "image/jpeg",
+      "size": 20900,
+      "parts": [
+        "wall_diff.eb8151bdd4.jpg"
+      ]
+    },
+    "wall_nor": {
+      "kind": "dataurl",
+      "mime": "image/jpeg",
+      "size": 31729,
+      "parts": [
+        "wall_nor.cca1810ed3.jpg"
+      ]
+    },
+    "wall_rough": {
+      "kind": "dataurl",
+      "mime": "image/jpeg",
+      "size": 2305,
+      "parts": [
+        "wall_rough.fc05d196f9.jpg"
+      ]
+    },
+    "wood_diff": {
+      "kind": "dataurl",
+      "mime": "image/jpeg",
+      "size": 54266,
+      "parts": [
+        "wood_diff.103ff366e7.jpg"
+      ]
+    },
+    "wood_nor": {
+      "kind": "dataurl",
+      "mime": "image/jpeg",
+      "size": 7149,
+      "parts": [
+        "wood_nor.05d71e7897.jpg"
+      ]
+    },
+    "wood_rough": {
+      "kind": "dataurl",
+      "mime": "image/jpeg",
+      "size": 20195,
+      "parts": [
+        "wood_rough.8cc392fec0.jpg"
+      ]
+    },
+    "char_fox": {
+      "kind": "raw",
+      "size": 162852,
+      "parts": [
+        "char_fox.d97044e701.bin"
+      ]
+    },
+    "char_robot": {
+      "kind": "raw",
+      "size": 463988,
+      "parts": [
+        "char_robot.047f5e5fb3.bin"
+      ]
+    },
+    "char_soldier": {
+      "kind": "raw",
+      "size": 2160468,
+      "parts": [
+        "char_soldier.dfb230fc1f.0.bin",
+        "char_soldier.dfb230fc1f.1.bin",
+        "char_soldier.dfb230fc1f.2.bin"
+      ]
+    },
+    "char_worker": {
+      "kind": "raw",
+      "size": 438044,
+      "parts": [
+        "char_worker.b7001eaeea.bin"
+      ]
+    },
+    "char_xbot": {
+      "kind": "raw",
+      "size": 2930032,
+      "parts": [
+        "char_xbot.002f8d269d.0.bin",
+        "char_xbot.002f8d269d.1.bin",
+        "char_xbot.002f8d269d.2.bin",
+        "char_xbot.002f8d269d.3.bin"
+      ]
+    },
+    "sky_hdr": {
+      "kind": "raw",
+      "size": 1190247,
+      "parts": [
+        "sky_hdr.cec532d8dd.0.bin",
+        "sky_hdr.cec532d8dd.1.bin"
+      ]
+    }
+  }
+}

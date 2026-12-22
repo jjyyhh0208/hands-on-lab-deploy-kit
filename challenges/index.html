@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>챌린지 · 핸즈온 랩</title>
+    <meta name="description" content="짧은 챌린지를 끝까지 해내면 포인트를 받아요. 로그인하면 내 진행 상황이 저장돼요." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <link rel="stylesheet" href="../portal/kit.css" />
+    <link rel="stylesheet" href="../assets/css/challenges.css" />
+    <script src="../assets/js/shared/theme-init.js"></script>
+    <script src="../assets/js/shared/config.js"></script>
+  </head>
+  <body class="hl-page">
+    <header class="hl-topbar">
+      <div class="hl-container hl-topbar__inner">
+        <a class="hl-brand" href="../"><span class="hl-brand__mark" id="brandMark"></span>핸즈온 랩</a>
+        <div id="themeToggle"></div>
+      </div>
+    </header>
+
+    <main class="hl-main">
+      <div class="hl-container hl-ch-page">
+        <header class="hl-ch-head">
+          <div class="hl-ch-head__copy">
+            <span class="kit-eyebrow">챌린지</span>
+            <h1 class="kit-title">짧게 도전하고<br />포인트를 모아요</h1>
+            <p class="kit-lead">10분 안팎의 챌린지를 끝까지 해내면 포인트를 받아요. 챌린지마다 한 번만 받을 수 있어요.</p>
+          </div>
+          <div class="hl-ch-head__user" id="userSlot"></div>
+        </header>
+
+        <div id="notice"></div>
+        <section id="points" aria-label="내 포인트"></section>
+
+        <section class="hl-stack" style="--hl-gap: 20px" aria-labelledby="list-title">
+          <div class="hl-ch-sechead">
+            <div>
+              <h2 id="list-title">챌린지 목록</h2>
+              <p id="listSub"></p>
+            </div>
+            <span class="hl-chip" id="listCount" hidden></span>
+          </div>
+          <div id="list" aria-live="polite" aria-busy="true"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="hl-container ptl-foot" style="padding-block: 32px; color: var(--hl-ink-3); font-size: var(--hl-fs-sm)">
+      핸즈온 랩 · <a class="kit-link-quiet" href="../">처음으로</a><span id="classFootLink" hidden> · <a class="kit-link-quiet" href="../join/">클래스 참여</a></span>
+    </footer>
+    <noscript><p style="padding: 24px; text-align: center">이 페이지는 JavaScript가 필요해요.</p></noscript>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

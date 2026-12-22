@@ -1,0 +1,69 @@
+{
+  "$schema": "../../../../schema/lab.schema.json",
+  "id": "ch-ok",
+  "title": "합성 챌린지 (정상)",
+  "subtitle": "챌린지 계약 테스트용 합성 챌린지예요. 게시되는 랩이 아니에요.",
+  "version": "1.0.0",
+  "capturedAt": "2026-11-25",
+  "status": "published",
+  "kind": "challenge",
+  "points": 50,
+  "estMinutes": 10,
+  "order": 1,
+  "category": "copilot-cowork",
+  "tags": ["copilot", "입문"],
+  "summary": "버튼을 누르고, 문장을 입력하고, 긴 화면을 끝까지 내려 봐요.",
+  "thumbnail": "shots/home.png",
+  "viewport": { "w": 1280, "h": 720 },
+  "sections": [
+    {
+      "id": "1-1",
+      "title": "챌린지",
+      "summary": "클릭, 입력, 스크롤을 한 번씩 해요.",
+      "estMinutes": 10,
+      "steps": [
+        {
+          "id": "1-1-01",
+          "title": "시작 버튼 누르기",
+          "url": "e2e.test/home",
+          "body": [{ "t": "p", "html": "<b>시작</b> 버튼을 눌러요." }],
+          "actions": [{ "id": "start", "kind": "click", "img": "shots/home.png", "box": [260, 440, 220, 60], "label": "시작 버튼", "hint": "왼쪽 아래 파란 버튼이에요." }]
+        },
+        {
+          "id": "1-1-02",
+          "title": "문장 입력하고 보내기",
+          "url": "e2e.test/chat",
+          "body": [{ "t": "copy", "label": "입력할 문장", "text": "Hello Copilot" }],
+          "actions": [
+            { "id": "type", "kind": "input", "img": "shots/prompt.png", "box": [260, 612, 760, 64], "label": "입력창", "hint": "아래쪽 입력창이에요.", "value": "Hello Copilot", "match": "normalized" },
+            { "id": "send", "kind": "click", "img": "shots/prompt.png", "box": [966, 622, 44, 44], "label": "보내기 버튼", "hint": "입력창 오른쪽 파란 동그라미예요." }
+          ]
+        },
+        {
+          "id": "1-1-03",
+          "title": "긴 답변 끝까지 읽기",
+          "url": "e2e.test/feed",
+          "body": [{ "t": "p", "html": "답변을 <b>맨 아래</b>까지 내려요." }],
+          "actions": [
+            {
+              "id": "read-all",
+              "kind": "scroll",
+              "img": "shots/base-a.png",
+              "label": "긴 답변",
+              "hint": "마우스 휠이나 스크롤바로 맨 아래 초록색 줄이 보일 때까지 내려요.",
+              "scroll": { "box": [240, 120, 800, 480], "img": "shots/feed-2400.png", "contentHeight": 2400 },
+              "reveal": [120, 2220, 680, 120]
+            }
+          ]
+        },
+        {
+          "id": "1-1-04",
+          "title": "끝내기",
+          "url": "e2e.test/done",
+          "body": [{ "t": "p", "html": "완료 버튼을 눌러요." }],
+          "actions": [{ "id": "finish", "kind": "click", "img": "shots/done.png", "box": [1040, 90, 160, 52], "label": "완료 버튼", "hint": "오른쪽 위 파란 버튼이에요." }]
+        }
+      ]
+    }
+  ]
+}

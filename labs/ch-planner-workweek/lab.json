@@ -1,0 +1,1372 @@
+{
+  "$schema": "../../schema/lab.schema.json",
+  "id": "ch-planner-workweek",
+  "title": "챌린지: Copilot 과 Planner 로 한 주 운영하기 ① 월·화",
+  "subtitle": "월요일에는 Copilot(업무 AI 도우미)에게 이번 주 급한 일의 순서를 묻고, 화요일에는 계획 도우미(Planner Agent)로 발표회 계획을 짜서 팀과 나눠요 (실제 화면 캡처 2026-11-30)",
+  "version": "1.0.0",
+  "capturedAt": "2026-11-30",
+  "status": "published",
+  "kind": "challenge",
+  "points": 150,
+  "estMinutes": 10,
+  "order": 10,
+  "category": "copilot-cowork",
+  "tags": [
+    "Planner",
+    "Planner Agent",
+    "Copilot 채팅",
+    "계획"
+  ],
+  "summary": "월요일: Copilot 에게 급한 일의 순서를 묻고 할 일을 추가해요. 화요일: 계획 도우미로 발표회 계획을 짜서 Planner(할 일 정리 앱)에 저장하고 팀과 공유해요.",
+  "thumbnail": "shots/1-1-247.png",
+  "viewport": {
+    "w": 1600,
+    "h": 1000
+  },
+  "sections": [
+    {
+      "id": "1-1",
+      "title": "월요일 급한 일 묻기, 화요일 계획 짜기",
+      "summary": "Copilot 에게 급한 일의 순서를 묻고 할 일을 추가한 뒤, 계획 도우미(Planner Agent)로 발표회 계획을 만들어 팀과 공유하고 담당자를 정해요.",
+      "estMinutes": 10,
+      "intro": {
+        "title": "월요일에는 묻고, 화요일에는 계획을 짜요",
+        "lead": "가상의 회사 다온테크에서 한 주를 보내며, 업무 AI 도우미와 할 일 정리 앱을 써 봐요.",
+        "blocks": [
+          {
+            "t": "cards",
+            "title": "먼저 알아 둘 말",
+            "items": [
+              {
+                "icon": "sparkle",
+                "title": "Copilot",
+                "text": "문장으로 묻고 시키면 업무를 도와주는 Microsoft 의 AI 도우미예요."
+              },
+              {
+                "icon": "layers",
+                "title": "Planner",
+                "text": "해야 할 일을 카드로 만들어 담당자·마감일과 함께 한곳에 모아 보는 Microsoft 앱이에요."
+              },
+              {
+                "icon": "hand",
+                "title": "에이전트",
+                "text": "Copilot 안에서 정해진 일을 대신 해 주는 도우미예요. 오늘은 Planner 일을 맡는 도우미를 써요."
+              }
+            ]
+          },
+          {
+            "t": "flow",
+            "title": "오늘 해 볼 일",
+            "items": [
+              {
+                "icon": "chat",
+                "title": "월요일 ①",
+                "text": "Copilot 에게 이번 주 급한 일의 순서 묻기"
+              },
+              {
+                "icon": "check-circle",
+                "title": "월요일 ②",
+                "text": "말로 할 일 추가하고 메일 초안(보내기 전 메일) 만들기"
+              },
+              {
+                "icon": "sparkle",
+                "title": "화요일 ①",
+                "text": "계획 도우미로 발표일부터 거꾸로 계획 짜기"
+              },
+              {
+                "icon": "users",
+                "title": "화요일 ②",
+                "text": "팀과 공유하고 일 맡을 사람 정하기"
+              }
+            ]
+          },
+          {
+            "t": "note",
+            "tone": "info",
+            "html": "코드는 쓰지 않아요. 전부 <b>말로 시키고, 화면에서 확인</b>해요. 앱이나 도우미가 처음 나올 때마다 <b>설명 창</b>이 열려서 무엇인지 알려 줘요. 이 챌린지는 두 편 중 첫 번째(월·화)예요."
+          }
+        ],
+        "startLabel": "챌린지 시작하기"
+      },
+      "steps": [
+        {
+          "id": "1-1-01",
+          "title": "이번 주 할 일을 Copilot 에게 묻기",
+          "url": "copilot.cloud.microsoft/home",
+          "body": [
+            {
+              "t": "p",
+              "html": "월요일 아침이에요. 오늘은 <b>가상의 회사 다온테크</b>에서 모바일 앱 \"마이다온\" 출시를 맡은 담당자가 되어 한 주를 보내 봐요."
+            },
+            {
+              "t": "p",
+              "html": "오늘은 <b>Copilot</b>(AI 도우미)에게 말로 시켜서 <b>Planner</b>(할 일 정리 앱)의 일을 다뤄 봐요."
+            },
+            {
+              "t": "p",
+              "html": "Copilot 홈의 큰 입력창을 눌러 아래 문장을 <b>직접 입력</b>하세요. 입력하면 Copilot 설명이 나와요."
+            },
+            {
+              "t": "copy",
+              "label": "입력할 문장",
+              "text": "마이다온 앱 출시 계획의 Planner 작업을 보여 주고, 이번 주에 무엇이 가장 급한지 우선순위를 정해 주세요. 메일, 채팅, 회의에서 후속 조치가 필요한 것도 포함해 주세요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "\"우선순위\"는 무엇부터 해야 하는지 순서예요. \"후속 조치\"는 이어서 해야 할 일이에요. 다른 연습 자료와 섞이지 않게 계획 이름(\"마이다온 앱 출시 계획\")을 문장에 넣었어요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "input",
+              "img": "shots/1-1-245.png",
+              "box": [588, 461, 665, 28],
+              "label": "Copilot 입력창",
+              "hint": "화면 가운데 큰 입력창이에요. \"Copilot에 메시지 보내기\"라고 적혀 있어요.",
+              "value": "마이다온 앱 출시 계획의 Planner 작업을 보여 주고, 이번 주에 무엇이 가장 급한지 우선순위를 정해 주세요. 메일, 채팅, 회의에서 후속 조치가 필요한 것도 포함해 주세요.",
+              "match": "normalized",
+              "popup": {
+                "title": "Copilot 은 뭐예요?",
+                "lead": "Copilot 은 문장으로 묻고 시키면 업무를 도와주는 AI(인공지능) 도우미예요.",
+                "blocks": [
+                  {
+                    "t": "cards",
+                    "items": [
+                      {
+                        "icon": "sparkle",
+                        "title": "무슨 일을 해 줘요?",
+                        "text": "내 메일·채팅·회의·파일을 참고해서 답해 주고, 문서나 메일 초안도 만들어 줘요."
+                      },
+                      {
+                        "icon": "info",
+                        "title": "Planner 는 뭐예요?",
+                        "text": "Planner 는 해야 할 일을 카드로 만들어 담당자·마감일과 함께 한곳에 모아 보는 Microsoft 앱이에요."
+                      },
+                      {
+                        "icon": "cursor",
+                        "title": "어디서 열어요?",
+                        "text": "웹 주소 copilot.cloud.microsoft 에서 열어요. Teams(회사 채팅 앱) 안의 Copilot 에서도 쓸 수 있어요."
+                      },
+                      {
+                        "icon": "arrow-right",
+                        "title": "지금은 뭘 해요?",
+                        "text": "방금 입력한 문장을 보내서, 이번 주에 무엇부터 해야 하는지 물어볼 거예요."
+                      }
+                    ]
+                  }
+                ],
+                "confirmLabel": "알겠어요"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-02",
+          "title": "보내서 우선순위 받기",
+          "url": "copilot.cloud.microsoft/home",
+          "body": [
+            {
+              "t": "p",
+              "html": "입력창 오른쪽 아래의 <b>보내기</b>를 눌러요. Copilot 이 Planner 의 작업과 내 메일·채팅·회의를 함께 읽고 답을 만들어요. 잠깐 기다려요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-247.png",
+              "box": [1244, 523, 32, 32],
+              "label": "보내기 버튼",
+              "hint": "입력창 오른쪽 아래의 동그란 화살표 단추예요.",
+              "wait": {
+                "img": "shots/1-1-248.png",
+                "ms": 8000,
+                "label": "Copilot 이 Planner 작업을 읽는 중…"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-03",
+          "title": "우선순위 답변 읽어 보기",
+          "url": "copilot.cloud.microsoft/chat",
+          "body": [
+            {
+              "t": "p",
+              "html": "이번 주 우선순위가 정리됐어요. <b>마감일이 지난 작업</b>부터 순서대로 나열돼요. 답변 영역 안에서 <b>아래로 스크롤</b>해서 맨 아래 결론까지 읽어 봐요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "작업 이름과 마감일은 Planner 에서 왔고, 문장은 Copilot 이 정리한 거예요. 실행할 때마다 표현은 조금씩 달라요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "scroll",
+              "img": "shots/1-1-249.png",
+              "label": "답변 맨 아래",
+              "hint": "답변 영역 안쪽에서 마우스 휠을 아래로 굴려 맨 아래 \"출처\" 단추가 보일 때까지 내려요.",
+              "scroll": {
+                "box": [261, 47, 1339, 943],
+                "img": "shots/1-1-250.png",
+                "contentHeight": 1861,
+                "meta": {
+                  "capture": {
+                    "frames": 3,
+                    "stepPx": 723,
+                    "overlapPx": 220,
+                    "scrollHeight": 1861,
+                    "hiddenSelectors": [
+                      "div.S1BkRFRU",
+                      "button.fui-Button",
+                      "div.___1qxrnou",
+                      "div.___1ql98k3"
+                    ],
+                    "seamMaxDiff": 0,
+                    "baseDiff": 8.96,
+                    "capturedAt": "2026-11-30"
+                  }
+                }
+              },
+              "reveal": [449, 1423, 105, 33]
+            }
+          ]
+        },
+        {
+          "id": "1-1-04",
+          "title": "답이 어디서 왔는지 출처 보기",
+          "url": "copilot.cloud.microsoft/chat",
+          "body": [
+            {
+              "t": "p",
+              "html": "답변 아래의 <b>출처</b>를 누르면 Copilot 이 어떤 자료를 읽었는지 오른쪽에 보여 줘요. 설명을 읽은 뒤, 확인했으면 오른쪽 위의 <b>X</b>로 닫아요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-252.png",
+              "box": [710, 552, 105, 33],
+              "label": "출처 단추",
+              "hint": "답변 맨 아래, 좋아요·싫어요 단추 오른쪽의 \"출처\"예요.",
+              "popup": {
+                "title": "출처 창은 뭐예요?",
+                "lead": "Copilot 이 답을 만들 때 읽은 자료의 목록이에요.",
+                "blocks": [
+                  {
+                    "t": "cards",
+                    "items": [
+                      {
+                        "icon": "info",
+                        "title": "무엇이 나와요?",
+                        "text": "메일, 문서, Planner 같은 자료 이름이 나와요. 답이 어디서 왔는지 확인할 수 있어요."
+                      },
+                      {
+                        "icon": "cursor",
+                        "title": "어디서 열어요?",
+                        "text": "답변 맨 아래의 \"출처\" 단추를 누르면 오른쪽에 열려요."
+                      },
+                      {
+                        "icon": "arrow-right",
+                        "title": "지금은 뭘 해요?",
+                        "text": "\"Planner Plugin\"(Copilot 이 Planner 를 읽을 때 쓰는 연결 기능)이 보이는지 찾아봐요."
+                      }
+                    ]
+                  }
+                ],
+                "confirmLabel": "알겠어요"
+              }
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-253.png",
+              "box": [1548, 12, 32, 30],
+              "label": "원본 창 닫기",
+              "hint": "오른쪽에 열린 \"원본\" 창의 맨 오른쪽 위에 있는 X 단추예요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-05",
+          "title": "Planner 에 작업 추가하라고 말하기",
+          "url": "copilot.cloud.microsoft/chat",
+          "body": [
+            {
+              "t": "p",
+              "html": "이제 말만 하면 Planner 에 작업이 만들어져요. 수정된 출시 브리프(출시 내용을 핵심만 적은 요약 문서)를 받아야 금요일 발표 자료를 끝낼 수 있어서, 그 일을 계획에 작업으로 추가해 달라고 해요. 입력창을 눌러 아래 문장을 <b>직접 입력</b>하세요."
+            },
+            {
+              "t": "copy",
+              "label": "입력할 문장",
+              "text": "마이다온 앱 출시 계획에 \"Lisa Taylor에게 수정된 출시 브리프 받기\" 작업을 추가해 주세요. 마감일은 이번 주 수요일(12월 2일)이고, 금요일 출시 검토 발표 자료에 쓸 수정된 브리프를 받는 작업이에요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "input",
+              "img": "shots/1-1-255.png",
+              "box": [564, 868, 713, 28],
+              "label": "Copilot 입력창",
+              "hint": "화면 아래의 입력창이에요. \"Copilot에 메시지 보내기\"라고 적혀 있어요.",
+              "value": "마이다온 앱 출시 계획에 \"Lisa Taylor에게 수정된 출시 브리프 받기\" 작업을 추가해 주세요. 마감일은 이번 주 수요일(12월 2일)이고, 금요일 출시 검토 발표 자료에 쓸 수정된 브리프를 받는 작업이에요.",
+              "match": "normalized"
+            }
+          ]
+        },
+        {
+          "id": "1-1-06",
+          "title": "작업이 추가됐는지 확인하기",
+          "url": "copilot.cloud.microsoft/chat",
+          "body": [
+            {
+              "t": "p",
+              "html": "<b>보내기</b>를 누르면 Copilot 이 Planner 계획에 작업을 만들고, 이름·마감일·상태를 알려 줘요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-257.png",
+              "box": [1268, 916, 32, 32],
+              "label": "보내기 버튼",
+              "hint": "입력창 오른쪽 아래의 동그란 화살표 단추예요.",
+              "wait": {
+                "img": "shots/1-1-258.png",
+                "ms": 7000,
+                "label": "Planner 에 작업을 만드는 중…"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-07",
+          "title": "만든 작업의 세부 내용 물어보기",
+          "url": "copilot.cloud.microsoft/chat",
+          "body": [
+            {
+              "t": "p",
+              "html": "방금 만든 작업이 Planner 에 제대로 들어갔는지 확인해요. 입력창을 눌러 아래 문장을 <b>직접 입력</b>하세요."
+            },
+            {
+              "t": "copy",
+              "label": "입력할 문장",
+              "text": "방금 추가한 \"Lisa Taylor에게 수정된 출시 브리프 받기\" 작업의 마감일, 상태, 우선순위와 이어서 할 일을 알려 주세요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "Planner 에 들어간 작업은 계획을 함께 쓰는 팀원들도 볼 수 있어요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "input",
+              "img": "shots/1-1-260.png",
+              "box": [564, 868, 713, 28],
+              "label": "Copilot 입력창",
+              "hint": "화면 아래의 입력창이에요.",
+              "value": "방금 추가한 \"Lisa Taylor에게 수정된 출시 브리프 받기\" 작업의 마감일, 상태, 우선순위와 이어서 할 일을 알려 주세요.",
+              "match": "normalized"
+            }
+          ]
+        },
+        {
+          "id": "1-1-08",
+          "title": "작업 내용 확인하기",
+          "url": "copilot.cloud.microsoft/chat",
+          "body": [
+            {
+              "t": "p",
+              "html": "<b>보내기</b>를 눌러요. Copilot 이 Planner 에서 방금 만든 작업을 다시 읽어 상태, 마감일, 이어서 할 일을 알려 줘요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-262.png",
+              "box": [1268, 916, 32, 32],
+              "label": "보내기 버튼",
+              "hint": "입력창 오른쪽 아래의 동그란 화살표 단추예요.",
+              "wait": {
+                "img": "shots/1-1-263.png",
+                "ms": 7000,
+                "label": "Planner 에서 작업 정보를 읽는 중…"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-09",
+          "title": "바로 이어서 메일로 재촉하기",
+          "url": "copilot.cloud.microsoft/chat",
+          "body": [
+            {
+              "t": "p",
+              "html": "작업만 만들어 두면 잊기 쉬워요. 같은 대화에서 지금 바로 담당자에게 메일을 쓰도록 해요. 입력창을 눌러 아래 문장을 <b>직접 입력</b>하세요."
+            },
+            {
+              "t": "copy",
+              "label": "입력할 문장",
+              "text": "Lisa Taylor에게 수정된 출시 브리프를 오늘 보내 달라고 요청하는 짧은 메일을 보내 주세요. 금요일 출시 검토 발표 자료에 영향이 있다고 알려 주세요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "input",
+              "img": "shots/1-1-265.png",
+              "box": [564, 868, 713, 28],
+              "label": "Copilot 입력창",
+              "hint": "화면 아래의 입력창이에요.",
+              "value": "Lisa Taylor에게 수정된 출시 브리프를 오늘 보내 달라고 요청하는 짧은 메일을 보내 주세요. 금요일 출시 검토 발표 자료에 영향이 있다고 알려 주세요.",
+              "match": "normalized"
+            }
+          ]
+        },
+        {
+          "id": "1-1-10",
+          "title": "메일 초안 만들기",
+          "url": "copilot.cloud.microsoft/chat",
+          "body": [
+            {
+              "t": "p",
+              "html": "<b>보내기</b>를 눌러요. Copilot 이 받는 사람을 회사 직원 목록에서 찾아, 보내기 전의 메일인 <b>메일 초안</b> 카드를 만들어 줘요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-267.png",
+              "box": [1268, 916, 32, 32],
+              "label": "보내기 버튼",
+              "hint": "입력창 오른쪽 아래의 동그란 화살표 단추예요.",
+              "wait": {
+                "img": "shots/1-1-268.png",
+                "ms": 7000,
+                "label": "Outlook 메일 초안을 만드는 중…"
+              },
+              "popup": {
+                "title": "메일 초안 카드는 뭐예요?",
+                "lead": "Copilot 이 써 둔 메일을 보내기 전에 미리 보여 주는 카드예요.",
+                "blocks": [
+                  {
+                    "t": "cards",
+                    "items": [
+                      {
+                        "icon": "info",
+                        "title": "Outlook 은 뭐예요?",
+                        "text": "Outlook 은 회사 메일과 일정을 쓰는 Microsoft 앱이에요. 이 카드도 Outlook 과 이어져 있어요."
+                      },
+                      {
+                        "icon": "file",
+                        "title": "카드에는 뭐가 있어요?",
+                        "text": "받는 사람, 제목, 내용이 있고 \"보내기\"와 \"열기\" 단추가 있어요."
+                      },
+                      {
+                        "icon": "shield",
+                        "title": "보내기 전에는요?",
+                        "text": "\"보내기\"를 누르기 전에는 메일이 나가지 않아요. 내용을 읽어 보고 직접 보내요."
+                      }
+                    ]
+                  }
+                ],
+                "confirmLabel": "알겠어요"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-11",
+          "title": "초안을 확인하고 메일 보내기",
+          "url": "copilot.cloud.microsoft/chat",
+          "body": [
+            {
+              "t": "p",
+              "html": "카드의 받는 사람(<b>Lisa Taylor</b>)과 내용을 읽어 봐요. 금요일 발표 자료에 영향이 있다는 이유가 들어 있으면 돼요. 괜찮으면 카드의 <b>보내기</b>를 눌러요."
+            },
+            {
+              "t": "note",
+              "tone": "tip",
+              "html": "월요일 정리: 먼저 묻고(우선순위), 바로 행동해요(작업 추가, 메일). 한 대화 안에서 모두 끝났어요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-269.png",
+              "box": [568, 510, 87, 32],
+              "label": "메일 카드의 보내기",
+              "hint": "답변 위쪽 Outlook 메일 카드 왼쪽 아래의 검은 \"보내기\" 단추예요. (입력창 옆의 동그란 화살표와 헷갈리지 마세요.)",
+              "wait": {
+                "img": "shots/1-1-270.png",
+                "ms": 6000,
+                "label": "메일을 보내는 중…"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-13",
+          "title": "화요일, 플러그 인 메뉴 열기",
+          "url": "copilot.cloud.microsoft/chat",
+          "body": [
+            {
+              "t": "p",
+              "html": "화요일이에요. 새 프로젝트가 생겼어요: <b>사내 AI 활용 발표회</b>. 날짜(2027년 1월 20일)는 이미 정해졌고, 이제 그 날짜에서 거꾸로 세어 일정을 짜야 해요."
+            },
+            {
+              "t": "p",
+              "html": "계획 만들기를 대신 해 주는 도우미인 <b>Planner Agent</b>(플래너 에이전트)를 써요. 도우미는 왼쪽 메뉴의 <b>플러그 인</b>(Copilot 에 붙여 쓰는 기능 모음)에 있어요. 눌러요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-270.png",
+              "box": [8, 228, 229, 32],
+              "label": "플러그 인 메뉴",
+              "hint": "왼쪽 메뉴에서 \"자동화\" 아래, \"에이전트\" 위에 있는 \"플러그 인\"이에요.",
+              "popup": {
+                "title": "플러그 인 화면은 뭐예요?",
+                "lead": "Copilot 에 붙여 쓰는 도우미와 추가 기능을 한곳에 모아 둔 화면이에요.",
+                "blocks": [
+                  {
+                    "t": "cards",
+                    "items": [
+                      {
+                        "icon": "layers",
+                        "title": "무엇이 모여 있어요?",
+                        "text": "에이전트(정해진 일을 대신 해 주는 도우미)와 다른 서비스와의 연결이 있어요."
+                      },
+                      {
+                        "icon": "cursor",
+                        "title": "어디서 열어요?",
+                        "text": "Copilot 왼쪽 메뉴의 \"플러그 인\"을 눌러요."
+                      },
+                      {
+                        "icon": "arrow-right",
+                        "title": "지금은 뭘 해요?",
+                        "text": "\"추가됨\" 줄에서 Planner Agent(계획 도우미)를 찾아 열 거예요."
+                      }
+                    ]
+                  }
+                ],
+                "confirmLabel": "알겠어요"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-14",
+          "title": "Planner Agent 열기",
+          "url": "copilot.cloud.microsoft/plugins",
+          "body": [
+            {
+              "t": "p",
+              "html": "<b>추가됨</b> 목록에 <b>Planner Agent</b>가 있어요. 눌러서 열어요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "이 연습 환경에는 Planner Agent 가 미리 추가돼 있어요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-274.png",
+              "box": [416, 460, 124, 96],
+              "label": "Planner Agent",
+              "hint": "\"추가됨\" 줄에서 보라색 하트 모양 아이콘 아래에 \"Planner Agent\"라고 적힌 카드예요.",
+              "popup": {
+                "title": "Planner Agent 는 뭐예요?",
+                "lead": "Planner Agent(플래너 에이전트)는 Copilot 안에서 계획과 할 일을 대신 만들고 고쳐 주는 도우미예요.",
+                "blocks": [
+                  {
+                    "t": "cards",
+                    "items": [
+                      {
+                        "icon": "info",
+                        "title": "에이전트가 뭐예요?",
+                        "text": "에이전트는 Copilot 안에서 정해진 일을 대신 해 주는 도우미예요. 이 도우미는 Planner 일을 맡아요."
+                      },
+                      {
+                        "icon": "sparkle",
+                        "title": "무슨 일을 해 줘요?",
+                        "text": "문서를 읽고 계획 초안을 만들고, 작업을 더하거나 고치고, 담당자를 정하고, 보고서도 써 줘요."
+                      },
+                      {
+                        "icon": "cursor",
+                        "title": "어디서 열어요?",
+                        "text": "Copilot 왼쪽 \"플러그 인\" 화면의 \"추가됨\" 줄에 있어요. Teams 안의 Copilot 에서도 열 수 있어요."
+                      },
+                      {
+                        "icon": "arrow-right",
+                        "title": "지금은 뭘 해요?",
+                        "text": "발표회 날짜부터 거꾸로 세어 계획 초안을 만들어 달라고 부탁할 거예요."
+                      }
+                    ]
+                  }
+                ],
+                "confirmLabel": "알겠어요"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-15",
+          "title": "발표회 계획을 거꾸로 짜 달라고 하기",
+          "url": "copilot.cloud.microsoft/agents/planner",
+          "body": [
+            {
+              "t": "p",
+              "html": "빈 화면에서 시작하지 않고, 이미 써 둔 <b>기획 요약 문서</b>(행사의 목적과 일정을 적어 둔 Word 문서)를 바탕으로 계획을 만들게 해요. 문장 속 <b>버킷</b>은 작업을 종류별로 묶는 칸이에요. 입력창을 눌러 아래 문장을 <b>직접 입력</b>하세요."
+            },
+            {
+              "t": "copy",
+              "label": "입력할 문장",
+              "text": "사내 AI 활용 발표회 기획 요약 문서를 바탕으로, 발표회 날짜부터 거꾸로 일정을 계산해서 목표, 버킷, 명확한 날짜가 있는 계획을 만들어 주세요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "input",
+              "img": "shots/1-1-034.png",
+              "box": [571, 357, 689, 28],
+              "label": "Planner Agent 입력창",
+              "hint": "화면 가운데 큰 입력창이에요. \"채팅을 시작하여 작업과 계획을 관리하세요\"라고 적혀 있어요.",
+              "value": "사내 AI 활용 발표회 기획 요약 문서를 바탕으로, 발표회 날짜부터 거꾸로 일정을 계산해서 목표, 버킷, 명확한 날짜가 있는 계획을 만들어 주세요.",
+              "match": "normalized"
+            }
+          ]
+        },
+        {
+          "id": "1-1-16",
+          "title": "보내서 계획 초안 받기",
+          "url": "copilot.cloud.microsoft/agents/planner",
+          "body": [
+            {
+              "t": "p",
+              "html": "<b>보내기</b>를 눌러요. 문서를 읽고 계획을 만드느라 1~2분 걸려요. 결과는 저장 전의 <b>초안</b>(미리 써 본 안)이에요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-036.png",
+              "box": [1245, 425, 33, 33],
+              "label": "보내기 버튼",
+              "hint": "입력창 오른쪽 아래의 동그란 화살표 단추예요.",
+              "wait": {
+                "img": "shots/1-1-037.png",
+                "ms": 8000,
+                "label": "문서를 읽고 계획을 만드는 중…"
+              },
+              "popup": {
+                "title": "계획 초안 카드는 뭐예요?",
+                "lead": "저장하기 전에 먼저 보여 주는 계획의 미리 보기예요. 아직 Planner 에는 없어요.",
+                "blocks": [
+                  {
+                    "t": "cards",
+                    "items": [
+                      {
+                        "icon": "layers",
+                        "title": "카드에는 뭐가 있어요?",
+                        "text": "계획 이름, 목표, 버킷(작업을 종류별로 묶는 칸), 작업 카드가 날짜와 함께 있어요."
+                      },
+                      {
+                        "icon": "file",
+                        "title": "작업은 뭐예요?",
+                        "text": "작업은 해야 할 일 하나를 적은 카드예요. 이름·기한(마감일)·담당자(맡을 사람)를 붙여요."
+                      },
+                      {
+                        "icon": "check-circle",
+                        "title": "저장하면요?",
+                        "text": "카드 위의 \"플랜 저장\"을 누르면 Planner 에 진짜 계획이 만들어져요. 누르기 전에는 아무것도 바뀌지 않아요."
+                      }
+                    ]
+                  }
+                ],
+                "confirmLabel": "알겠어요"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-17",
+          "title": "계획이 어떤 문서에서 왔는지 확인하기",
+          "url": "copilot.cloud.microsoft/agents/planner",
+          "body": [
+            {
+              "t": "p",
+              "html": "답변 첫 문장에 밑줄 친 문서 이름 <b>사내 AI 활용 발표회 기획 요약</b>이 있어요. 눌러서 열어요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-042.png",
+              "box": [907, 246, 200, 22],
+              "label": "출처 문서 이름",
+              "hint": "답변 첫 문장에서 밑줄이 쳐진 \"사내 AI 활용 발표회 기획 요약\"이에요.",
+              "popup": {
+                "title": "오른쪽에 열린 문서는 뭐예요?",
+                "lead": "Planner Agent 가 계획을 만들 때 읽은 기획 요약 문서예요.",
+                "blocks": [
+                  {
+                    "t": "cards",
+                    "items": [
+                      {
+                        "icon": "file",
+                        "title": "Word 는 뭐예요?",
+                        "text": "Word 는 글 문서를 쓰는 Microsoft 앱이에요. 여기서는 Copilot 화면 안에서 미리 보여 줘요."
+                      },
+                      {
+                        "icon": "check-circle",
+                        "title": "왜 열어 봐요?",
+                        "text": "계획이 엉뚱한 자료가 아니라 내가 쓴 문서에서 나왔는지 확인할 수 있어요."
+                      },
+                      {
+                        "icon": "cursor",
+                        "title": "어디서 열어요?",
+                        "text": "답변 속 밑줄 친 문서 이름을 누르면 열려요. \"Word에서 열기\"로 Word 앱에서도 열 수 있어요."
+                      }
+                    ]
+                  }
+                ],
+                "confirmLabel": "알겠어요"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-18",
+          "title": "문서를 확인하고 닫기",
+          "url": "copilot.cloud.microsoft/agents/planner",
+          "body": [
+            {
+              "t": "p",
+              "html": "문서가 오른쪽에 열렸어요. 발표회의 목적, 목표, 준비 영역이 보여요. 아래쪽에는 <b>반드시 지켜야 하는 일정</b> 표가 있어요. 이 표의 날짜가 계획에 그대로 들어갔는지 확인할 수 있어요. 다 봤으면 오른쪽 위의 <b>닫기</b>를 눌러요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-043.png",
+              "box": [1547, 13, 34, 32],
+              "label": "문서 닫기",
+              "hint": "오른쪽에 열린 문서 창의 맨 오른쪽 위 구석에 있는 X(닫기) 단추예요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-19",
+          "title": "계획 카드에서 작업 하나 열어 보기",
+          "url": "copilot.cloud.microsoft/agents/planner",
+          "body": [
+            {
+              "t": "p",
+              "html": "아직 저장 전인 계획 초안이 카드로 보여요. 카드 안에서 <b>최종 리허설</b> 작업을 찾아, 줄 오른쪽의 <b>작업 세부 정보 표시</b>(작업 내용을 펼치는 단추)를 눌러요."
+            },
+            {
+              "t": "note",
+              "tone": "tip",
+              "html": "카드 위에서 바로 고칠 수 있어요. 문서에 정해진 날짜는 그대로 두는 게 좋아요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-045.png",
+              "box": [1050, 349, 25, 25],
+              "label": "작업 세부 정보 표시",
+              "hint": "계획 카드 안에서 \"최종 리허설\" 줄을 찾아, 그 줄 왼쪽에 있는 작은 ▾ 단추예요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-20",
+          "title": "기한 바꾸기 ① 기한 칸 누르기",
+          "url": "copilot.cloud.microsoft/agents/planner",
+          "body": [
+            {
+              "t": "p",
+              "html": "경험상 리허설은 일찍 한 번 해 봐야 해요. 이 작업의 <b>기한</b>(마감일) 칸을 눌러 날짜를 바꿔요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-047.png",
+              "box": [611, 380, 79, 25],
+              "label": "기한 칸",
+              "hint": "최종 리허설 줄에서 날짜가 적힌 칩 중 오른쪽(기한)이에요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-21",
+          "title": "기한 바꾸기 ② 날짜 고르기",
+          "url": "copilot.cloud.microsoft/agents/planner",
+          "body": [
+            {
+              "t": "p",
+              "html": "달력이 열렸어요. <b>12일</b>(1월 12일)을 눌러요. 첫 리허설을 일주일 앞당기는 거예요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-049.png",
+              "box": [610, 224, 24, 24],
+              "label": "12일",
+              "hint": "열린 달력에서 12 라고 적힌 칸이에요. 19일 위쪽 줄(둘째 줄 아래)에 있어요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-22",
+          "title": "바꾼 이유를 메모로 남기기",
+          "url": "copilot.cloud.microsoft/agents/planner",
+          "body": [
+            {
+              "t": "p",
+              "html": "날짜를 바꾼 이유를 작업 카드의 <b>메모</b>에 적어 두면 팀원이 이유를 알 수 있어요. 메모 칸을 눌러 아래 문장을 <b>직접 입력</b>하세요."
+            },
+            {
+              "t": "copy",
+              "label": "입력할 문장",
+              "text": "첫 리허설은 1월 12일에 진행해요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "input",
+              "img": "shots/1-1-051.png",
+              "box": [503, 410, 596, 59],
+              "label": "메모 칸",
+              "hint": "최종 리허설 작업 맨 아래, 작업 설명(메모) 글이 적힌 줄이에요. 눌러서 끝에 이어 써요.",
+              "value": "첫 리허설은 1월 12일에 진행해요.",
+              "match": "normalized"
+            }
+          ]
+        },
+        {
+          "id": "1-1-23",
+          "title": "계획 저장하기",
+          "url": "copilot.cloud.microsoft/agents/planner",
+          "body": [
+            {
+              "t": "p",
+              "html": "초안이 마음에 들어요. 카드 위쪽의 <b>플랜 저장</b>(계획 저장)을 눌러 진짜 Planner 계획으로 만들어요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-051.png",
+              "box": [978, 128, 104, 33],
+              "label": "플랜 저장 단추",
+              "hint": "계획 카드 위쪽 오른쪽의 검은 \"플랜 저장\" 단추예요.",
+              "wait": {
+                "img": "shots/1-1-054.png",
+                "ms": 6000,
+                "label": "계획을 저장하는 중…"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-24",
+          "title": "새 계획을 Planner 에서 열기",
+          "url": "copilot.cloud.microsoft/agents/planner",
+          "body": [
+            {
+              "t": "p",
+              "html": "저장됐어요! 답변에 <b>Planner에서 계획 열기</b> 링크가 생겼어요. 눌러서 Planner 앱을 열어요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "Planner Agent 는 저장한 뒤 문서에 정해진 날짜(최종 리허설 1월 19일)와 달라진 점도 알려 줘요. 우리가 일부러 첫 리허설을 1월 12일로 앞당긴 거라 괜찮아요. Planner 는 새 창(탭)으로 열려요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-056.png",
+              "box": [426, 311, 151, 22],
+              "label": "Planner에서 계획 열기 링크",
+              "hint": "저장 확인 답변 중간의 파란 글자 \"Planner에서 계획 열기\"예요.",
+              "popup": {
+                "title": "Planner 앱은 뭐예요?",
+                "lead": "Planner 는 해야 할 일을 카드로 만들어 담당자·마감일과 함께 한곳에 모아 보는 Microsoft 앱이에요.",
+                "blocks": [
+                  {
+                    "t": "cards",
+                    "items": [
+                      {
+                        "icon": "layers",
+                        "title": "무엇을 모아 봐요?",
+                        "text": "계획(플랜) 하나에 작업 카드를 모아 두고, 누가 언제까지 하는지 팀이 같이 봐요."
+                      },
+                      {
+                        "icon": "panel-right",
+                        "title": "화면은 어떻게 봐요?",
+                        "text": "\"보드\"는 버킷(칸)별로 작업 카드를 나란히 보여 줘요. 위쪽 탭에서 \"눈금\"(표)·\"일정\"·\"차트\"로 바꿔 봐요."
+                      },
+                      {
+                        "icon": "cursor",
+                        "title": "어디서 열어요?",
+                        "text": "웹 주소 planner.cloud.microsoft 에서 열어요. Teams 의 Planner 앱에서도 볼 수 있어요."
+                      },
+                      {
+                        "icon": "arrow-right",
+                        "title": "지금은 뭘 해요?",
+                        "text": "방금 만든 계획이 보드에 나왔어요. 팀과 공유하고, 자주 쓰도록 목록에 고정해 볼 거예요."
+                      }
+                    ]
+                  }
+                ],
+                "confirmLabel": "알겠어요"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-25",
+          "title": "팀과 공유하기 ① 공유 단추",
+          "url": "planner.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "새 계획이 Planner 에 만들어졌어요. 버킷(칸)별로 작업 카드가 보드에 보여요. 이제 팀과 함께 보려고 해요. 오른쪽 위의 <b>공유</b>를 눌러요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-058.png",
+              "box": [1436, 62, 94, 32],
+              "label": "공유 단추",
+              "hint": "화면 오른쪽 위의 보라색 \"공유\" 단추예요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-26",
+          "title": "팀과 공유하기 ② 공유 고르기",
+          "url": "planner.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "열린 메뉴에서 <b>공유</b>를 눌러요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-060.png",
+              "box": [1295, 103, 230, 32],
+              "label": "공유 항목",
+              "hint": "열린 메뉴의 맨 위 \"공유\"예요.",
+              "popup": {
+                "title": "계획을 공유한다는 건 뭐예요?",
+                "lead": "공유하면 같은 그룹 사람들이 이 계획을 함께 보고 쓸 수 있어요.",
+                "blocks": [
+                  {
+                    "t": "cards",
+                    "items": [
+                      {
+                        "icon": "users",
+                        "title": "그룹은 뭐예요?",
+                        "text": "그룹은 같은 일을 하는 사람들을 묶어 둔 모임이에요. 이름을 입력해서 찾아요."
+                      },
+                      {
+                        "icon": "lock",
+                        "title": "공유하기 전에는요?",
+                        "text": "지금은 나만 쓰는 계획이에요. 공유해야 다른 사람이 보고 담당자도 될 수 있어요."
+                      },
+                      {
+                        "icon": "arrow-right",
+                        "title": "지금은 뭘 해요?",
+                        "text": "운영 부서 그룹(Operations Department)을 찾아 \"그룹과 공유\"를 눌러요."
+                      }
+                    ]
+                  }
+                ],
+                "confirmLabel": "알겠어요"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-27",
+          "title": "팀과 공유하기 ③ 팀 이름 입력",
+          "url": "planner.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "이 발표회는 운영 부서가 함께 준비해요. 그룹 이름 칸에 <b>Operations Department</b>(운영 부서)의 앞부분을 입력해요."
+            },
+            {
+              "t": "copy",
+              "label": "입력할 글자",
+              "text": "Operations"
+            }
+          ],
+          "actions": [
+            {
+              "kind": "input",
+              "img": "shots/1-1-062.png",
+              "box": [526, 506, 514, 30],
+              "label": "그룹 이름 입력칸",
+              "hint": "창 가운데의 \"그룹 이름 입력\" 칸이에요.",
+              "value": "Operations",
+              "match": "contains"
+            }
+          ]
+        },
+        {
+          "id": "1-1-28",
+          "title": "팀과 공유하기 ④ 팀 고르기",
+          "url": "planner.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "목록에 나온 <b>Operations Department</b>를 눌러요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-064.png",
+              "box": [529, 545, 542, 52],
+              "label": "Operations Department",
+              "hint": "입력칸 아래에 나온 목록의 \"Operations Department\"예요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-29",
+          "title": "팀과 공유하기 ⑤ 그룹과 공유",
+          "url": "planner.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "<b>그룹과 공유</b>를 눌러요. 이 팀 사람들이 모두 이 계획을 볼 수 있게 돼요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-066.png",
+              "box": [980, 577, 95, 32],
+              "label": "그룹과 공유 단추",
+              "hint": "창 오른쪽 아래의 \"그룹과 공유\" 단추예요.",
+              "wait": {
+                "img": "shots/1-1-067.png",
+                "ms": 5000,
+                "label": "공유하는 중…"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-30",
+          "title": "공유 창 닫기",
+          "url": "planner.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "공유가 끝났어요. 창을 <b>닫아요</b>."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-069.png",
+              "box": [1023, 393, 52, 32],
+              "label": "닫기 단추",
+              "hint": "공유 완료 안내 창 오른쪽 아래의 보라색 \"닫기\" 단추예요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-31",
+          "title": "자주 쓰는 계획으로 고정하기",
+          "url": "planner.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "이 계획을 쉽게 찾도록 계획 이름 옆의 <b>고정</b> 단추를 눌러요. 고정하면 왼쪽 목록에 계속 남아서 다음에 바로 열 수 있어요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "고정이 끝나면 Planner 탭을 닫고 Copilot 으로 돌아와요. Planner Agent 의 새 대화 화면이 열려요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-082.png",
+              "box": [709, 66, 25, 24],
+              "label": "고정 단추",
+              "hint": "계획 이름 옆의 핀(압정) 모양 단추예요.",
+              "wait": {
+                "img": "shots/1-1-083.png",
+                "ms": 3000,
+                "label": "고정했어요"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-32",
+          "title": "담당자 정하기 ① 계획 선택 칸 누르기",
+          "url": "copilot.cloud.microsoft/agents/planner",
+          "body": [
+            {
+              "t": "p",
+              "html": "Planner Agent 의 새 대화 화면으로 돌아왔어요. 이제 일을 나눠 줄 차례예요. 먼저 어느 계획 이야기인지 알려 줘야 해요. 화면 위쪽의 <b>플랜 선택</b> 칸(포커스 지정)을 눌러요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-085.png",
+              "box": [680, 276, 267, 31],
+              "label": "플랜 선택 칸",
+              "hint": "화면 위쪽, \"포커스 지정\" 글자 옆에 있는 \"플랜 선택\" 칸이에요.",
+              "popup": {
+                "title": "\"포커스 지정\"은 뭐예요?",
+                "lead": "포커스 지정은 Planner Agent 에게 \"이 계획 이야기를 해요\"라고 알려 주는 칸이에요.",
+                "blocks": [
+                  {
+                    "t": "cards",
+                    "items": [
+                      {
+                        "icon": "info",
+                        "title": "고르면 어떻게 돼요?",
+                        "text": "이 대화는 고른 계획을 기준으로 작업을 찾고 바꿔요."
+                      },
+                      {
+                        "icon": "layers",
+                        "title": "왜 필요해요?",
+                        "text": "계획이 여러 개일 때, 어느 계획의 일을 말하는지 정해 줘야 정확해요."
+                      },
+                      {
+                        "icon": "arrow-right",
+                        "title": "지금은 뭘 해요?",
+                        "text": "열린 목록에서 방금 만든 발표회 계획을 골라요. 그다음 일을 맡을 사람(담당자) 정하기를 부탁할 거예요."
+                      }
+                    ]
+                  }
+                ],
+                "confirmLabel": "알겠어요"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-33",
+          "title": "담당자 정하기 ② 계획 고르기",
+          "url": "copilot.cloud.microsoft/agents/planner",
+          "body": [
+            {
+              "t": "p",
+              "html": "목록에서 방금 만든 <b>사내 AI 활용 발표회 2027</b>을 눌러요. 그러면 이 대화는 이 계획에 대해서만 이어져요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-087.png",
+              "box": [685, 348, 292, 32],
+              "label": "사내 AI 활용 발표회 2027",
+              "hint": "열린 목록의 첫 번째 줄, 방금 만든 계획 이름이에요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-34",
+          "title": "말로 담당자 정하기",
+          "url": "copilot.cloud.microsoft/agents/planner",
+          "body": [
+            {
+              "t": "p",
+              "html": "작업마다 맡을 사람을 정하는 일을 <b>배정</b>이라고 해요. 이것도 말로 시키면 돼요. 입력창을 눌러 아래 문장을 <b>직접 입력</b>하세요."
+            },
+            {
+              "t": "copy",
+              "label": "입력할 문장",
+              "text": "프로그램과 콘텐츠에 관한 작업은 모두 Kai Carter에게 배정해 주세요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "input",
+              "img": "shots/1-1-089.png",
+              "box": [571, 357, 689, 28],
+              "label": "Planner Agent 입력창",
+              "hint": "화면 가운데 큰 입력창이에요.",
+              "value": "프로그램과 콘텐츠에 관한 작업은 모두 Kai Carter에게 배정해 주세요.",
+              "match": "normalized"
+            }
+          ]
+        },
+        {
+          "id": "1-1-35",
+          "title": "보내서 배정 요청하기",
+          "url": "copilot.cloud.microsoft/agents/planner",
+          "body": [
+            {
+              "t": "p",
+              "html": "<b>보내기</b>를 눌러요. 이름이 같은 사람이 둘이면 Planner Agent 가 마음대로 고르지 않고 <b>어느 분인지 되물어요</b>."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-091.png",
+              "box": [1245, 398, 33, 33],
+              "label": "보내기 버튼",
+              "hint": "입력창 오른쪽 아래의 동그란 화살표 단추예요.",
+              "wait": {
+                "img": "shots/1-1-092.png",
+                "ms": 7000,
+                "label": "담당자를 확인하는 중…"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-36",
+          "title": "어느 분인지 알려 주기",
+          "url": "copilot.cloud.microsoft/agents/planner",
+          "body": [
+            {
+              "t": "p",
+              "html": "회사에 Kai Carter 가 두 분 있다고 되물었어요. 입력창을 눌러 아래 문장을 <b>직접 입력</b>해서 어느 분인지 알려 주세요."
+            },
+            {
+              "t": "copy",
+              "label": "입력할 문장",
+              "text": "Executive Assistant인 Kai Carter를 선택할게요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "되묻는 문장은 실행할 때마다 조금씩 달라요. 직책이 적힌 쪽(Executive Assistant, 경영진 비서)을 고르면 돼요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "input",
+              "img": "shots/1-1-094.png",
+              "box": [452, 859, 712, 28],
+              "label": "Planner Agent 입력창",
+              "hint": "화면 아래의 \"메시지 보내기\" 입력창이에요.",
+              "value": "Executive Assistant인 Kai Carter를 선택할게요.",
+              "match": "normalized"
+            }
+          ]
+        },
+        {
+          "id": "1-1-37",
+          "title": "배정 초안 확인하기",
+          "url": "copilot.cloud.microsoft/agents/planner",
+          "body": [
+            {
+              "t": "p",
+              "html": "<b>보내기</b>를 눌러요. Planner Agent 가 어떤 작업을 Kai Carter 에게 맡길지 정리한 <b>확인 카드</b>를 보여 줘요. 아직 바뀐 것은 없어요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-096.png",
+              "box": [1150, 901, 32, 32],
+              "label": "보내기 버튼",
+              "hint": "입력창 오른쪽 아래의 동그란 화살표 단추예요.",
+              "wait": {
+                "img": "shots/1-1-097.png",
+                "ms": 8000,
+                "label": "배정 초안을 만드는 중…"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-38",
+          "title": "변경 내용 저장하기",
+          "url": "copilot.cloud.microsoft/agents/planner",
+          "body": [
+            {
+              "t": "p",
+              "html": "카드를 읽고 맞으면 <b>변경 내용 저장</b>을 눌러요. 그러면 Planner 의 실제 작업에 담당자가 정해져요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-099.png",
+              "box": [912, 363, 134, 33],
+              "label": "변경 내용 저장 단추",
+              "hint": "확인 카드 위쪽 오른쪽의 검은 \"변경 내용 저장\" 단추예요.",
+              "wait": {
+                "img": "shots/1-1-100.png",
+                "ms": 6000,
+                "label": "저장하는 중…"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-39",
+          "title": "저장 결과 확인하기",
+          "url": "copilot.cloud.microsoft/agents/planner",
+          "body": [
+            {
+              "t": "p",
+              "html": "저장이 끝났어요. 답변 맨 위에 <b>저장했습니다…</b>라는 문장이 나와요. 프로그램 관련 작업 5개가 모두 <b>Kai Carter</b>에게 배정됐고, 저장한 뒤 Planner 에서도 배정 상태를 다시 확인했다는 뜻이에요. 아래 카드에는 Kai Carter 에게 배정된 작업이 날짜와 함께 나와요."
+            },
+            {
+              "t": "p",
+              "html": "결과를 확인했으면 그 <b>문장을 눌러요</b>."
+            },
+            {
+              "t": "note",
+              "tone": "tip",
+              "html": "화요일 정리: 마감일에서 거꾸로 계획을 만들고, 카드에서 다듬고, 팀과 공유한 뒤, 말로 담당자를 정했어요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-101.png",
+              "box": [422, 212, 766, 64],
+              "label": "저장 결과 문장",
+              "hint": "답변 맨 위의 \"저장했습니다. 승인하신 프로그램 관련 작업 5개 모두 Kai Carter에게 배정됐고…\" 문장이에요. 읽고 눌러 확인해요."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "capture": {
+      "tool": "tools/capture",
+      "viewport": "1600x1000",
+      "locale": "ko-KR",
+      "note": "제품 화면은 자주 바뀌어요. 재캡처 방법은 tools/capture/README.md",
+      "notes": [
+        "시나리오(다온테크, 모바일 앱 \"마이다온\" 출시, 사내 AI 활용 발표회)와 입력 문구는 모두 가상이에요. 데모 테넌트에 Planner 계획 \"마이다온 앱 출시 계획\"(작업 30개)과 한국어 문서 3개를 직접 만들어 둔 뒤 그 위에서 실제로 실행한 화면이에요.",
+        "AI 가 만드는 답변(우선순위 목록, 계획 초안 등)은 실행할 때마다 문장이 달라요. 안내 글은 그 문장에 기대지 않고 쓰였어요.",
+        "참고 데모와 다른 점은 최종 보고서에 정리했어요(이 환경의 Copilot 채팅에는 \"Planner 에서 작업 열기\" 카드가 없고, 메일은 초안으로만 만들어져요 등).",
+        "이 테넌트의 데모 사용자 이름·프로필 사진·파일/사이트 이름은 가리지 않고 그대로 보여요(테넌트 밖의 실제 조직 계정이 화면에 나오면 캡처를 멈추도록 했어요). 합성(편집)한 화면은 없어요."
+      ]
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "$schema": "../../schema/lab.schema.json",
+  "id": "ch-copilot-quiz-blocks",
+  "title": "블록 러너 퀴즈: 정답 블록을 머리로 쳐요",
+  "subtitle": "Copilot · Cowork · Code · Autopilot 의 개념을 구분해요. 달려가서 정답 블록을 머리로 쳐요. 문제를 푸는 동안에도 괴물이 날아와요. 문제마다 20초, 10문제를 모두 맞히면 만점이에요. 목숨(♥)은 3개예요.",
+  "version": "1.0.0",
+  "capturedAt": "2026-12-02",
+  "status": "published",
+  "kind": "challenge",
+  "points": 150,
+  "estMinutes": 10,
+  "order": 16,
+  "category": "quiz",
+  "tags": [
+    "Copilot",
+    "Cowork",
+    "Code",
+    "Autopilot",
+    "퀴즈"
+  ],
+  "summary": "Copilot · Cowork · Code · Autopilot 의 개념을 구분해요. 정답 블록을 머리로 쳐요. 문제마다 20초, 목숨(♥) 3개, 맞힌 문제 수만큼 점수가 쌓여요(10문제 모두 맞히면 만점 150점).",
+  "game": {
+    "entry": "game/index.html",
+    "rounds": 10,
+    "minSecondsPerRound": 3,
+    "maxSecondsPerRound": 20,
+    "lives": 3,
+    "tip": "스페이스·↑ 점프, ↓ 숙이기로 장애물을 피해요. 문제를 푸는 중에도 괴물이 날아와요. ← → 로 걸어가 개념을 구분해요: 설명하는 이름(Copilot · Cowork · Code · Autopilot)의 블록을 머리로 쳐요. 문제마다 20초예요. 목숨(♥)은 3개: 장애물에 부딪히거나 문제를 틀리면 1개씩 잃고, 다 잃으면 처음부터예요."
+  },
+  "thumbnail": "shots/cover-names.png",
+  "viewport": {
+    "w": 1280,
+    "h": 720
+  },
+  "sections": [
+    {
+      "id": "1-1",
+      "title": "블록 러너 퀴즈 10문제",
+      "summary": "Copilot · Cowork · Code · Autopilot 의 개념(어디서 돌아가는지·어떻게 일하는지·누구의 이름으로 일하는지)을 구분하는 문제가 나와요. 달려가서 정답 블록을 머리로 쳐요.",
+      "estMinutes": 10,
+      "steps": [
+        {
+          "id": "1-1-01",
+          "title": "문제 1 통과",
+          "url": "game",
+          "body": [],
+          "actions": [
+            {
+              "kind": "round",
+              "label": "문제 1 정답 블록",
+              "hint": "정답이라고 생각하는 블록을 아래에서 점프해 머리로 쳐요. 틀리거나 시간이 지나면 목숨(♥) 1개를 잃어요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-02",
+          "title": "문제 2 통과",
+          "url": "game",
+          "body": [],
+          "actions": [
+            {
+              "kind": "round",
+              "label": "문제 2 정답 블록",
+              "hint": "정답이라고 생각하는 블록을 아래에서 점프해 머리로 쳐요. 틀리거나 시간이 지나면 목숨(♥) 1개를 잃어요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-03",
+          "title": "문제 3 통과",
+          "url": "game",
+          "body": [],
+          "actions": [
+            {
+              "kind": "round",
+              "label": "문제 3 정답 블록",
+              "hint": "정답이라고 생각하는 블록을 아래에서 점프해 머리로 쳐요. 틀리거나 시간이 지나면 목숨(♥) 1개를 잃어요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-04",
+          "title": "문제 4 통과",
+          "url": "game",
+          "body": [],
+          "actions": [
+            {
+              "kind": "round",
+              "label": "문제 4 정답 블록",
+              "hint": "정답이라고 생각하는 블록을 아래에서 점프해 머리로 쳐요. 틀리거나 시간이 지나면 목숨(♥) 1개를 잃어요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-05",
+          "title": "문제 5 통과",
+          "url": "game",
+          "body": [],
+          "actions": [
+            {
+              "kind": "round",
+              "label": "문제 5 정답 블록",
+              "hint": "정답이라고 생각하는 블록을 아래에서 점프해 머리로 쳐요. 틀리거나 시간이 지나면 목숨(♥) 1개를 잃어요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-06",
+          "title": "문제 6 통과",
+          "url": "game",
+          "body": [],
+          "actions": [
+            {
+              "kind": "round",
+              "label": "문제 6 정답 블록",
+              "hint": "정답이라고 생각하는 블록을 아래에서 점프해 머리로 쳐요. 틀리거나 시간이 지나면 목숨(♥) 1개를 잃어요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-07",
+          "title": "문제 7 통과",
+          "url": "game",
+          "body": [],
+          "actions": [
+            {
+              "kind": "round",
+              "label": "문제 7 정답 블록",
+              "hint": "정답이라고 생각하는 블록을 아래에서 점프해 머리로 쳐요. 틀리거나 시간이 지나면 목숨(♥) 1개를 잃어요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-08",
+          "title": "문제 8 통과",
+          "url": "game",
+          "body": [],
+          "actions": [
+            {
+              "kind": "round",
+              "label": "문제 8 정답 블록",
+              "hint": "정답이라고 생각하는 블록을 아래에서 점프해 머리로 쳐요. 틀리거나 시간이 지나면 목숨(♥) 1개를 잃어요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-09",
+          "title": "문제 9 통과",
+          "url": "game",
+          "body": [],
+          "actions": [
+            {
+              "kind": "round",
+              "label": "문제 9 정답 블록",
+              "hint": "정답이라고 생각하는 블록을 아래에서 점프해 머리로 쳐요. 틀리거나 시간이 지나면 목숨(♥) 1개를 잃어요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-10",
+          "title": "문제 10 통과",
+          "url": "game",
+          "body": [],
+          "actions": [
+            {
+              "kind": "round",
+              "label": "문제 10 정답 블록",
+              "hint": "정답이라고 생각하는 블록을 아래에서 점프해 머리로 쳐요. 틀리거나 시간이 지나면 목숨(♥) 1개를 잃어요."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

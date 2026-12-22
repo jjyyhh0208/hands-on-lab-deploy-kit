@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>두더지 퀴즈</title>
+    <link rel="stylesheet" href="../../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="whack.css" />
+  </head>
+  <body>
+    <div class="wk" id="app" data-phase="loading">
+      <header class="wk-hud" id="hud">
+        <div class="wk-hud__left">
+          <span class="wk-chip" id="hud-round" aria-live="polite">문제 <b class="wk-nums" id="hud-n">1</b> / <span id="hud-total">10</span></span>
+          <span class="wk-dots" id="hud-dots" aria-hidden="true"></span>
+        </div>
+        <div class="wk-hud__right">
+          <button type="button" class="wk-tool" id="btn-still" aria-pressed="false" title="두더지가 움직이지 않고 한 자리에 있어요">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+            <span class="wk-tool__text" id="still-label">움직임 멈추기</span>
+          </button>
+          <button type="button" class="wk-tool" id="btn-sound" title="소리 켜기·끄기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path class="wk-wave" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none"/><path class="wk-mute" d="M16 9.5l5 5M21 9.5l-5 5" fill="none"/></svg>
+            <span class="wk-tool__text" id="sound-label">소리 켬</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="wk-stage" id="stage">
+        <section class="wk-question" id="question" aria-live="polite">
+          <div class="wk-qhead">
+            <span class="wk-qtag" id="q-tag">문제 1</span>
+            <span class="wk-streak" id="streak">지금 0문제 연속 정답 · 내 최고 기록은 아직 없어요</span>
+          </div>
+          <h1 class="wk-qtext" id="q-text">문제를 불러오는 중이에요…</h1>
+          <div class="wk-timer" id="timer" data-state="idle" role="timer" aria-live="off" aria-label="남은 시간">
+            <span class="wk-timer__label">남은 시간</span>
+            <span class="wk-timer__bar" aria-hidden="true"><i class="wk-timer__fill" id="timer-fill"></i></span>
+            <span class="wk-timer__num"><b id="timer-sec">10</b>초</span>
+          </div>
+        </section>
+        <div class="wk-fieldwrap" id="fieldwrap">
+          <canvas class="wk-canvas" id="scene" aria-hidden="true"></canvas>
+          <div class="wk-field" id="field" role="group" aria-label="두더지 구멍 9개. 화살표 키로 옮기고 Enter 로 눌러요."></div>
+        </div>
+        <p class="wk-hint" id="hint">정답이 적힌 두더지를 눌러요. 키보드는 숫자 1~4 예요. 한 문제에 10초예요.</p>
+      </main>
+
+      <!-- cards: only one is open at a time -->
+      <div class="wk-cards" id="cards">
+        <section class="wk-card wk-card--start" id="card-start" role="dialog" aria-labelledby="start-title" aria-describedby="start-lead">
+          <svg class="wk-logo" viewBox="0 0 120 96" aria-hidden="true">
+            <ellipse cx="60" cy="82" rx="48" ry="11" class="wk-logo__hole"/>
+            <g class="wk-logo__mole">
+              <circle cx="32" cy="38" r="9" class="wk-mole__ear"/><circle cx="88" cy="38" r="9" class="wk-mole__ear"/>
+              <path d="M60 14c24 0 40 17 40 40 0 16-6 26-14 29H34c-8-3-14-13-14-29 0-23 16-40 40-40z" class="wk-mole__body"/>
+              <circle cx="46" cy="46" r="8" fill="#fff"/><circle cx="74" cy="46" r="8" fill="#fff"/>
+              <circle cx="48" cy="47" r="4.2" class="wk-mole__pupil"/><circle cx="76" cy="47" r="4.2" class="wk-mole__pupil"/>
+              <ellipse cx="60" cy="60" rx="10" ry="7.5" class="wk-mole__nose"/>
+              <path d="M54 68h5v7a2.5 2.5 0 0 1-5 0zM61 68h5v7a2.5 2.5 0 0 1-5 0z" fill="#fff"/>
+            </g>
+            <path d="M6 84c10-9 24-12 54-12s44 3 54 12v8H6z" class="wk-logo__lip"/>
+          </svg>
+          <h2 class="wk-card__title" id="start-title">두더지 퀴즈</h2>
+          <p class="wk-card__lead" id="start-lead">문제를 읽고, 정답이 적힌 두더지를 눌러요.</p>
+          <ul class="wk-rules">
+            <li><b>한 문제에 <span data-seconds>10</span>초예요.</b> 시간이 지나면 틀린 걸로 쳐요. 두더지가 숨었다 다시 나타나도 점수는 깎이지 않아요.</li>
+            <li><b>맞힌 만큼 점수가 쌓여요.</b> <span data-rounds>10</span>문제를 이어서 맞히면 만점이에요. 다시 해도 최고 점수는 줄지 않아요.</li>
+            <li><b>틀리면 1번부터 다시 해요.</b> 틀린 문제는 정답과 해설을 바로 알려 줘요.</li>
+          </ul>
+          <button type="button" class="wk-btn wk-btn--primary" id="btn-start" disabled>문제를 불러오는 중…</button>
+          <p class="wk-card__note" id="start-note" role="status"></p>
+        </section>
+
+        <section class="wk-card wk-card--feedback" id="card-feedback" role="status" aria-live="polite" hidden>
+          <span class="wk-badge wk-badge--ok" id="fb-badge">맞아요!</span>
+          <p class="wk-explain" id="fb-text"></p>
+          <button type="button" class="wk-btn wk-btn--primary" id="btn-next" disabled>다음 문제</button>
+        </section>
+
+        <section class="wk-card wk-card--over" id="card-over" role="dialog" aria-labelledby="over-title" hidden>
+          <span class="wk-badge wk-badge--no">아쉬워요</span>
+          <h2 class="wk-card__title" id="over-title">문제 1 에서 틀렸어요</h2>
+          <p class="wk-card__lead" id="over-lead">정답과 해설이에요. 읽어 보고 다시 도전해요.</p>
+          <p class="wk-best" id="over-best" role="status" hidden></p>
+          <div class="wk-over-scroll">
+            <div class="wk-miss" id="over-miss"></div>
+            <h3 class="wk-card__sub" id="over-sub">맞힌 문제</h3>
+            <ol class="wk-review" id="over-review"></ol>
+          </div>
+          <button type="button" class="wk-btn wk-btn--primary" id="btn-retry" disabled>문제를 불러오는 중…</button>
+        </section>
+
+        <section class="wk-card wk-card--win" id="card-win" role="dialog" aria-labelledby="win-title" hidden>
+          <span class="wk-badge wk-badge--ok">완주</span>
+          <h2 class="wk-card__title" id="win-title"><span data-rounds>10</span>문제를 모두 맞혔어요!</h2>
+          <p class="wk-card__lead" id="win-lead">점수는 위쪽 안내 줄에 나와요. 맞힌 문제의 해설을 다시 읽어 봐요.</p>
+          <p class="wk-best" id="win-best" role="status" hidden></p>
+          <ol class="wk-review" id="win-review"></ol>
+          <button type="button" class="wk-btn wk-btn--secondary" id="btn-again" disabled>문제를 불러오는 중…</button>
+        </section>
+
+        <section class="wk-card wk-card--fatal" id="card-fatal" role="alertdialog" aria-labelledby="fatal-title" aria-describedby="fatal-text" hidden>
+          <h2 class="wk-card__title" id="fatal-title">게임을 이어갈 수 없어요</h2>
+          <p class="wk-card__lead" id="fatal-text"></p>
+          <button type="button" class="wk-btn wk-btn--primary" id="btn-reload">다시 시작하기</button>
+        </section>
+      </div>
+
+      <div class="wk-note" id="note" role="status" aria-live="polite"></div>
+      <div class="wk-sr" id="sr" role="status" aria-live="polite"></div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="three-lib.js"></script>
+    <script src="whack-scene.js"></script>
+    <script src="whack.js"></script>
+  </body>
+</html>

@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "labs": [
+    {
+      "id": "ch-ok",
+      "title": "합성 챌린지 (정상)",
+      "subtitle": "챌린지 계약 테스트용 합성 챌린지예요. 게시되는 랩이 아니에요.",
+      "version": "1.0.0",
+      "capturedAt": "2026-11-25",
+      "status": "published",
+      "kind": "challenge",
+      "points": 50,
+      "estMinutes": 10,
+      "order": 1,
+      "category": "copilot-cowork",
+      "tags": [
+        "copilot",
+        "입문"
+      ],
+      "summary": "버튼을 누르고, 문장을 입력하고, 긴 화면을 끝까지 내려 봐요.",
+      "path": "labs/ch-ok/lab.json",
+      "thumbnail": "labs/ch-ok/shots/home.png",
+      "viewport": {
+        "w": 1280,
+        "h": 720
+      },
+      "totals": {
+        "sections": 1,
+        "steps": 4,
+        "actions": 5,
+        "estMinutes": 10
+      },
+      "sections": [
+        {
+          "id": "1-1",
+          "title": "챌린지",
+          "summary": "클릭, 입력, 스크롤을 한 번씩 해요.",
+          "estMinutes": 10,
+          "stepCount": 4,
+          "actionCount": 5,
+          "steps": [
+            {
+              "id": "1-1-01",
+              "title": "시작 버튼 누르기",
+              "actions": 1
+            },
+            {
+              "id": "1-1-02",
+              "title": "문장 입력하고 보내기",
+              "actions": 2
+            },
+            {
+              "id": "1-1-03",
+              "title": "긴 답변 끝까지 읽기",
+              "actions": 1
+            },
+            {
+              "id": "1-1-04",
+              "title": "끝내기",
+              "actions": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e2e-scroll",
+      "title": "E2E 합성 랩 (스크롤 캡처)",
+      "subtitle": "스크롤 영역 계약 테스트용 합성 랩이에요. 게시되는 랩이 아니에요.",
+      "version": "1.0.0",
+      "capturedAt": "2026-11-25",
+      "status": "example",
+      "path": "labs/e2e-scroll/lab.json",
+      "thumbnail": "labs/e2e-scroll/shots/base-a.png",
+      "viewport": {
+        "w": 1280,
+        "h": 720
+      },
+      "totals": {
+        "sections": 1,
+        "steps": 4,
+        "actions": 5,
+        "estMinutes": 3
+      },
+      "sections": [
+        {
+          "id": "1-1",
+          "title": "긴 목록 스크롤",
+          "summary": "스크롤 창 안에서 끝까지 내려가고, 가운데 항목을 누르고, 다시 위로 올라와요.",
+          "estMinutes": 3,
+          "stepCount": 4,
+          "actionCount": 5,
+          "steps": [
+            {
+              "id": "1-1-01",
+              "title": "끝까지 내려가서 버튼 누르기",
+              "actions": 2
+            },
+            {
+              "id": "1-1-02",
+              "title": "가운데 파란 항목 누르기",
+              "actions": 1
+            },
+            {
+              "id": "1-1-03",
+              "title": "맨 위 TOP 줄 찾기",
+              "actions": 1
+            },
+            {
+              "id": "1-1-04",
+              "title": "끝내기",
+              "actions": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

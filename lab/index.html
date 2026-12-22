@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>실습 · 핸즈온 랩</title>
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <link rel="stylesheet" href="../assets/player/player.css" />
+    <link rel="stylesheet" href="../assets/player/game.css" />
+    <link rel="stylesheet" href="../assets/player/exam.css" />
+    <script src="../assets/js/shared/theme-init.js"></script>
+    <script src="../assets/js/shared/config.js"></script>
+  </head>
+  <body class="hl-page pl-page">
+    <header class="hl-topbar">
+      <div class="pl-shell hl-topbar__inner">
+        <a class="hl-brand" href="../" aria-label="핸즈온 랩 처음으로"><span class="hl-brand__mark" id="brandMark"></span><span class="pl-brand-text">핸즈온 랩</span></a>
+        <div class="pl-topbar__title" id="topTitle"></div>
+        <div class="pl-topbar__tools"><div id="themeToggle"></div></div>
+      </div>
+    </header>
+
+    <main class="hl-main">
+      <div class="pl-shell" id="player"><div class="hl-skeleton hl-skeleton--thumb" style="height: 420px" aria-label="불러오는 중"></div></div>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

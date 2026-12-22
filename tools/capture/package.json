@@ -1,0 +1,29 @@
+{
+  "name": "hands-on-lab-capture",
+  "version": "0.1.0",
+  "private": true,
+  "description": "실제 Copilot 화면을 캡처해 labs/<id>/shots 와 lab.json 을 만드는 도구 (루트 package.json 과 의존성 분리)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "login": "node capture.mjs login",
+    "calibrate": "node capture.mjs calibrate",
+    "sample-data": "node sample-data/generate.mjs",
+    "sample-data-mono": "node sample-data/generate-mono.mjs",
+    "sample-data-onboarding": "node sample-data/generate-onboarding.mjs",
+    "sample-data-home": "node sample-data/generate-home.mjs",
+    "sample-data-planner": "node sample-data/generate-planner.mjs",
+    "sample-data-equipment": "node sample-data/equipment-booking.mjs",
+    "close": "node capture.mjs close",
+    "selftest-scroll": "node scripts/scroll-selftest.mjs"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "playwright": "^1.65.1",
+    "sharp": "^0.34.5"
+  }
+}
+
+

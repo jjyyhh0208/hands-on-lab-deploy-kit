@@ -1,0 +1,713 @@
+{
+  "$schema": "../../schema/lab.schema.json",
+  "id": "ch-code-managed-app",
+  "title": "챌린지: 코드로 Managed App 만들기",
+  "subtitle": "데이터를 올리고 말로 요청해 HR 대시보드를 만들고, 앱이 어디서 어떻게 운영되는지 알아봐요 (실제 화면 캡처 2026-11-25)",
+  "version": "1.0.0",
+  "capturedAt": "2026-11-25",
+  "status": "published",
+  "kind": "challenge",
+  "points": 100,
+  "estMinutes": 5,
+  "order": 2,
+  "category": "code-runtime",
+  "tags": [
+    "코드",
+    "Managed Runtime",
+    "대시보드"
+  ],
+  "summary": "인사 데이터를 올리고 말로 요청해 대시보드를 만든 뒤, Copilot Managed Runtime 이 앱을 어떻게 운영하는지 확인해요.",
+  "thumbnail": "shots/1-1-017.png",
+  "viewport": {
+    "w": 1600,
+    "h": 1000
+  },
+  "sections": [
+    {
+      "id": "1-1",
+      "title": "말로 요청해 앱 만들고 운영 방식 알아보기",
+      "summary": "인사 데이터 CSV 3개를 올리고 말로 요청해 HR 대시보드를 만들고 고친 뒤, 앱이 어디서 운영되는지 확인해요.",
+      "estMinutes": 5,
+      "intro": {
+        "title": "말로 설명하면 앱이 만들어져요",
+        "lead": "Copilot 코드는 원하는 앱이나 대시보드를 말로 설명하면 만들어 줘요. 개발을 몰라도 괜찮아요.",
+        "blocks": [
+          {
+            "t": "cards",
+            "title": "코드가 편한 이유",
+            "items": [
+              {
+                "icon": "sparkle",
+                "title": "말로 요청해요",
+                "text": "만들고 싶은 걸 일상 말로 적으면 Copilot 이 방법을 골라 만들어요."
+              },
+              {
+                "icon": "refresh",
+                "title": "바로 고쳐요",
+                "text": "마음에 안 들면 말로 다시 요청해요. 코드를 직접 만질 필요가 없어요."
+              },
+              {
+                "icon": "users",
+                "title": "문서처럼 공유해요",
+                "text": "만든 앱은 Word 문서를 공유하듯 동료에게 보낼 수 있어요."
+              }
+            ]
+          },
+          {
+            "t": "flow",
+            "title": "만든 앱은 어디서 돌아가요?",
+            "items": [
+              {
+                "icon": "keyboard",
+                "title": "내가 요청",
+                "text": "원하는 앱을 말로 설명해요"
+              },
+              {
+                "icon": "code",
+                "title": "Copilot 이 생성",
+                "text": "화면과 기능을 만들어요"
+              },
+              {
+                "icon": "cloud",
+                "title": "Microsoft 가 운영",
+                "text": "호스팅과 관리를 맡아 줘요"
+              },
+              {
+                "icon": "link",
+                "title": "팀과 공유",
+                "text": "링크나 초대로 보내요"
+              }
+            ]
+          },
+          {
+            "t": "note",
+            "tone": "tip",
+            "html": "앱은 우리 조직 안에서 안전하게 호스팅되고(<b>Copilot Managed Runtime</b>), IT 담당자는 Microsoft 365 관리 센터에서 모든 앱을 보고 관리해요. 서버나 배포는 몰라도 돼요."
+          }
+        ],
+        "startLabel": "챌린지 시작하기"
+      },
+      "steps": [
+        {
+          "id": "1-1-01",
+          "title": "홈에서 코드로 전환",
+          "url": "copilot.cloud.microsoft/home",
+          "body": [
+            {
+              "t": "p",
+              "html": "매달 엑셀로 만들던 HR 현황 보고를 대시보드로 바꿔 볼게요. 왼쪽 위 토글에서 <b>코드</b>를 눌러요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "코드는 하고 싶은 일을 말로 설명하면 앱이나 대시보드를 만들어 주는 기능이에요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-001.png",
+              "box": [130, 52, 117, 32],
+              "label": "코드 탭",
+              "hint": "왼쪽 위 \"홈 | 코드\" 토글의 오른쪽이에요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-02",
+          "title": "인원 데이터 올리기 (실제 파일 선택 창)",
+          "url": "copilot.cloud.microsoft/code",
+          "body": [
+            {
+              "t": "p",
+              "html": "입력창의 <b>+</b> → <b>이미지 및 파일 업로드</b>를 누르면 <b>내 PC 의 진짜 파일 선택 창</b>이 열려요. <code>인원현황</code> 파일을 골라요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "사번·부서·직급·입사일·재직 상태와 퇴사 정보가 담긴 인원 데이터예요. (이름·연락처가 없는 익명 가상 데이터예요)"
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-002.png",
+              "box": [581, 474, 32, 32],
+              "label": "콘텐츠 추가(+) 버튼",
+              "hint": "입력창 왼쪽 아래의 + 아이콘이에요."
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-003.png",
+              "box": [581, 514, 240, 54],
+              "label": "이미지 및 파일 업로드 메뉴",
+              "hint": "+ 를 누르면 나오는 작은 메뉴의 위쪽 화살표(↑) 항목이에요."
+            },
+            {
+              "kind": "filepick",
+              "img": "shots/1-1-004.png",
+              "box": [507, 390, 848, 41],
+              "label": "인원현황.csv 파일",
+              "hint": "내부데이터 폴더 안의 \"인원현황\" 파일이에요.",
+              "choices": {
+                "target": "내부데이터\\인원현황.csv",
+                "selectedImg": "shots/1-1-005.png",
+                "confirm": {
+                  "box": [1047, 799, 132, 39],
+                  "label": "열기"
+                },
+                "decoys": [
+                  {
+                    "box": [507, 343, 848, 41],
+                    "label": "교육이수"
+                  },
+                  {
+                    "box": [507, 437, 848, 41],
+                    "label": "채용현황"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-03",
+          "title": "채용 데이터 올리기",
+          "url": "copilot.cloud.microsoft/code",
+          "body": [
+            {
+              "t": "p",
+              "html": "입력창의 <b>+</b> → <b>이미지 및 파일 업로드</b>를 누르면 <b>내 PC 의 진짜 파일 선택 창</b>이 열려요. <code>채용현황</code> 파일을 골라요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "포지션별 채용 단계(서류·면접·오퍼·입사)와 목표 인원이에요. (이름·연락처가 없는 익명 가상 데이터예요)"
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-006.png",
+              "box": [581, 511, 32, 33],
+              "label": "콘텐츠 추가(+) 버튼",
+              "hint": "입력창 왼쪽 아래의 + 아이콘이에요."
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-007.png",
+              "box": [581, 551, 240, 54],
+              "label": "이미지 및 파일 업로드 메뉴",
+              "hint": "+ 를 누르면 나오는 작은 메뉴의 위쪽 화살표(↑) 항목이에요."
+            },
+            {
+              "kind": "filepick",
+              "img": "shots/1-1-008.png",
+              "box": [507, 437, 848, 41],
+              "label": "채용현황.csv 파일",
+              "hint": "내부데이터 폴더 안의 \"채용현황\" 파일이에요.",
+              "choices": {
+                "target": "내부데이터\\채용현황.csv",
+                "selectedImg": "shots/1-1-009.png",
+                "confirm": {
+                  "box": [1047, 799, 132, 39],
+                  "label": "열기"
+                },
+                "decoys": [
+                  {
+                    "box": [507, 343, 848, 41],
+                    "label": "교육이수"
+                  },
+                  {
+                    "box": [507, 390, 848, 41],
+                    "label": "인원현황"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-04",
+          "title": "교육 이수 데이터 올리기",
+          "url": "copilot.cloud.microsoft/code",
+          "body": [
+            {
+              "t": "p",
+              "html": "입력창의 <b>+</b> → <b>이미지 및 파일 업로드</b>를 누르면 <b>내 PC 의 진짜 파일 선택 창</b>이 열려요. <code>교육이수</code> 파일을 골라요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "법정 의무교육 등 과정별 대상자와 이수자 수예요. (이름·연락처가 없는 익명 가상 데이터예요)"
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-010.png",
+              "box": [581, 511, 32, 33],
+              "label": "콘텐츠 추가(+) 버튼",
+              "hint": "입력창 왼쪽 아래의 + 아이콘이에요."
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-011.png",
+              "box": [581, 551, 240, 54],
+              "label": "이미지 및 파일 업로드 메뉴",
+              "hint": "+ 를 누르면 나오는 작은 메뉴의 위쪽 화살표(↑) 항목이에요."
+            },
+            {
+              "kind": "filepick",
+              "img": "shots/1-1-012.png",
+              "box": [507, 343, 848, 41],
+              "label": "교육이수.csv 파일",
+              "hint": "내부데이터 폴더 안의 \"교육이수\" 파일이에요.",
+              "choices": {
+                "target": "내부데이터\\교육이수.csv",
+                "selectedImg": "shots/1-1-013.png",
+                "confirm": {
+                  "box": [1047, 799, 132, 39],
+                  "label": "열기"
+                },
+                "decoys": [
+                  {
+                    "box": [507, 390, 848, 41],
+                    "label": "인원현황"
+                  },
+                  {
+                    "box": [507, 437, 848, 41],
+                    "label": "채용현황"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-05",
+          "title": "한 문장으로 대시보드 요청하기",
+          "url": "copilot.cloud.microsoft/code",
+          "body": [
+            {
+              "t": "p",
+              "html": "세 파일이 입력창 위에 붙었어요. 보고 싶은 지표를 담아 요청을 <b>직접 입력</b>하세요."
+            },
+            {
+              "t": "copy",
+              "label": "입력할 프롬프트",
+              "text": "첨부한 인원, 채용, 교육 이수 CSV를 합쳐서 HR 현황을 한눈에 보는 중앙 대시보드를 만들어 줘. 부서별 인원, 채용 단계별 현황, 월별 퇴사율, 교육 이수율을 보여 줘."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "퇴사 정보는 인원현황 파일에 들어 있어서 월별 퇴사율도 함께 계산해 줘요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "input",
+              "img": "shots/1-1-014.png",
+              "box": [581, 459, 694, 35],
+              "label": "요청 입력창",
+              "hint": "\"무엇이든 만들기\" 입력창에 입력해요.",
+              "value": "첨부한 인원, 채용, 교육 이수 CSV를 합쳐서 HR 현황을 한눈에 보는 중앙 대시보드를 만들어 줘. 부서별 인원, 채용 단계별 현황, 월별 퇴사율, 교육 이수율을 보여 줘.",
+              "match": "normalized"
+            }
+          ]
+        },
+        {
+          "id": "1-1-06",
+          "title": "만드는 과정 지켜보기",
+          "url": "copilot.cloud.microsoft/code",
+          "body": [
+            {
+              "t": "p",
+              "html": "<b>보내기</b>를 누르면 Copilot 이 데이터를 살펴보고 코드를 쓰고 앱을 만들어요. 진행 상황이 실시간으로 보여요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "약 4~5분 걸려요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-015.png",
+              "box": [1243, 525, 32, 33],
+              "label": "보내기 버튼",
+              "hint": "입력창 오른쪽 끝의 동그란 화살표 버튼이에요.",
+              "wait": {
+                "img": "shots/1-1-016.png",
+                "ms": 7000,
+                "label": "데이터를 살펴보고 HR 대시보드를 만드는 중…"
+              },
+              "popup": {
+                "title": "지금 Copilot 은 무엇을 하고 있나요?",
+                "lead": "개발을 몰라도 괜찮아요. 하는 일은 세 가지예요.",
+                "blocks": [
+                  {
+                    "t": "flow",
+                    "items": [
+                      {
+                        "icon": "file",
+                        "title": "데이터 살펴보기",
+                        "text": "올린 CSV 의 열과 값을 읽어요"
+                      },
+                      {
+                        "icon": "code",
+                        "title": "앱 만들기",
+                        "text": "화면과 계산을 알아서 만들어요"
+                      },
+                      {
+                        "icon": "check-circle",
+                        "title": "스스로 점검",
+                        "text": "오류가 없는지 확인해요"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "note",
+                    "tone": "info",
+                    "html": "만드는 동안 진행 내용이 왼쪽에 계속 보여요. 기다리는 동안 다음 화면을 읽어 보세요."
+                  }
+                ],
+                "confirmLabel": "알겠어요"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-07",
+          "title": "완성된 HR 대시보드 미리 보기",
+          "url": "copilot.cloud.microsoft/code/sessions",
+          "body": [
+            {
+              "t": "p",
+              "html": "오른쪽 <b>미리 보기</b>에 재직 인원, 누적 퇴사율, 채용 입사/목표, 교육 이수율이 한눈에 모였어요. 아래로 내리면 부서별 인원, 채용 단계, 월별 퇴사율, 교육 이수율 그래프가 이어져요."
+            },
+            {
+              "t": "p",
+              "html": "그래프 숫자의 근거는 <b>부서별 인원 표</b>를 눌러 표로 확인할 수 있어요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "화면은 요청할 때마다 조금씩 달라질 수 있어요. 실제로 동작하는 앱이에요. Copilot 이 만든 숫자는 원본 CSV 와 한 번 대조해 보세요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-017.png",
+              "box": [784, 867, 127, 32],
+              "label": "부서별 인원 표 펼치기",
+              "hint": "\"부서별 인원\" 그래프 바로 아래, 화살표(⌄)가 붙은 \"부서별 인원 표\" 줄이에요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-08",
+          "title": "말로 고쳐 달라고 하기: 부서 필터",
+          "url": "copilot.cloud.microsoft/code/sessions",
+          "body": [
+            {
+              "t": "p",
+              "html": "부서 담당자가 자기 부서만 보고 싶어 해요. 아래 <b>후속작업 요청</b> 칸에 바꾸고 싶은 점을 말하면 대시보드가 바로 고쳐져요."
+            },
+            {
+              "t": "copy",
+              "label": "입력할 요청",
+              "text": "대시보드에 부서 필터를 추가해 줘. 부서를 고르면 그 부서만 보이게 해 줘."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "input",
+              "img": "shots/1-1-018.png",
+              "box": [285, 865, 432, 34],
+              "label": "후속 요청 입력칸",
+              "hint": "화면 아래 \"후속작업 요청 또는 변경 내용 요청\" 입력창이에요.",
+              "value": "대시보드에 부서 필터를 추가해 줘. 부서를 고르면 그 부서만 보이게 해 줘.",
+              "match": "normalized"
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-019.png",
+              "box": [685, 917, 32, 32],
+              "label": "보내기 버튼",
+              "hint": "입력창 오른쪽 끝의 동그란 화살표예요.",
+              "wait": {
+                "img": "shots/1-1-020.png",
+                "ms": 6000,
+                "label": "부서 필터를 적용하는 중…"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-09",
+          "title": "부서 필터로 한 부서만 보기",
+          "url": "copilot.cloud.microsoft/code/sessions",
+          "body": [
+            {
+              "t": "p",
+              "html": "대시보드 위쪽 <b>부서</b> 선택 칸을 눌러 <b>영업</b> 를 골라 보세요. 요약 숫자, 채용, 퇴사, 교육 이수가 그 부서 기준으로 바뀌어요."
+            },
+            {
+              "t": "note",
+              "tone": "tip",
+              "html": "코드를 한 줄도 쓰지 않고, 말로만 기능을 고쳤어요. 이번 요청에서 Copilot 은 부서 선택이 화면 전체에 적용되도록 정리해 줬어요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-021.png",
+              "box": [1401, 190, 160, 36],
+              "label": "부서 선택 칸",
+              "hint": "미리 보기 오른쪽 위, \"부서\" 글자 옆 \"전체\"라고 쓰인 선택 칸이에요."
+            },
+            {
+              "kind": "click",
+              "img": "shots/1-1-022.png",
+              "box": [1406, 256, 150, 32],
+              "label": "영업 선택",
+              "hint": "열린 목록에서 \"영업\" 를 눌러요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-10",
+          "title": "팀과 공유하기",
+          "url": "copilot.cloud.microsoft/code/sessions",
+          "body": [
+            {
+              "t": "p",
+              "html": "마음에 들면 미리 보기 오른쪽 위의 <b>공유</b>로 동료를 초대하고 링크를 만들 수 있어요. (<b>게시</b>를 누르면 팀 전체에 앱으로 배포돼요.)"
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "인사 데이터는 접근 권한이 있는 사람에게만 공유하세요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-023.png",
+              "box": [1468, 56, 33, 33],
+              "label": "공유 버튼",
+              "hint": "미리 보기 오른쪽 위, 화살표가 나가는 모양의 아이콘이에요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-11",
+          "title": "공유 창 닫기",
+          "url": "copilot.cloud.microsoft/code/sessions",
+          "body": [
+            {
+              "t": "p",
+              "html": "공유 창 오른쪽 위의 X 를 눌러 닫아요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-024.png",
+              "box": [1017, 360, 28, 28],
+              "label": "공유 창 닫기(X)",
+              "hint": "공유 창 오른쪽 위의 X 예요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-12",
+          "title": "Copilot 의 마지막 보고 읽기",
+          "url": "copilot.cloud.microsoft/code/sessions",
+          "body": [
+            {
+              "t": "p",
+              "html": "세션을 다시 열어도 만든 과정과 Copilot 의 설명이 채팅에 그대로 남아 있어요. 채팅을 <b>아래로 스크롤</b>해서 마지막 보고의 <b>확인한 것</b>과 <b>남은 것</b>을 읽어요."
+            },
+            {
+              "t": "note",
+              "tone": "warn",
+              "html": "<b>남은 것</b>에는 \"이번 변경은 미리보기에만 반영됐고, 게시된 링크에는 이전 버전이 보인다\"처럼 중요한 내용이 들어 있어요. 고친 앱을 팀에게 보이려면 다시 게시해야 해요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "scroll",
+              "img": "shots/1-1-025.png",
+              "label": "채팅 맨 아래의 마지막 보고",
+              "hint": "채팅 영역에서 마우스 휠을 아래로 굴리거나 화면을 아래로 밀어요. \"확인한 것\"과 \"남은 것\"이 보이면 돼요.",
+              "scroll": {
+                "box": [256, 56, 1024, 796],
+                "img": "shots/1-1-026.png",
+                "contentHeight": 3470,
+                "meta": {
+                  "capture": {
+                    "frames": 5,
+                    "stepPx": 732,
+                    "overlapPx": 64,
+                    "scrollHeight": 3470,
+                    "hiddenSelectors": [
+                      "button.fx-Button"
+                    ],
+                    "seamMaxDiff": 0,
+                    "baseDiff": 0.17,
+                    "capturedAt": "2026-11-25"
+                  }
+                }
+              },
+              "reveal": [134, 3339, 725, 63]
+            }
+          ]
+        },
+        {
+          "id": "1-1-13",
+          "title": "앱 다시 열기",
+          "url": "copilot.cloud.microsoft/code/sessions",
+          "body": [
+            {
+              "t": "p",
+              "html": "세션을 다시 열어도 만든 앱은 그대로 있어요. 오른쪽 <b>출력</b> 목록의 <b>HR 현황 대시보드 열기</b>를 누르면 미리 보기가 다시 열려요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "이 앱은 어디서 돌아갈까요? 누르면 알려 드려요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-027.png",
+              "box": [1325, 214, 150, 20],
+              "label": "HR 현황 대시보드 열기",
+              "hint": "오른쪽 패널의 \"출력\" 아래, 앱 아이콘이 붙은 \"HR 현황 대시보드 열기\"예요.",
+              "popup": {
+                "title": "이 앱은 어디서 돌아가요?",
+                "lead": "Copilot 이 만든 앱은 Copilot Managed Runtime 에서 운영돼요.",
+                "blocks": [
+                  {
+                    "t": "flow",
+                    "items": [
+                      {
+                        "icon": "keyboard",
+                        "title": "내가 요청",
+                        "text": "말로 설명해요"
+                      },
+                      {
+                        "icon": "code",
+                        "title": "Copilot 이 생성",
+                        "text": "앱을 만들어요"
+                      },
+                      {
+                        "icon": "cloud",
+                        "title": "Microsoft 가 운영",
+                        "text": "호스팅과 관리를 맡아요"
+                      },
+                      {
+                        "icon": "link",
+                        "title": "팀과 공유",
+                        "text": "링크로 보내요"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "cards",
+                    "items": [
+                      {
+                        "icon": "server",
+                        "title": "서버를 몰라도 돼요",
+                        "text": "호스팅과 운영은 Microsoft 가 대신해요."
+                      },
+                      {
+                        "icon": "shield",
+                        "title": "우리 조직 안에서 안전하게",
+                        "text": "앱은 조직(테넌트) 안에서 안전하게 호스팅돼요."
+                      },
+                      {
+                        "icon": "layers",
+                        "title": "IT 가 한곳에서 관리",
+                        "text": "IT 담당자는 Microsoft 365 관리 센터에서 모든 앱을 보고 관리해요."
+                      }
+                    ]
+                  }
+                ],
+                "confirmLabel": "알겠어요"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-14",
+          "title": "대시보드 끝까지 살펴보기 (스크롤)",
+          "url": "copilot.cloud.microsoft/code/sessions",
+          "body": [
+            {
+              "t": "p",
+              "html": "미리 보기 안의 대시보드도 <b>아래로 스크롤</b>할 수 있어요. 부서별 인원, 채용 단계, 월별 퇴사율, 교육 이수율을 차례로 살펴봐요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "이 앱은 그림이 아니라 실제로 동작하는 앱이에요. 미리 보기 오른쪽 위의 <b>앱에서 열기</b>를 누르면 Microsoft 가 운영하는 앱 주소(<code>managedapps.cloud.microsoft</code>)의 새 탭에서 열려요."
+            },
+            {
+              "t": "note",
+              "tone": "tip",
+              "html": "<b>Copilot = 업무 OS</b> — 데이터를 올리고 말로 요청해 대시보드를 만들고, 서버나 배포를 몰라도 Microsoft 가 운영하는 환경에서 팀과 공유했어요. 만드는 도구, 데이터, 운영이 한곳에 있는 것이 업무 OS 로서의 Copilot 이에요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "scroll",
+              "img": "shots/1-1-028.png",
+              "label": "대시보드 아래쪽 그래프",
+              "hint": "미리 보기 안에서 마우스 휠을 아래로 굴리거나 화면을 아래로 밀어요. 맨 아래 \"교육 이수율\" 그래프가 보이면 돼요.",
+              "scroll": {
+                "box": [747, 97, 853, 903],
+                "img": "shots/1-1-029.png",
+                "contentHeight": 2258,
+                "meta": {
+                  "capture": {
+                    "frames": 3,
+                    "stepPx": 839,
+                    "overlapPx": 64,
+                    "scrollHeight": 2258,
+                    "hiddenSelectors": [
+                      "header.sticky"
+                    ],
+                    "seamMaxDiff": 0,
+                    "baseDiff": 2.68,
+                    "capturedAt": "2026-11-25"
+                  }
+                }
+              },
+              "reveal": [45, 1770, 640, 488]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "capture": {
+      "tool": "tools/capture",
+      "viewport": "1600x1000",
+      "locale": "ko-KR",
+      "note": "제품 화면은 자주 바뀌어요. 재캡처 방법은 tools/capture/README.md",
+      "notes": [
+        "1~11단계 화면은 클래스 랩 copilot-superapp 의 1-2 를 캡처한 화면(2026-11-24)이에요. 오늘 Code 화면을 다시 열어 대조했고 바뀐 곳이 없어 그대로 가져왔어요. 12~14단계는 같은 세션을 다시 열어 새로 찍었어요.",
+        "파일 업로드는 실제 OS 파일 대화상자를 캡처한 화면이에요(가상·익명 CSV). 이름, 계정, 테넌트 정보와 이전 실습이 남긴 세션은 blur 처리했어요.",
+        "12단계의 긴 채팅(Shadow DOM 안의 스크롤 영역)과 14단계의 대시보드(미리 보기 iframe 안의 스크롤 영역)는 스크롤 캡처(긴 이미지)로 찍었어요. 앱에서 열기는 Microsoft 가 운영하는 주소(play.managedapps.cloud.microsoft)의 새 탭으로 열려서 캡처하지 않았어요."
+      ]
+    },
+    "scenario": "Contoso 가상 회사 HR 팀: 인원·채용·교육 이수 CSV 로 만든 HR 현황 대시보드"
+  }
+}

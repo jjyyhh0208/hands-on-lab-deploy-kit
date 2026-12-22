@@ -1,0 +1,171 @@
+{
+  "$schema": "../../schema/lab.schema.json",
+  "id": "ch-copilot-quiz-space",
+  "title": "오락실 전투기 퀴즈: 이 설명은 무엇일까요?",
+  "subtitle": "전투기를 움직이며 적을 쏘고, 5초마다 떨어지는 힐팩 중 알맞은 이름을 먹으세요. Copilot · Code · Cowork · Autopilot · Copilot Studio 의 개념을 구분해 10문제를 모두 맞히면 완주!",
+  "version": "1.0.0",
+  "capturedAt": "2026-12-01",
+  "status": "published",
+  "kind": "challenge",
+  "points": 150,
+  "estMinutes": 7,
+  "order": 15,
+  "category": "quiz",
+  "tags": [
+    "Copilot",
+    "퀴즈"
+  ],
+  "summary": "전투기로 적을 쏘다가 5초마다 나오는 문제의 알맞은 이름 힐팩을 먹어요. 제품의 개념을 구분해 10문제를 처음부터 끝까지 맞히면 150점을 받아요.",
+  "game": {
+    "entry": "game/index.html",
+    "rounds": 10,
+    "minSecondsPerRound": 3,
+    "maxSecondsPerRound": 12,
+    "tip": "방향키·WASD 또는 마우스로 전투기를 움직여요. 미사일은 저절로 나가요. 문제가 나오면 12초 안에 알맞은 이름의 힐팩을 먹으세요. 틀린 힐팩을 먹거나 시간이 지나면 전투기가 터지고 처음부터 다시 해요. 정답은 서버가 확인해요."
+  },
+  "thumbnail": "shots/cover.png",
+  "viewport": {
+    "w": 1280,
+    "h": 720
+  },
+  "sections": [
+    {
+      "id": "1-1",
+      "title": "오락실 전투기 퀴즈 10문제",
+      "summary": "설명에 알맞은 이름은 무엇일까요? Copilot · Code · Cowork · Autopilot · Copilot Studio 의 개념을 구분해 알맞은 힐팩을 먹어요.",
+      "estMinutes": 7,
+      "steps": [
+        {
+          "id": "1-1-01",
+          "title": "문제 1 통과",
+          "url": "game",
+          "body": [],
+          "actions": [
+            {
+              "kind": "round",
+              "label": "문제 1 정답 힐팩",
+              "hint": "정답이라고 생각하는 힐팩으로 전투기를 날려 먹어요. 틀린 힐팩을 먹으면 처음부터 다시 해요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-02",
+          "title": "문제 2 통과",
+          "url": "game",
+          "body": [],
+          "actions": [
+            {
+              "kind": "round",
+              "label": "문제 2 정답 힐팩",
+              "hint": "정답이라고 생각하는 힐팩으로 전투기를 날려 먹어요. 틀린 힐팩을 먹으면 처음부터 다시 해요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-03",
+          "title": "문제 3 통과",
+          "url": "game",
+          "body": [],
+          "actions": [
+            {
+              "kind": "round",
+              "label": "문제 3 정답 힐팩",
+              "hint": "정답이라고 생각하는 힐팩으로 전투기를 날려 먹어요. 틀린 힐팩을 먹으면 처음부터 다시 해요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-04",
+          "title": "문제 4 통과",
+          "url": "game",
+          "body": [],
+          "actions": [
+            {
+              "kind": "round",
+              "label": "문제 4 정답 힐팩",
+              "hint": "정답이라고 생각하는 힐팩으로 전투기를 날려 먹어요. 틀린 힐팩을 먹으면 처음부터 다시 해요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-05",
+          "title": "문제 5 통과",
+          "url": "game",
+          "body": [],
+          "actions": [
+            {
+              "kind": "round",
+              "label": "문제 5 정답 힐팩",
+              "hint": "정답이라고 생각하는 힐팩으로 전투기를 날려 먹어요. 틀린 힐팩을 먹으면 처음부터 다시 해요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-06",
+          "title": "문제 6 통과",
+          "url": "game",
+          "body": [],
+          "actions": [
+            {
+              "kind": "round",
+              "label": "문제 6 정답 힐팩",
+              "hint": "정답이라고 생각하는 힐팩으로 전투기를 날려 먹어요. 틀린 힐팩을 먹으면 처음부터 다시 해요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-07",
+          "title": "문제 7 통과",
+          "url": "game",
+          "body": [],
+          "actions": [
+            {
+              "kind": "round",
+              "label": "문제 7 정답 힐팩",
+              "hint": "정답이라고 생각하는 힐팩으로 전투기를 날려 먹어요. 틀린 힐팩을 먹으면 처음부터 다시 해요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-08",
+          "title": "문제 8 통과",
+          "url": "game",
+          "body": [],
+          "actions": [
+            {
+              "kind": "round",
+              "label": "문제 8 정답 힐팩",
+              "hint": "정답이라고 생각하는 힐팩으로 전투기를 날려 먹어요. 틀린 힐팩을 먹으면 처음부터 다시 해요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-09",
+          "title": "문제 9 통과",
+          "url": "game",
+          "body": [],
+          "actions": [
+            {
+              "kind": "round",
+              "label": "문제 9 정답 힐팩",
+              "hint": "정답이라고 생각하는 힐팩으로 전투기를 날려 먹어요. 틀린 힐팩을 먹으면 처음부터 다시 해요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-10",
+          "title": "문제 10 통과",
+          "url": "game",
+          "body": [],
+          "actions": [
+            {
+              "kind": "round",
+              "label": "문제 10 정답 힐팩",
+              "hint": "정답이라고 생각하는 힐팩으로 전투기를 날려 먹어요. 틀린 힐팩을 먹으면 처음부터 다시 해요."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Entra External ID 스파이크 — 로그인 테스트</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font: 15px/1.5 "Segoe UI", system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #1b1b1b; }
+  button { margin: .2rem .3rem .2rem 0; padding: .5rem .9rem; border: 1px solid #0f6cbd; background: #0f6cbd; color: #fff; border-radius: 6px; cursor: pointer; }
+  button.secondary { background: #fff; color: #0f6cbd; }
+  pre { background: #f5f7fa; padding: 1rem; border-radius: 8px; overflow: auto; white-space: pre-wrap; }
+  h1 { font-size: 1.3rem; } small { color: #555; }
+</style>
+</head>
+<body>
+<h1>Entra External ID 스파이크 — 로그인 테스트</h1>
+<p><small>토큰 원문은 화면에 표시하지 않고, 이메일·oid·sub 는 마스킹해서 보여줍니다. '토큰 저장'은 로컬 서버가 OS 임시 폴더(저장소 밖)에 파일로 저장합니다.</small></p>
+<div>
+  <button id="login-redirect">① 리디렉션 로그인</button>
+  <button id="login-redirect-prompt" class="secondary">①' 리디렉션 로그인 (prompt=login)</button>
+  <button id="signup-redirect" class="secondary">①'' 가입으로 시작 (prompt=create)</button>
+  <button id="login-popup" class="secondary">② 팝업 로그인</button>
+  <button id="silent" class="secondary">③ 토큰 조용히 받기</button>
+  <button id="refresh" class="secondary">④ 강제 갱신(forceRefresh)</button>
+  <button id="save" class="secondary">⑤ 토큰 저장(로컬 임시 폴더)</button>
+  <button id="logout" class="secondary">⑥ 로그아웃</button>
+</div>
+<pre id="out">준비 중…</pre>
+
+<script src="/vendor/msal-browser.min.js"></script>
+<script>
+const out = document.getElementById('out');
+const print = (obj) => { out.textContent = typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2); };
+const maskGuid = (v) => (typeof v === 'string' ? `${v.slice(0, 8)}…(${v.length}자)` : v);
+const maskMail = (v) => {
+  if (Array.isArray(v)) return v.map(maskMail);
+  if (typeof v !== 'string') return v;
+  const [local, domain = ''] = v.split('@'); const [host = '', ...tld] = domain.split('.');
+  return `${local.slice(0, 1)}***@${host.slice(0, 1)}***${tld.length ? '.' + tld.join('.') : ''}`;
+};
+function summarize(token) {
+  const payload = JSON.parse(decodeURIComponent(escape(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')))));
+  const claims = {};
+  for (const k of ['iss', 'aud', 'tid', 'ver', 'azp', 'scp', 'roles', 'idp', 'acr']) if (payload[k] !== undefined) claims[k] = payload[k];
+  for (const k of ['oid', 'sub']) if (payload[k] !== undefined) claims[k + '(masked)'] = maskGuid(payload[k]);
+  for (const k of ['email', 'emails', 'preferred_username', 'upn', 'name']) if (payload[k] !== undefined) claims[k + '(masked)'] = k === 'name' ? '(존재)' : maskMail(payload[k]);
+  for (const k of ['iat', 'nbf', 'exp']) if (payload[k]) claims[k] = new Date(payload[k] * 1000).toISOString();
+  return { claims, allClaimNames: Object.keys(payload).sort() };
+}
+
+let cfg, pca, scopes, last = {};
+const isPopupWindow = Boolean(window.opener) && location.pathname.endsWith('/auth/callback.html');
+
+(async () => {
+  cfg = await (await fetch('/config.json')).json();
+  pca = new msal.PublicClientApplication({
+    auth: {
+      clientId: cfg.spaClientId,
+      authority: cfg.authority,
+      redirectUri: `${location.origin}/`,
+      postLogoutRedirectUri: `${location.origin}/`,
+      navigateToLoginRequestUrl: true,
+    },
+    cache: { cacheLocation: 'sessionStorage' },
+  });
+  await pca.initialize();
+  const redirectResult = await pca.handleRedirectPromise();
+  if (isPopupWindow) return;
+  scopes = [cfg.apiScope];
+  const account = redirectResult?.account ?? pca.getAllAccounts()[0];
+  if (redirectResult) last = { access: redirectResult.accessToken, id: redirectResult.idToken };
+  print({
+    msalVersion: msal.version ?? '(n/a)',
+    authority: cfg.authority,
+    redirectUri: `${location.origin}/`,
+    signedIn: Boolean(account),
+    fromRedirect: Boolean(redirectResult),
+    saved: redirectResult ? await autoSave() : undefined,
+    access: redirectResult ? summarize(redirectResult.accessToken) : undefined,
+    id: redirectResult ? summarize(redirectResult.idToken) : undefined,
+    hint: account ? '③/④ 로 토큰 클레임을 확인하세요.' : '① 또는 ② 로 로그인하세요.',
+  });
+})().catch((e) => print(`오류: ${e.errorCode ?? ''} ${e.message}`));
+
+const request = () => ({ scopes, extraQueryParameters: { ui_locales: 'ko-KR' } });
+
+document.getElementById('login-redirect').onclick = () => pca.loginRedirect(request()).catch((e) => print(`오류: ${e.errorCode} ${e.message}`));
+document.getElementById('login-redirect-prompt').onclick = () => pca.loginRedirect({ ...request(), prompt: 'login' }).catch((e) => print(`오류: ${e.errorCode} ${e.message}`));
+document.getElementById('signup-redirect').onclick = () => pca.loginRedirect({ ...request(), prompt: 'create' }).catch((e) => print(`오류: ${e.errorCode} ${e.message}`));
+document.getElementById('login-popup').onclick = async () => {
+  try {
+    const r = await pca.loginPopup({ ...request(), redirectUri: `${location.origin}/auth/callback.html` });
+    last = { access: r.accessToken, id: r.idToken };
+    print({ flow: 'popup 성공', access: summarize(r.accessToken), id: summarize(r.idToken) });
+  } catch (e) { print(`팝업 오류: ${e.errorCode} ${e.message}`); }
+};
+async function autoSave() {
+  const saved = [];
+  for (const [kind, token] of [['access', last.access], ['id', last.id]]) {
+    const res = await fetch('/save-token', { method: 'POST', body: JSON.stringify({ kind, token }) });
+    saved.push((await res.json()).saved);
+  }
+  return saved;
+}
+async function silent(force) {
+  const account = pca.getAllAccounts()[0];
+  if (!account) return print('로그인된 계정이 없습니다.');
+  try {
+    const r = await pca.acquireTokenSilent({ scopes, account, forceRefresh: force });
+    last = { access: r.accessToken, id: r.idToken };
+    const saved = await autoSave();
+    print({ flow: force ? 'forceRefresh' : 'silent', saved, access: summarize(r.accessToken), id: summarize(r.idToken) });
+  } catch (e) { print(`오류: ${e.errorCode} ${e.message}`); }
+}
+document.getElementById('silent').onclick = () => silent(false);
+document.getElementById('refresh').onclick = () => silent(true);
+document.getElementById('save').onclick = async () => {
+  if (!last.access) return print('먼저 ③/④ 로 토큰을 받으세요.');
+  const saved = [];
+  for (const [kind, token] of [['access', last.access], ['id', last.id]]) {
+    const res = await fetch('/save-token', { method: 'POST', body: JSON.stringify({ kind, token }) });
+    saved.push((await res.json()).saved);
+  }
+  print({ saved });
+};
+document.getElementById('logout').onclick = () => pca.logoutRedirect({ account: pca.getAllAccounts()[0] });
+</script>
+</body>
+</html>

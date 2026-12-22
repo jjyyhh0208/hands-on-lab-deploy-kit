@@ -1,0 +1,907 @@
+{
+  "$schema": "../../schema/lab.schema.json",
+  "id": "ch-copilot-excel-shortlist",
+  "title": "챌린지: Copilot 앱에서 Excel 로, 협력업체 고르기",
+  "subtitle": "Copilot 앱을 둘러본 뒤 Excel 안의 Copilot 으로 협력업체 11곳을 비교하고, 기술(스킬)로 견적 요청 대상을 가려 대시보드로 확인해요 (실제 화면 캡처 2026-11-27)",
+  "version": "1.0.0",
+  "capturedAt": "2026-11-27",
+  "status": "published",
+  "kind": "challenge",
+  "points": 100,
+  "estMinutes": 5,
+  "order": 5,
+  "category": "copilot-cowork",
+  "tags": [
+    "Copilot",
+    "Excel",
+    "기술(스킬)",
+    "대시보드"
+  ],
+  "summary": "Copilot 앱(채팅·Cowork·코드)을 둘러보고 Excel 로 넘어가, 협력업체 비교표와 견적 요청 대상 판정 대시보드를 Copilot 에게 만들게 해요.",
+  "thumbnail": "shots/1-1-015.png",
+  "viewport": {
+    "w": 1600,
+    "h": 1000
+  },
+  "sections": [
+    {
+      "id": "1-1",
+      "title": "Excel 로 넘어가 협력업체 고르기",
+      "summary": "Copilot 앱을 둘러보고 Excel 로 넘어가, 협력업체 비교표를 만들고 기술(interactive-canvas)로 견적 요청 대상을 가려 대시보드로 확인해요.",
+      "estMinutes": 5,
+      "intro": {
+        "title": "연말 행사 협력업체, 견적 보낼 곳을 골라요",
+        "lead": "새봄상사 총무팀 행사 담당자가 12월 19일 연말 행사에 함께할 협력업체 11곳 중 견적 문의를 보낼 곳을 정해야 해요. Copilot 앱에서 시작해 Excel 의 Copilot 으로 끝까지 해 봐요.",
+        "blocks": [
+          {
+            "t": "flow",
+            "title": "오늘의 업무 흐름",
+            "items": [
+              {
+                "icon": "layers",
+                "title": "Copilot 앱",
+                "text": "채팅·Cowork·코드를 둘러봐요"
+              },
+              {
+                "icon": "file",
+                "title": "Excel 열기",
+                "text": "협력업체 11곳이 든 표로 가요"
+              },
+              {
+                "icon": "sparkle",
+                "title": "비교표 만들기",
+                "text": "Copilot 에게 표를 만들게 해요"
+              },
+              {
+                "icon": "panel-right",
+                "title": "대시보드 확인",
+                "text": "기술로 판정한 결과를 눌러 가며 봐요"
+              }
+            ]
+          },
+          {
+            "t": "cards",
+            "title": "이 챌린지에서 알게 되는 것",
+            "items": [
+              {
+                "icon": "file",
+                "title": "표 위에서 바로 일해요",
+                "text": "Excel 안의 Copilot 은 열려 있는 표를 읽고 새 시트까지 만들어 줘요."
+              },
+              {
+                "icon": "sparkle",
+                "title": "기술(스킬)을 붙여요",
+                "text": "자주 하는 일의 방법을 미리 적어 둔 기술을 붙이면 결과가 새로운 모양으로 나와요."
+              },
+              {
+                "icon": "shield",
+                "title": "메일까지 반영해요",
+                "text": "표에 없는 최근 소식(점검, 시정 요구)도 근거로 읽어서 판정해요."
+              }
+            ]
+          },
+          {
+            "t": "note",
+            "tone": "tip",
+            "html": "회사와 협력업체 이름은 모두 <b>가상</b>이에요. 화면은 실제 Copilot 과 Excel 에서 찍었어요."
+          }
+        ],
+        "startLabel": "챌린지 시작하기"
+      },
+      "steps": [
+        {
+          "id": "1-1-01",
+          "title": "홈에서 Cowork 로 바꾸기",
+          "url": "copilot.cloud.microsoft/home",
+          "body": [
+            {
+              "t": "p",
+              "html": "새봄상사 총무팀 행사 담당자는 12월 연말 행사에 함께할 <b>협력업체</b>를 골라야 해요. 후보는 11곳이고, 견적 문의는 조건에 맞는 곳에만 보내려고 해요."
+            },
+            {
+              "t": "p",
+              "html": "먼저 Copilot 앱을 둘러봐요. 입력창 아래 토글에서 <b>Cowork</b>를 눌러요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "<b>채팅</b>은 묻고 답하는 대화이고, <b>Cowork</b>는 여러 단계가 필요한 일을 맡겨 두는 방식이에요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-101.png",
+              "box": [688, 511, 61, 28],
+              "label": "Cowork 토글",
+              "hint": "입력창 왼쪽 아래의 \"채팅 | Cowork\" 중 \"Cowork\"예요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-02",
+          "title": "코드 탭 둘러보기",
+          "url": "copilot.cloud.microsoft/home",
+          "body": [
+            {
+              "t": "p",
+              "html": "Cowork 모드가 되면 입력창 문구가 \"작업 시작\"으로 바뀌고, 추천 작업이 보여요. 이번에는 왼쪽 위의 <b>코드</b> 탭을 눌러 봐요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "코드는 하고 싶은 일을 말로 설명하면 앱이나 대시보드를 만들어 주는 기능이에요. 이번 챌린지에서는 구경만 해요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-102.png",
+              "box": [130, 52, 117, 32],
+              "label": "코드 탭",
+              "hint": "왼쪽 위의 \"홈 | 코드\" 토글에서 \"코드\"예요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-03",
+          "title": "이제 Excel 로 가요",
+          "url": "copilot.cloud.microsoft/code",
+          "body": [
+            {
+              "t": "p",
+              "html": "Copilot 앱에서는 채팅, Cowork, 코드를 한곳에서 쓸 수 있는 걸 봤어요. 그런데 협력업체 11곳의 견적과 점검 결과는 <b>Excel 표</b>에 들어 있어요."
+            },
+            {
+              "t": "p",
+              "html": "그래서 표가 있는 Excel 로 이동해요. 왼쪽 위의 <b>앱 시작 관리자</b>(점이 아홉 개 모인 단추)를 눌러요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-103.png",
+              "box": [151, 8, 32, 32],
+              "label": "앱 시작 관리자",
+              "hint": "왼쪽 위 \"Copilot\" 글자 오른쪽의 점 아홉 개 모양 단추예요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-04",
+          "title": "Excel 고르기",
+          "url": "copilot.cloud.microsoft/code",
+          "body": [
+            {
+              "t": "p",
+              "html": "앱 목록에서 <b>Excel</b>을 눌러요. Excel 이 새 탭으로 열려요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "누르면 Copilot 앱과 Excel 안의 Copilot 이 어떻게 다른지 알려 드려요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-104.png",
+              "box": [484, 154, 100, 96],
+              "label": "Excel",
+              "hint": "앱 목록 위쪽 줄, Word 오른쪽의 초록색 Excel 아이콘이에요.",
+              "popup": {
+                "title": "Copilot 앱과 Excel 안의 Copilot, 뭐가 달라요?",
+                "lead": "같은 Copilot 이어도 일하는 곳이 달라요.",
+                "blocks": [
+                  {
+                    "t": "compare",
+                    "columns": [
+                      {
+                        "label": "Copilot 앱",
+                        "tag": "여러 곳을 오가며",
+                        "icon": "chat",
+                        "points": [
+                          "메일·일정·파일을 두루 찾아봐요",
+                          "채팅, Cowork, 코드를 한곳에서 써요",
+                          "예: 이번 주 일정 정리해 줘"
+                        ],
+                        "bestFor": "여러 앱에 걸친 일"
+                      },
+                      {
+                        "label": "Excel 안의 Copilot",
+                        "icon": "file",
+                        "picked": true,
+                        "points": [
+                          "열려 있는 표를 읽고 직접 고쳐요",
+                          "새 시트, 표, 차트를 바로 만들어 넣어요",
+                          "예: 이 표로 비교표 만들어 줘"
+                        ],
+                        "bestFor": "표 위에서 하는 일"
+                      }
+                    ],
+                    "note": "협력업체 비교는 표 위에서 하는 일이라 Excel 안의 Copilot 이 잘 맞아요."
+                  }
+                ],
+                "confirmLabel": "알겠어요"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-05",
+          "title": "협력업체 파일 열기",
+          "url": "excel.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "Excel 홈에 방금까지 쓰던 파일이 <b>다음으로 점프백</b> 아래에 보여요. 파일 이름은 <b>연말 행사 협력업체</b>예요. <b>Excel에서 열기</b>를 눌러요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "이 파일에는 협력업체 11곳의 견적·점검 결과가 있는 <b>협력업체 원본</b> 시트와 우리 기준이 적힌 <b>요구 조건</b> 시트가 있어요. 첫 시트 <b>협력업체 비교</b>는 비어 있어요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-105.png",
+              "box": [84, 382, 140, 32],
+              "label": "Excel에서 열기",
+              "hint": "\"다음으로 점프백\" 아래, 연말 행사 협력업체 파일 카드의 \"Excel에서 열기\"예요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-06",
+          "title": "Excel 안에서 Copilot 열기",
+          "url": "excel.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "파일이 열렸어요. 오른쪽 아래에 떠 있는 <b>Copilot</b> 아이콘을 눌러 Copilot 창을 열어요. 이제부터 이 표를 보면서 Copilot 에게 일을 시킬 수 있어요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-001.png",
+              "box": [1524, 869, 44, 44],
+              "label": "Copilot 단추",
+              "hint": "화면 오른쪽 아래에 떠 있는 Copilot 아이콘(Copilot과 채팅)이에요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-07",
+          "title": "모델 단추 열기",
+          "url": "excel.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "Copilot 창 위쪽에 현재 모델이 <b>자동</b>이라고 보여요. 이 단추를 눌러 어떤 모델을 쓸 수 있는지 볼게요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-002.png",
+              "box": [1268, 224, 64, 32],
+              "label": "모델 단추",
+              "hint": "Copilot 창 위쪽의 \"자동\"이에요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-08",
+          "title": "\"자동\" 그대로 두기",
+          "url": "excel.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "목록에 <b>자동</b>(작업에 가장 알맞은 모델), <b>Claude</b>, <b>GPT</b>가 있어요. <b>자동</b>을 골라요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-003.png",
+              "box": [1279, 273, 278, 56],
+              "label": "자동",
+              "hint": "목록 맨 위의 \"자동 · 작업에 가장 적합한 모델\"이에요.",
+              "popup": {
+                "title": "\"자동\"은 무엇을 해 줘요?",
+                "lead": "모델을 직접 고르지 않아도 Copilot 이 일에 맞는 모델을 골라 줘요.",
+                "blocks": [
+                  {
+                    "t": "cards",
+                    "items": [
+                      {
+                        "icon": "sparkle",
+                        "title": "자동",
+                        "text": "작업에 가장 알맞은 모델을 알아서 골라요. 처음에는 이대로 쓰면 돼요."
+                      },
+                      {
+                        "icon": "layers",
+                        "title": "직접 고르기",
+                        "text": "Claude(Anthropic)나 GPT(OpenAI)를 골라 쓸 수도 있어요."
+                      }
+                    ]
+                  }
+                ],
+                "confirmLabel": "알겠어요"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-09",
+          "title": "설정 및 기타 항목",
+          "url": "excel.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "Copilot 창 위쪽 오른쪽의 <b>…</b>(설정 및 기타 항목)를 눌러 메뉴를 열어요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-004.png",
+              "box": [1521, 224, 32, 32],
+              "label": "설정 및 기타 항목",
+              "hint": "Copilot 창 위쪽 오른쪽의 …(점 세 개)예요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-10",
+          "title": "개인 설정 열기",
+          "url": "excel.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "<b>개인 설정</b>을 누르면 Copilot 이 나를 어떻게 도와줄지 미리 정해 둘 수 있어요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "행사 담당자는 \"나는 총무팀 행사 담당자예요\", \"업체 심사는 점수가 아니라 통과/탈락으로 판정해 줘\", \"표의 글이 잘리지 않게 줄바꿈해 줘\" 같은 지침을 저장해 두었어요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-005.png",
+              "box": [1300, 269, 240, 40],
+              "label": "개인 설정",
+              "hint": "메뉴 맨 위의 \"개인 설정\"이에요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-11",
+          "title": "저장된 지침 확인하고 닫기",
+          "url": "excel.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "저장된 지침을 확인했으면 <b>취소</b>로 닫아요. 한 번 저장해 두면 요청할 때마다 다시 말하지 않아도 계속 적용돼요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-006.png",
+              "box": [1354, 900, 96, 32],
+              "label": "취소",
+              "hint": "대화상자 아래 왼쪽의 \"취소\"예요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-12",
+          "title": "비교표 만들어 달라고 요청하기",
+          "url": "excel.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "아래 문장을 입력칸(<b>Copilot으로 편집</b>)에 <b>직접 입력</b>하세요."
+            },
+            {
+              "t": "copy",
+              "label": "입력할 요청",
+              "text": "'협력업체 원본' 시트의 데이터로 협력업체를 한 곳당 한 줄씩, 비용·안전·실적·시설 범주별로 나눈 비교표를 현재 시트에 세로로 쌓아 만들어 줘. 업체끼리 한눈에 비교할 수 있게 해 줘."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "협력업체 원본 시트에는 업체 11곳의 견적, 점검 결과, 정시 완료율, 수용 인원이 한 줄씩 들어 있어요. 업체 이름은 모두 가상이에요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "input",
+              "img": "shots/1-1-004.png",
+              "box": [1280, 916, 287, 22],
+              "label": "요청 입력칸",
+              "hint": "아래의 \"Copilot으로 편집\" 입력칸이에요.",
+              "value": "'협력업체 원본' 시트의 데이터로 협력업체를 한 곳당 한 줄씩, 비용·안전·실적·시설 범주별로 나눈 비교표를 현재 시트에 세로로 쌓아 만들어 줘. 업체끼리 한눈에 비교할 수 있게 해 줘.",
+              "match": "normalized"
+            }
+          ]
+        },
+        {
+          "id": "1-1-13",
+          "title": "보내고 표가 만들어지길 기다리기",
+          "url": "excel.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "<b>보내기</b>를 누르면 Copilot 이 시트를 읽고 비교표를 직접 만들어 넣어요. 몇 분 걸려요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "실습에서는 잠깐의 대기 화면 뒤 완성된 시트로 넘어가요. 만들어지는 모습은 요청할 때마다 조금씩 달라요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-008.png",
+              "box": [1545, 913, 28, 28],
+              "label": "보내기",
+              "hint": "입력칸 오른쪽 끝의 보내기 단추예요.",
+              "wait": {
+                "img": "shots/1-1-009.png",
+                "ms": 2500,
+                "label": "Copilot 이 비교표를 만드는 중…"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-14",
+          "title": "바뀐 내용 유지하기",
+          "url": "excel.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "비교표가 시트에 만들어졌어요. 마음에 들면 <b>완료</b>(유지)를 눌러 확정해요. 마음에 안 들면 <b>실행 취소</b>로 되돌릴 수 있어요."
+            },
+            {
+              "t": "note",
+              "tone": "warn",
+              "html": "Copilot 이 만든 숫자는 <b>협력업체 원본</b> 시트와 한 번 대조해 보세요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-010.png",
+              "box": [1248, 865, 72, 32],
+              "label": "완료",
+              "hint": "결과 아래의 \"완료 | 실행 취소\" 중 \"완료\"예요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-15",
+          "title": "이번엔 견적 보낼 업체를 가려 볼게요",
+          "url": "excel.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "비교표로 업체를 나란히 봤어요. 이제 <b>누구에게 견적을 요청할지</b> 가려야 해요. 이럴 때는 Copilot 에게 <b>기술(스킬)</b>을 붙여서 요청해요."
+            },
+            {
+              "t": "p",
+              "html": "입력칸 왼쪽 아래의 <b>소스, 기술 등 추가</b> 단추(+ 모양)를 눌러요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-011.png",
+              "box": [1246, 913, 28, 28],
+              "label": "소스, 기술 등 추가",
+              "hint": "입력칸 왼쪽 아래의 + 모양 단추예요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-16",
+          "title": "기술 목록 열기",
+          "url": "excel.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "메뉴에서 <b>플러그 인 선택</b>을 누르면 Excel 에서 쓸 수 있는 기술 목록이 나와요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-012.png",
+              "box": [1249, 817, 182, 40],
+              "label": "플러그 인 선택",
+              "hint": "메뉴 중간쯤의 \"플러그 인 선택\"이에요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-17",
+          "title": "기술 고르기: interactive-canvas",
+          "url": "excel.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "목록에서 <b>interactive-canvas</b>를 골라요. 표의 데이터를 눌러 가며 볼 수 있는 화면(대시보드)으로 만들어 주는 기술이에요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "누르면 기술이 무엇인지 알려 드려요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-014.png",
+              "box": [1264, 786, 289, 34],
+              "label": "interactive-canvas",
+              "hint": "기술 목록 아래쪽의 \"interactive-canvas\"예요. (Visualization 범주)",
+              "popup": {
+                "title": "기술(스킬)이 뭐예요?",
+                "lead": "자주 하는 일의 방법을 미리 적어 둔 도우미예요.",
+                "blocks": [
+                  {
+                    "t": "flow",
+                    "items": [
+                      {
+                        "icon": "keyboard",
+                        "title": "기술을 골라요",
+                        "text": "목록에서 필요한 기술을 붙여요"
+                      },
+                      {
+                        "icon": "sparkle",
+                        "title": "요청을 적어요",
+                        "text": "평소 말처럼 한 번에 적어요"
+                      },
+                      {
+                        "icon": "check-circle",
+                        "title": "결과가 나와요",
+                        "text": "기술이 정한 모양으로 만들어 줘요"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "note",
+                    "tone": "info",
+                    "html": "이번에 고르는 <b>interactive-canvas</b> 는 표의 데이터를 눌러 가며 볼 수 있는 <b>대시보드 화면</b>으로 만들어 주는 기술이에요."
+                  }
+                ],
+                "confirmLabel": "알겠어요"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-18",
+          "title": "견적 요청 대상 가려 달라고 요청하기",
+          "url": "excel.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "기술 이름이 입력칸에 붙었어요. 이어서 아래 문장을 <b>직접 입력</b>하세요."
+            },
+            {
+              "t": "copy",
+              "label": "입력할 요청",
+              "text": "이번 행사의 전체 협력업체 목록에 우리 제외 기준을 적용해 줘. '요구 조건' 시트와 최근에 받은 메일을 근거로 누가 견적 요청 대상이고 누가 탈락인지 보여 주고, 탈락 이유별 업체 수 차트와 통과한 업체끼리 나란히 비교하는 카드도 넣어 줘."
+            },
+            {
+              "t": "ul",
+              "items": [
+                "<b>기준</b>: 요구 조건 시트(안전·위생 점검, 준비 기간, 수용 인원, 견적)",
+                "<b>근거</b>: 최근에 받은 메일(시설 점검, 위생 시정 요구)",
+                "<b>결과</b>: 숫자 카드, 탈락 이유 차트, 통과 업체 비교 카드"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "kind": "input",
+              "img": "shots/1-1-015.png",
+              "box": [1280, 916, 259, 22],
+              "label": "요청 입력칸",
+              "hint": "기술 이름 뒤에 이어서 입력해요.",
+              "value": "이번 행사의 전체 협력업체 목록에 우리 제외 기준을 적용해 줘. '요구 조건' 시트와 최근에 받은 메일을 근거로 누가 견적 요청 대상이고 누가 탈락인지 보여 주고, 탈락 이유별 업체 수 차트와 통과한 업체끼리 나란히 비교하는 카드도 넣어 줘.",
+              "match": "normalized"
+            }
+          ]
+        },
+        {
+          "id": "1-1-19",
+          "title": "보내고 결과 기다리기",
+          "url": "excel.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "<b>보내기</b>를 눌러요. Copilot 이 요구 조건과 메일을 함께 읽고 업체 11곳을 하나씩 따져요. 이번에는 시간이 조금 더 걸려요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-016.png",
+              "box": [1545, 913, 28, 28],
+              "label": "보내기",
+              "hint": "입력칸 오른쪽 끝의 보내기 단추예요.",
+              "wait": {
+                "img": "shots/1-1-017.png",
+                "ms": 2500,
+                "label": "Copilot 이 업체를 판정하고 화면을 만드는 중…"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-20",
+          "title": "결과 유지하기",
+          "url": "excel.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "Copilot 이 <b>협력업체 심사</b>라는 새 화면(캔버스)을 만들었다고 알려 줘요. 견적 요청 대상이 몇 곳인지, 화면에 어떤 내용이 들어 있는지도 정리해 줘요. 확인했으면 <b>완료</b>(유지)를 눌러요."
+            },
+            {
+              "t": "note",
+              "tone": "warn",
+              "html": "답변은 요청할 때마다 조금씩 달라요. 탈락 이유가 원본 시트와 메일 내용에 맞는지 꼭 읽어 보세요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-018.png",
+              "box": [1248, 865, 72, 32],
+              "label": "완료",
+              "hint": "결과 아래의 \"완료 | 실행 취소\" 중 \"완료\"예요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-21",
+          "title": "새로 생긴 시트 열기",
+          "url": "excel.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "화면 아래쪽 시트 탭 맨 오른쪽에 <b>새 시트</b>가 생겼어요(작은 화면 모양 아이콘이 붙어 있어요). 눌러서 열어 봐요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "누르면 앞의 비교표와 무엇이 달라졌는지 알려 드려요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-019.png",
+              "box": [537, 945, 128, 32],
+              "label": "새로 생긴 시트",
+              "hint": "화면 아래쪽 시트 탭 맨 오른쪽, 작은 화면 모양 아이콘이 붙은 새 시트예요.",
+              "popup": {
+                "title": "앞의 비교표와 뭐가 달라졌나요?",
+                "lead": "같은 데이터인데 보여 주는 방식이 확 달라졌어요.",
+                "blocks": [
+                  {
+                    "t": "compare",
+                    "columns": [
+                      {
+                        "label": "앞의 비교표",
+                        "tag": "표만",
+                        "icon": "file",
+                        "points": [
+                          "협력업체마다 한 줄씩 값이 나열돼요",
+                          "범주별로 표가 세로로 쌓여요",
+                          "결론은 직접 읽어서 찾아요"
+                        ],
+                        "bestFor": "값을 나란히 볼 때"
+                      },
+                      {
+                        "label": "새로 생긴 화면",
+                        "icon": "sparkle",
+                        "picked": true,
+                        "points": [
+                          "숫자 카드로 결과가 한눈에 보여요",
+                          "차트와 필터 단추로 눌러 가며 볼 수 있어요",
+                          "통과한 업체는 나란히 비교해 줘요"
+                        ],
+                        "bestFor": "결론을 바로 볼 때"
+                      }
+                    ],
+                    "note": "메일에서 알게 된 변경(점검, 시정 요구)도 판정에 반영돼서, 표만 봤을 때와 결과가 달라질 수 있어요."
+                  }
+                ],
+                "confirmLabel": "알겠어요"
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-1-22",
+          "title": "아래로 스크롤해서 판정 표 보기",
+          "url": "excel.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "맨 위에는 전체 협력업체 수, 견적 요청 대상, 탈락 업체 수가 <b>숫자 카드</b>로 보이고, 그 아래에는 <b>탈락 이유별 업체 수 차트</b>, <b>탈락 업체와 이유 표</b>, <b>메일에서 반영한 변경 사항</b>이 있어요. 앞의 비교표에는 없던 화면이에요."
+            },
+            {
+              "t": "p",
+              "html": "화면을 <b>아래로 스크롤</b>해서 맨 아래의 <b>전체 협력업체 판정</b> 표와 <b>전체 / 견적 요청 대상 / 탈락</b> 단추가 보이게 해요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "scroll",
+              "img": "shots/1-1-028.png",
+              "label": "전체 협력업체 판정 표와 단추",
+              "hint": "대시보드 위에서 마우스 휠을 아래로 굴리거나 화면을 아래로 밀어요. 맨 아래에 \"전체 협력업체 판정\" 표와 단추 줄이 보이면 돼요.",
+              "scroll": {
+                "box": [2, 216, 1215, 717],
+                "img": "shots/1-1-029.png",
+                "contentHeight": 1661,
+                "meta": {
+                  "capture": {
+                    "frames": 3,
+                    "stepPx": 653,
+                    "overlapPx": 64,
+                    "scrollHeight": 1661,
+                    "hiddenSelectors": [],
+                    "seamMaxDiff": 0.06,
+                    "capturedAt": "2026-11-27"
+                  }
+                }
+              },
+              "reveal": [0, 1019, 1215, 642]
+            }
+          ]
+        },
+        {
+          "id": "1-1-23",
+          "title": "\"견적 요청 대상\" 단추로 통과한 업체만 보기",
+          "url": "excel.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "표 위의 단추 줄에서 <b>견적 요청 대상</b>을 눌러요. 조건을 모두 통과한 업체만 남아요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-030.png",
+              "box": [95, 330, 121, 32],
+              "label": "견적 요청 대상 단추",
+              "hint": "표 위 단추 줄의 두 번째 단추예요(통과한 업체만 보기)."
+            }
+          ]
+        },
+        {
+          "id": "1-1-24",
+          "title": "\"탈락\" 단추로 탈락한 업체와 이유 보기",
+          "url": "excel.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "이번에는 <b>탈락</b>을 눌러요. 탈락한 업체만 남고 업체마다 <b>탈락 이유</b>가 보여요."
+            },
+            {
+              "t": "note",
+              "tone": "info",
+              "html": "원본 시트만 보면 통과인 업체도 최근 메일(시설 점검, 위생 시정 요구)에 문제가 적혀 있으면 탈락으로 바뀔 수 있어요. 표 위쪽의 <b>메일 근거</b> 칸에서 반영한 내용을 확인해 보세요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-031.png",
+              "box": [221, 674, 55, 32],
+              "label": "탈락 단추",
+              "hint": "표 위 단추 줄의 세 번째 단추예요(탈락한 업체만 보기)."
+            }
+          ]
+        },
+        {
+          "id": "1-1-25",
+          "title": "\"전체\" 단추로 처음 상태로 돌아오기",
+          "url": "excel.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "마지막으로 <b>전체</b>를 눌러 모든 협력업체가 보이는 처음 상태로 돌아와요. 단추를 누를 때마다 같은 표가 걸러져서 보이는 거예요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/1-1-032.png",
+              "box": [35, 560, 55, 32],
+              "label": "전체 단추",
+              "hint": "표 위 단추 줄의 첫 번째 단추예요(모든 업체 보기)."
+            }
+          ]
+        },
+        {
+          "id": "1-1-26",
+          "title": "통과한 업체끼리 나란히 비교하기",
+          "url": "excel.cloud.microsoft",
+          "body": [
+            {
+              "t": "p",
+              "html": "화면을 <b>위로 스크롤</b>하면 견적 요청 대상 업체를 <b>나란히 비교하는 카드</b>가 있어요. 견적, 선금, 준비 기간, 수용 인원, 만족도 같은 항목을 한눈에 비교할 수 있어요."
+            },
+            {
+              "t": "note",
+              "tone": "tip",
+              "html": "항목마다 가장 유리한 값에 \"최고\" 같은 표시가 붙어요. 마지막으로 이 카드를 보고 견적을 요청할 업체를 정하면 돼요."
+            },
+            {
+              "t": "note",
+              "tone": "tip",
+              "html": "<b>Copilot = 업무 OS</b> — Copilot 앱에서 시작해 Excel 안에서 표 비교, 기술을 붙인 판정, 대시보드까지 한 번에 끝냈어요. 메일의 최신 소식까지 반영해서 견적을 보낼 업체를 정했어요."
+            }
+          ],
+          "actions": [
+            {
+              "kind": "scroll",
+              "img": "shots/1-1-030.png",
+              "label": "통과한 업체 비교 카드",
+              "hint": "대시보드 위에서 마우스 휠을 위로 굴리거나 화면을 위로 밀어요. \"견적 요청 대상 업체 나란히 비교\" 카드가 보이면 돼요.",
+              "scroll": {
+                "box": [2, 216, 1215, 717],
+                "img": "shots/1-1-029.png",
+                "contentHeight": 1661,
+                "startAt": 944,
+                "meta": {
+                  "capture": {
+                    "frames": 3,
+                    "stepPx": 653,
+                    "overlapPx": 64,
+                    "scrollHeight": 1661,
+                    "hiddenSelectors": [],
+                    "seamMaxDiff": 0.06,
+                    "baseDiff": 7.91,
+                    "capturedAt": "2026-11-27"
+                  }
+                }
+              },
+              "reveal": [0, 654, 1215, 373]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "capture": {
+      "tool": "tools/capture",
+      "viewport": "1600x1000",
+      "locale": "ko-KR",
+      "note": "제품 화면은 자주 바뀌어요. 재캡처 방법은 tools/capture/README.md",
+      "notes": [
+        "시나리오(새봄상사 총무팀의 연말 행사, 협력업체 11곳)와 입력 문구는 모두 가상이에요. 통합문서와 가상 메일 3통을 데모 테넌트에 직접 준비한 뒤 그 위에서 실제로 실행한 화면이에요.",
+        "Copilot 앱에서 Excel 로 넘어가는 단계(앱 시작 관리자 → Excel → 파일 열기)는 실제 클릭이에요. Excel 아이콘은 새 탭으로 Excel 홈을 열어서, 이 탭을 이어서 찍었어요.",
+        "캔버스(대시보드)는 Excel 안에서 만들어진 실제 화면이에요(숫자 카드, 탈락 이유 차트, 탈락 업체 표, 통과 업체 비교 카드, 전체/견적 요청 대상/탈락 단추). 길어서 아래쪽은 스크롤 캡처(긴 이미지)로 찍었어요.",
+        "Excel 화면(iframe) 우측 위의 계정 이니셜은 DOM 으로 가릴 수 없어서 이미지에서 blur 했어요(scripts/blur-frames.mjs). 사이드바 최근 항목과 계정 표시는 blur 처리했어요.",
+        "데모(원본)와 다른 점: Autopilot 구간(홈→Cowork→Code→Autopilot→알림→브리핑)은 이 테넌트에 Autopilot 이 없어 홈→Cowork→Code 까지만 넣었어요. 데이터 플랫폼의 라이브 모델은 협력업체 원본 시트로, 민감도 레이블 자동 변경은 제외했어요. 내 사용자 기술 선택은 Excel 의 기술 목록에 내 기술이 표시되지 않아 기본 기술(interactive-canvas) 선택으로 이어가요. 세 번째 필터 단추는 데모의 \"적격\" 대신 \"전체\"로 돌아와요(긴 화면을 끝까지 스크롤해 비교 카드를 보여 주려고)."
+      ]
+    },
+    "scenario": "가상 회사 새봄상사 총무팀: 12월 19일 연말 행사(약 300명)에 함께할 협력업체 11곳 중 견적 요청을 보낼 곳을 가리는 업무"
+  }
+}

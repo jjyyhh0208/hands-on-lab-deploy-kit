@@ -1,0 +1,89 @@
+/* Game challenge player (assets/player/game-session.js): the game iframe, a status bar above it and the points strip after the run. */
+
+.pl-game {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  min-width: 0;
+}
+.pl-game__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-width: 0;
+}
+.pl-game__chips { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.pl-game__note {
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: var(--hl-r-sm);
+  background: var(--hl-primary-soft);
+  color: var(--hl-primary-ink);
+  font-size: var(--hl-fs-sm);
+  font-weight: 700;
+  line-height: 1.45;
+}
+.pl-game__note[hidden],
+.pl-game__result[hidden] { display: none; }
+
+.pl-game__stage {
+  position: relative;
+  /* --pl-game-h is measured by game-session.js (what is left under the bar, or the whole screen under the top bar); this is the fallback */
+  height: var(--pl-game-h, clamp(380px, calc(var(--pl-avail-h, 100dvh) - 104px), 900px));
+  scroll-margin-top: calc(var(--hl-topbar-h, 52px) + 6px);
+  border-radius: var(--hl-r-md);
+  overflow: hidden;
+  background: #0c1018; /* the game's own background: no flash while it loads */
+  border: 1px solid var(--hl-border-strong);
+  box-shadow: var(--hl-shadow-2);
+  touch-action: none; /* a swipe on the game is the game's — it must not scroll the page */
+  overscroll-behavior: contain;
+}
+.pl-game__stage:fullscreen { height: 100%; border: 0; border-radius: 0; }
+.pl-game__frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; touch-action: none; }
+.pl-game__tip { margin: 0; text-align: center; }
+.pl-game__back { flex: 0 0 auto; }
+.pl-game__attempt.is-idle { visibility: hidden; }
+/* no pull-to-refresh / bounce on the page that holds the game */
+html:has(.pl-game) { overscroll-behavior-y: contain; }
+
+/* a phone held sideways: the game gets the height, the hint goes away (the stage can also go full screen) */
+@media (max-height: 520px) {
+  .pl-game { gap: 8px; }
+  .pl-game__tip { display: none; }
+}
+@media (max-width: 520px) {
+  .pl-game__fs-label { display: none; }
+  .pl-game [data-pl="fullscreen"] { padding-inline: 10px; }
+}
+
+.pl-game__result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 14px 18px;
+  border-radius: var(--hl-r-md);
+  background: var(--hl-surface-raised);
+  border: 1px solid var(--hl-border-strong);
+  box-shadow: var(--hl-shadow-1);
+}
+.pl-game__result[data-kind='first'] { border-color: var(--hl-success); }
+.pl-game__result[data-kind='tooFast'],
+.pl-game__result[data-kind='unsaved'] { border-color: var(--hl-warning, var(--hl-border-strong)); }
+.pl-game__result-main { display: grid; gap: 6px; min-width: 0; flex: 1 1 260px; justify-items: start; }
+.pl-game__result-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pl-game__award { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; color: var(--hl-ink); font-weight: 700; line-height: 1.4; }
+.pl-game__award[data-kind='first'] b { color: var(--hl-primary-ink); font-size: clamp(30px, 7vw, 44px); font-weight: 800; line-height: 1.1; }
+.pl-game__total { margin: 0; color: var(--hl-ink-2); font-size: var(--hl-fs-md); }
+.pl-game__total b { color: var(--hl-ink); font-weight: 800; }
+
+@media (max-width: 520px) {
+  .pl-game__result-actions { width: 100%; }
+  .pl-game__result-actions > * { flex: 1 1 auto; justify-content: center; }
+}

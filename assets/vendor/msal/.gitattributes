@@ -1,0 +1,3 @@
+# Keep the vendored bundle byte-for-byte identical to the published package (the SHA-256 in README.md depends on it).
+msal-browser.min.js -text
+LICENSE -text

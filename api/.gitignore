@@ -1,0 +1,10 @@
+node_modules/
+dist/
+data/
+.azurite/
+__azurite_db_*.json
+__blobstorage__/
+__queuestorage__/
+coverage/
+local.settings.json
+*.log

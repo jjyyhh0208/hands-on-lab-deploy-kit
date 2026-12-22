@@ -1,0 +1,87 @@
+{
+  "$schema": "../../../../schema/lab.schema.json",
+  "id": "e2e-multi",
+  "title": "E2E 합성 랩 (3섹션)",
+  "subtitle": "통합 테스트용 합성 랩이에요. 게시되는 랩이 아니에요.",
+  "version": "1.0.0",
+  "capturedAt": "2026-11-23",
+  "status": "example",
+  "thumbnail": "shots/home.png",
+  "viewport": { "w": 1280, "h": 720 },
+  "sections": [
+    {
+      "id": "1-1",
+      "title": "시작과 입력",
+      "summary": "버튼을 누르고 문장을 입력해요.",
+      "estMinutes": 2,
+      "steps": [
+        {
+          "id": "1-1-01",
+          "title": "시작 버튼 누르기",
+          "url": "e2e.test/home",
+          "body": [{ "t": "p", "html": "<b>시작</b> 버튼을 눌러요." }],
+          "actions": [{ "id": "start", "kind": "click", "img": "shots/home.png", "box": [260, 440, 220, 60], "label": "시작 버튼", "hint": "왼쪽 아래 파란 버튼이에요." }]
+        },
+        {
+          "id": "1-1-02",
+          "title": "문장 입력하고 보내기",
+          "url": "e2e.test/chat",
+          "body": [{ "t": "copy", "label": "입력할 문장", "text": "Hello Copilot" }],
+          "actions": [
+            { "id": "type", "kind": "input", "img": "shots/prompt.png", "box": [260, 612, 760, 64], "label": "입력창", "hint": "아래쪽 입력창이에요.", "value": "Hello Copilot", "match": "normalized" },
+            { "id": "send", "kind": "click", "img": "shots/prompt.png", "box": [966, 622, 44, 44], "label": "보내기 버튼", "hint": "입력창 오른쪽 파란 동그라미예요." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2-1",
+      "title": "파일 올리기",
+      "summary": "대화상자에서 파일을 골라요.",
+      "estMinutes": 2,
+      "steps": [
+        {
+          "id": "2-1-01",
+          "title": "파일 올리기",
+          "url": "e2e.test/upload",
+          "body": [{ "t": "p", "html": "<code>sales.xlsx</code> 를 골라요." }],
+          "actions": [
+            { "id": "upload", "kind": "click", "img": "shots/home.png", "box": [260, 440, 220, 60], "label": "업로드 버튼", "hint": "파란 버튼을 눌러요." },
+            {
+              "id": "pick",
+              "kind": "filepick",
+              "img": "shots/dialog.png",
+              "box": [400, 278, 670, 40],
+              "label": "sales.xlsx 파일",
+              "hint": "세 번째 줄이에요.",
+              "choices": {
+                "target": "sales.xlsx",
+                "selectedImg": "shots/dialog-selected.png",
+                "confirm": { "box": [880, 560, 100, 36], "label": "열기" },
+                "decoys": [
+                  { "box": [400, 190, 670, 40], "label": "첫 번째 파일" },
+                  { "box": [400, 234, 670, 40], "label": "두 번째 파일" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3-1",
+      "title": "마무리",
+      "summary": "결과를 공유해요.",
+      "estMinutes": 1,
+      "steps": [
+        {
+          "id": "3-1-01",
+          "title": "공유하기",
+          "url": "e2e.test/result",
+          "body": [{ "t": "p", "html": "<b>공유</b> 버튼을 눌러요." }],
+          "actions": [{ "id": "share", "kind": "click", "img": "shots/done.png", "box": [1040, 90, 160, 52], "label": "공유 버튼", "hint": "오른쪽 위에 있어요." }]
+        }
+      ]
+    }
+  ]
+}

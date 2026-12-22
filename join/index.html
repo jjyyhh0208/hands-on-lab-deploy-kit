@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>클래스 참여 · 핸즈온 랩</title>
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <link rel="stylesheet" href="../portal/kit.css" />
+    <link rel="stylesheet" href="join.css" />
+    <script src="../assets/js/shared/theme-init.js"></script>
+    <script src="../assets/js/shared/config.js"></script>
+  </head>
+  <body class="hl-page">
+    <header class="hl-topbar">
+      <div class="hl-container hl-topbar__inner">
+        <a class="hl-brand" href="../"><span class="hl-brand__mark" id="brandMark"></span>핸즈온 랩</a>
+        <div id="themeToggle"></div>
+      </div>
+    </header>
+
+    <main class="hl-main">
+      <div class="hl-container hl-container--narrow jn">
+        <header class="jn-head">
+          <span class="kit-eyebrow">수강생 참여</span>
+          <h1 class="kit-title" id="pageTitle">어떤 클래스에<br />참여할까요?</h1>
+          <p class="kit-lead" id="pageLead">강사가 열어 둔 클래스를 고르고, 닉네임만 정하면 바로 시작해요.</p>
+        </header>
+        <div id="stage" aria-busy="true"></div>
+      </div>
+    </main>
+    <noscript><p style="padding: 24px; text-align: center">이 페이지는 JavaScript가 필요해요.</p></noscript>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

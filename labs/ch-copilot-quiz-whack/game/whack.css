@@ -1,0 +1,271 @@
+/*
+ * Whack-a-mole quiz (challenge 13) — the look. Light and dark both come from the site tokens (assets/css/tokens.css → color-scheme + light-dark()),
+ * so there is no separate dark block. Rounded boxes, Microsoft blue + the Copilot violet/pink accents. Everything here is drawn with CSS/SVG:
+ * no images, no web fonts, no CDN. The moles are original shapes.
+ */
+:root {
+  --wk-hole: light-dark(#9fb0d6, #060a1a);
+  --wk-lip: light-dark(#d6e0f7, #26335c);
+  --wk-lip-edge: light-dark(#bccae9, #34437a);
+  --wk-mole-a: light-dark(#8e72ff, #9a82ff);
+  --wk-mole-b: light-dark(#3b86f0, #4da3ff);
+  --wk-c0: var(--hl-primary);
+  --wk-c1: var(--hl-violet);
+  --wk-c2: light-dark(#d63a8f, #f482c2);
+  --wk-c3: var(--hl-success);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  height: 100%;
+  margin: 0;
+  /* taps only: no double-tap zoom, no page scroll/pull-to-refresh started from the game */
+  touch-action: manipulation;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: var(--hl-font);
+  color: var(--hl-ink);
+  background: var(--hl-bg);
+  letter-spacing: var(--hl-ls-body);
+  -webkit-user-select: none;
+  user-select: none;
+  overflow: hidden;
+}
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--hl-primary); outline-offset: 2px; }
+
+.wk {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+  padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  background: var(--hl-gradient-soft);
+  gap: 8px;
+}
+
+/* ───────── HUD ───────── */
+.wk-hud { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; min-height: 38px; }
+.wk-hud__left, .wk-hud__right { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.wk-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 12px; border-radius: var(--hl-r-pill);
+  background: var(--hl-surface); border: 1px solid var(--hl-border-strong);
+  font-size: var(--hl-fs-sm); font-weight: 700; white-space: nowrap; box-shadow: var(--hl-shadow-1);
+}
+.wk-nums { font-variant-numeric: tabular-nums; }
+.wk-dots { display: inline-flex; gap: 4px; align-items: center; }
+.wk-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--hl-ink-4); opacity: 0.45; transition: background var(--hl-dur-2), transform var(--hl-dur-2), opacity var(--hl-dur-2); }
+.wk-dots i.is-done { background: var(--hl-success); opacity: 1; }
+.wk-dots i.is-now { background: var(--hl-primary); opacity: 1; transform: scale(1.35); }
+.wk-tool {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px;
+  border-radius: var(--hl-r-pill); border: 1px solid var(--hl-border-strong); background: var(--hl-surface);
+  font-size: var(--hl-fs-xs); font-weight: 700; cursor: pointer; box-shadow: var(--hl-shadow-1);
+}
+.wk-tool svg { width: 18px; height: 18px; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linecap: round; flex: none; }
+.wk-tool svg .wk-wave, .wk-tool svg .wk-mute { fill: none; }
+.wk-tool svg .wk-mute { display: none; }
+.wk-tool[aria-pressed="true"] { background: var(--hl-primary-soft); border-color: var(--hl-primary); color: var(--hl-primary-ink); }
+#btn-sound[data-muted="true"] .wk-mute { display: block; }
+#btn-sound[data-muted="true"] .wk-wave { display: none; }
+#btn-sound[data-muted="true"] { color: var(--hl-ink-3); }
+
+/* ───────── stage: question + the 3x3 field ───────── */
+.wk-stage { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.wk-question {
+  flex: none; padding: 12px 16px 14px; border-radius: var(--hl-r-lg);
+  background: var(--hl-surface); border: 1px solid var(--hl-border-strong); box-shadow: var(--hl-shadow-2);
+}
+.wk-qhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 10px; margin-bottom: 6px; }
+.wk-qtag {
+  display: inline-block; padding: 2px 10px; border-radius: var(--hl-r-pill);
+  background: var(--hl-primary-soft); color: var(--hl-primary-ink); font-size: var(--hl-fs-xs); font-weight: 800;
+}
+/* "지금 N문제 연속 정답 · 내 최고 N문제" */
+.wk-streak { font-size: var(--hl-fs-xs); font-weight: 800; color: var(--hl-ink-2); line-height: 1.4; word-break: keep-all; }
+.wk-qtext { margin: 0; font-size: clamp(16px, 2.2vw + 11px, 24px); line-height: 1.38; font-weight: 800; letter-spacing: var(--hl-ls-tight); word-break: keep-all; overflow-wrap: anywhere; }
+/* the countdown of one question: label · bar · seconds. It keeps its room in every phase (hidden when no question is on screen) so nothing jumps. */
+.wk-timer { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.wk-timer[data-state="idle"] { visibility: hidden; }
+.wk-timer__label { flex: none; font-size: var(--hl-fs-xs); font-weight: 800; color: var(--hl-ink-2); white-space: nowrap; }
+.wk-timer__bar { flex: 1 1 auto; min-width: 0; height: 14px; border-radius: var(--hl-r-pill); background: var(--hl-surface-2); border: 1px solid var(--hl-border-strong); overflow: hidden; }
+.wk-timer__fill { display: block; width: 100%; height: 100%; border-radius: inherit; background: var(--hl-primary); transform-origin: left center; transform: scaleX(var(--wk-left, 1)); transition: transform 120ms linear, background-color 200ms; }
+.wk-timer__num { flex: none; min-width: 3.4em; text-align: right; font-size: var(--hl-fs-md); font-weight: 800; color: var(--hl-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wk-timer__num b { font-size: 1.25em; font-weight: 900; }
+.wk-timer[data-state="warn"] .wk-timer__fill { background: var(--hl-danger); animation: wk-timer-pulse 0.6s ease-in-out infinite; }
+.wk-timer[data-state="warn"] .wk-timer__num { color: var(--hl-danger); }
+@keyframes wk-timer-pulse { 50% { opacity: 0.55; } }
+.wk-fieldwrap { position: relative; flex: 1 1 0; min-height: 232px; }
+.wk-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; }
+.wk-field { position: absolute; inset: 0; }
+.wk-hint { flex: none; margin: 0; text-align: center; font-size: var(--hl-fs-xs); color: var(--hl-ink-3); line-height: 1.5; word-break: keep-all; }
+
+/* ───────── a hole: the hole and the mole are 3D (whack-scene.js); this button is laid over it from the scene's projection and carries the sign ───────── */
+.wk-hole {
+  position: absolute; display: block; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: var(--hl-r-lg);
+  background: transparent; cursor: pointer; container-type: inline-size; overflow: visible; outline-offset: 2px;
+}
+.wk-hole:focus-visible { outline: 3px solid var(--hl-primary); z-index: 3; }
+.wk-hole__window { position: absolute; inset: 0; pointer-events: none; }
+.wk-hole[data-empty="true"] { cursor: default; }
+
+/* ───────── a mole's sign: pinned by whack.js to the 3D point of its mole (--sx --sy), the part below the rim is cut off (--clip) ───────── */
+.wk-mole { position: absolute; inset: 0; pointer-events: none; }
+.wk-sign {
+  position: absolute; left: 0; top: 0; width: 94cqw; min-height: 30cqw; pointer-events: auto;
+  display: flex; align-items: center; justify-content: center; padding: 8cqw 3cqw 3cqw;
+  transform: translate(var(--sx, 50cqw), var(--sy, 90cqw)) translate(-50%, -100%);
+  clip-path: inset(-16px -16px var(--clip, 0px) -16px);
+  border-radius: 12px; background: var(--hl-surface); border: 2px solid var(--c, var(--hl-primary)); box-shadow: 0 4px 10px rgb(0 0 0 / 0.18);
+}
+.wk-sign__n {
+  position: absolute; top: calc(-1 * clamp(8px, 7cqw, 12px)); left: 50%; transform: translateX(-50%);
+  min-width: clamp(18px, 15cqw, 26px); height: clamp(18px, 15cqw, 26px); display: grid; place-items: center; padding: 0 4px;
+  border-radius: var(--hl-r-pill); background: var(--c, var(--hl-primary)); color: #fff; font-style: normal; font-weight: 900; font-size: clamp(11px, 10cqw, 15px);
+}
+.wk-sign__t { font-size: clamp(11px, 12.4cqw, 17px); line-height: 1.22; font-weight: 800; text-align: center; word-break: keep-all; overflow-wrap: anywhere; color: var(--hl-ink); }
+.wk-sign.is-long .wk-sign__t { font-size: clamp(10.5px, 10.6cqw, 15px); }
+.wk-mole[data-c="0"] { --c: var(--wk-c0); }
+.wk-mole[data-c="1"] { --c: var(--wk-c1); }
+.wk-mole[data-c="2"] { --c: var(--wk-c2); }
+.wk-mole[data-c="3"] { --c: var(--wk-c3); }
+
+/* the little mole of the title card (2D, decoration only) */
+.wk-mole__body { fill: var(--wk-mole-b); }
+.wk-mole__ear { fill: var(--wk-mole-a); }
+.wk-mole__pupil { fill: #0b1b3f; }
+.wk-mole__nose { fill: #f266b3; }
+
+/* ───────── cards ───────── */
+.wk-cards { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 10px; pointer-events: none; }
+.wk-cards:has(.wk-card--start:not([hidden]), .wk-card--over:not([hidden]), .wk-card--win:not([hidden]), .wk-card--fatal:not([hidden])) { background: var(--hl-overlay); pointer-events: auto; }
+.wk-card {
+  pointer-events: auto; width: min(480px, 100%); max-height: 100%; overflow-y: auto; overscroll-behavior: contain;
+  padding: 20px 20px 18px; border-radius: var(--hl-r-xl); background: var(--hl-surface-raised); border: 1px solid var(--hl-border-strong);
+  box-shadow: var(--hl-shadow-3); text-align: center; touch-action: pan-y;
+}
+.wk-card__title { margin: 6px 0 6px; font-size: clamp(20px, 5vw, 26px); line-height: 1.25; font-weight: 900; letter-spacing: var(--hl-ls-tight); word-break: keep-all; }
+.wk-card__lead { margin: 0 0 12px; font-size: var(--hl-fs-md); line-height: 1.55; color: var(--hl-ink-2); word-break: keep-all; }
+.wk-card__note { margin: 10px 0 0; min-height: 1.2em; font-size: var(--hl-fs-sm); color: var(--hl-warning); line-height: 1.5; word-break: keep-all; }
+.wk-logo { width: min(150px, 42vw); height: auto; margin: 0 auto; display: block; overflow: visible; }
+.wk-logo__hole { fill: var(--wk-hole); }
+.wk-logo__lip { fill: var(--wk-lip); }
+.wk-logo__mole { fill: none; animation: wk-peek 2.6s ease-in-out infinite; transform-box: fill-box; }
+.wk-logo .wk-mole__body { fill: light-dark(#a485ff, #b59fff); }
+.wk-logo .wk-mole__ear { fill: light-dark(#8d70f5, #9d84ff); }
+@keyframes wk-peek { 0%, 100% { transform: translateY(6px); } 50% { transform: translateY(-2px); } }
+.wk-rules { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; text-align: left; }
+.wk-rules li { padding: 10px 12px; border-radius: var(--hl-r-md); background: var(--hl-surface-2); font-size: var(--hl-fs-sm); line-height: 1.5; color: var(--hl-ink-2); word-break: keep-all; }
+.wk-rules b { display: block; color: var(--hl-ink); }
+.wk-badge { display: inline-block; padding: 3px 12px; border-radius: var(--hl-r-pill); font-size: var(--hl-fs-sm); font-weight: 900; }
+.wk-badge--ok { background: var(--hl-success-soft); color: var(--hl-success); }
+.wk-badge--no { background: var(--hl-warning-soft); color: var(--hl-warning); }
+.wk-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 26px; border-radius: var(--hl-r-md);
+  border: 1px solid transparent; font-size: var(--hl-fs-md); font-weight: 800; cursor: pointer; transition: transform var(--hl-dur-1), filter var(--hl-dur-1);
+}
+.wk-btn:active:not(:disabled) { transform: scale(0.98); }
+.wk-btn--primary { background: var(--hl-primary); color: var(--hl-on-primary); box-shadow: var(--hl-glow-primary); }
+.wk-btn--secondary { background: var(--hl-primary-soft); color: var(--hl-primary-ink); border-color: var(--hl-primary); }
+.wk-btn:disabled { opacity: 0.6; cursor: progress; box-shadow: none; }
+.wk-card--feedback .wk-btn, .wk-card--over .wk-btn, .wk-card--win .wk-btn { width: 100%; }
+
+/* the explanation after a right answer sits on the lower part of the stage; the moles have ducked */
+.wk-card--feedback { align-self: flex-end; max-height: 66%; padding: 14px 16px 14px; text-align: left; }
+.wk-card--feedback .wk-badge { margin-bottom: 6px; }
+.wk-explain { margin: 0 0 12px; font-size: var(--hl-fs-md); line-height: 1.6; color: var(--hl-ink); white-space: pre-line; word-break: keep-all; }
+.wk-btn.is-wait { position: relative; overflow: hidden; }
+.wk-btn.is-wait::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: rgb(255 255 255 / 0.55); transform-origin: left; animation: wk-fill var(--wk-wait, 2400ms) linear forwards; }
+@keyframes wk-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.wk-card__sub { margin: 4px 0 6px; font-size: var(--hl-fs-sm); line-height: 1.4; font-weight: 800; color: var(--hl-ink-2); text-align: left; }
+/* one line in the end cards: what the attempt meant for the best score (the page's words) */
+.wk-best { margin: 0 0 12px; padding: 9px 12px; border-radius: var(--hl-r-md); background: var(--hl-success-soft); border: 1px solid var(--hl-success); color: var(--hl-success); font-size: var(--hl-fs-sm); font-weight: 800; line-height: 1.45; text-align: center; word-break: keep-all; }
+.wk-best[hidden] { display: none; }
+.wk-best[data-kind="same"], .wk-best[data-kind="none"] { background: var(--hl-primary-soft); border-color: var(--hl-primary); color: var(--hl-primary-ink); }
+.wk-best[data-kind="tooFast"] { background: var(--hl-warning-soft); border-color: var(--hl-warning); color: var(--hl-warning); }
+/* the game-over card: title and button stay put, the explanation and the right answers scroll between them */
+.wk-card--over { display: flex; flex-direction: column; overflow: hidden; }
+.wk-card--over .wk-badge { align-self: center; flex: none; }
+.wk-card--over .wk-btn { flex: none; margin-top: 4px; }
+.wk-over-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; margin: 0 -6px 8px; padding: 0 6px; }
+.wk-over-scroll .wk-review { max-height: none; overflow: visible; margin: 0; }
+.wk-miss { margin: 0 0 12px; padding: 12px 14px; border-radius: var(--hl-r-md); background: var(--hl-warning-soft); border-left: 4px solid var(--hl-warning); text-align: left; font-size: var(--hl-fs-md); line-height: 1.6; word-break: keep-all; }
+.wk-miss p { margin: 0; }
+.wk-miss .q { font-weight: 800; color: var(--hl-ink); }
+.wk-miss .picks { display: grid; gap: 4px; margin: 8px 0 8px; }
+.wk-miss .picks span { display: flex; gap: 8px; align-items: baseline; padding: 6px 10px; border-radius: var(--hl-r-md); background: var(--hl-surface-raised); color: var(--hl-ink); font-weight: 800; overflow-wrap: anywhere; }
+.wk-miss .picks b { flex: none; font-size: var(--hl-fs-sm); font-weight: 900; }
+.wk-miss .picks .is-picked b { color: var(--hl-warning); }
+.wk-miss .picks .is-right { background: var(--hl-success-soft); }
+.wk-miss .picks .is-right b { color: var(--hl-success); }
+.wk-miss .e { color: var(--hl-ink); white-space: pre-line; }
+.wk-miss .why { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--hl-border-strong); }
+.wk-miss .why-t { font-size: var(--hl-fs-sm); font-weight: 900; color: var(--hl-warning); }
+.wk-miss .why-e { color: var(--hl-ink); }
+.wk-miss .s { margin-top: 8px; font-size: var(--hl-fs-xs, 12px); line-height: 1.5; color: var(--hl-ink-3, var(--hl-ink-2)); }
+
+.wk-review { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; text-align: left; max-height: 44dvh; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+.wk-review li { padding: 10px 12px; border-radius: var(--hl-r-md); background: var(--hl-surface-2); border-left: 4px solid var(--hl-success); font-size: var(--hl-fs-sm); line-height: 1.55; word-break: keep-all; }
+.wk-review .q { display: block; font-weight: 800; color: var(--hl-ink); }
+.wk-review .a { display: block; margin-top: 2px; color: var(--hl-ink-2); }
+.wk-review .e { display: block; margin-top: 4px; color: var(--hl-ink-2); white-space: pre-line; }
+
+.wk-card--fatal { border-color: var(--hl-danger); }
+.wk-note {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 40; max-width: calc(100% - 28px); padding: 10px 18px;
+  border-radius: var(--hl-r-pill); background: var(--hl-ink); color: var(--hl-ink-inverse); font-size: var(--hl-fs-sm); font-weight: 800; line-height: 1.4;
+  text-align: center; word-break: keep-all; pointer-events: none; opacity: 0; transition: opacity 150ms;
+}
+.wk-note.is-on { opacity: 1; }
+.wk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* the field is not clickable while a verdict is on its way or a card is open */
+.wk[data-phase="asking"] .wk-hole, .wk[data-phase="right"] .wk-hole, .wk[data-phase="over"] .wk-hole, .wk[data-phase="win"] .wk-hole { cursor: default; }
+
+/* ───────── small and short screens ───────── */
+@media (max-width: 380px) {
+  .wk { padding-left: 8px; padding-right: 8px; gap: 6px; }
+  .wk-chip { padding: 5px 10px; }
+  .wk-tool { padding: 6px 10px; }
+  .wk-question { padding: 10px 12px 12px; }
+  .wk-card { padding: 16px 14px 14px; }
+}
+@media (max-width: 340px) {
+  .wk-tool__text { display: none; }
+  .wk-dots { display: none; }
+}
+/* a phone held sideways (or any short window): question on the left, the field on the right */
+@media (orientation: landscape) and (max-height: 520px) {
+  .wk-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: 1fr auto; gap: 8px 12px; overflow: hidden; }
+  .wk-question { grid-row: 1; grid-column: 1; align-self: center; }
+  .wk-fieldwrap { grid-row: 1 / span 2; grid-column: 2; min-height: 0; }
+  .wk-hint { grid-row: 2; grid-column: 1; }
+  .wk-qtext { font-size: clamp(14px, 3.2vh + 4px, 20px); }
+  .wk-rules { display: none; }
+  .wk-card { padding: 12px 14px; }
+  .wk-logo { display: none; }
+  .wk-card--feedback { max-height: calc(100% - 52px); align-self: flex-end; margin-left: auto; width: min(54%, 460px); }
+  .wk-card--over, .wk-card--win { width: min(560px, 100%); }
+  .wk-card--over .wk-badge, .wk-card--over .wk-card__lead { display: none; }
+  .wk-card--over .wk-card__title { margin-top: 0; font-size: 18px; }
+  .wk-review { max-height: 30dvh; }
+}
+@media (max-height: 380px) {
+  .wk-hint { display: none; }
+  .wk-chip, .wk-tool { min-height: 30px; padding-top: 3px; padding-bottom: 3px; }
+  .wk-card--over .wk-badge, .wk-card--over .wk-card__lead { display: none; }
+}
+
+/* motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .wk-logo__mole { animation: none; }
+}

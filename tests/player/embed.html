@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>player embed harness</title>
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/components.css" />
+    <link rel="stylesheet" href="../../assets/player/player.css" />
+    <script src="../../assets/js/shared/theme-init.js"></script>
+    <script src="../../assets/js/shared/config.js"></script>
+  </head>
+  <body class="hl-page pl-page">
+    <main class="hl-main"><div class="pl-shell" id="root"></div></main>
+    <script type="module">
+      import { createPlayer } from '../../assets/player/index.js';
+      import { loadLab } from '../../assets/js/shared/registry.js';
+
+      const params = new URLSearchParams(location.search);
+      const lab = await loadLab(params.get('lab'));
+      window.__events = [];
+      window.__player = createPlayer(document.getElementById('root'), {
+        lab,
+        mode: params.get('mode') || 'solo',
+        resumePrompt: false,
+        startCursor: Number(params.get('start') || 0),
+        openSections: params.get('open') ? params.get('open').split(',') : undefined,
+        onEvent: (event) => {
+          window.__events.push(event);
+          return window.__rejectActions && event.type === 'action' ? Promise.reject(new Error('rejected')) : undefined;
+        },
+      });
+    </script>
+  </body>
+</html>

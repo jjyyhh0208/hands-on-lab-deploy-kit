@@ -1,0 +1,153 @@
+{
+  "$schema": "../../schema/lab.schema.json",
+  "id": "_example",
+  "title": "예시 핸즈온 (샘플)",
+  "subtitle": "랩 계약을 확인하기 위한 샘플이에요. 실제 주제 랩은 따로 만들어져요.",
+  "version": "1.0.0",
+  "capturedAt": "2026-11-23",
+  "status": "example",
+  "thumbnail": "shots/home.png",
+  "viewport": { "w": 1280, "h": 720 },
+  "sections": [
+    {
+      "id": "1-1",
+      "title": "클릭과 입력 해보기",
+      "summary": "버튼을 누르고, 프롬프트를 입력하고, 결과를 확인해요.",
+      "estMinutes": 3,
+      "steps": [
+        {
+          "id": "1-1-01",
+          "title": "시작하기 버튼 누르기",
+          "url": "example.app/home",
+          "body": [
+            { "t": "p", "html": "화면에서 <b>시작하기</b> 버튼을 직접 눌러 보세요." },
+            { "t": "note", "tone": "tip", "html": "파란 테두리가 깜빡이는 곳이 눌러야 할 자리예요." }
+          ],
+          "actions": [
+            {
+              "id": "start-click",
+              "kind": "click",
+              "img": "shots/home.png",
+              "box": [260, 440, 220, 60],
+              "label": "시작하기 버튼",
+              "hint": "왼쪽 아래에 있는 파란색 큰 버튼이에요."
+            }
+          ]
+        },
+        {
+          "id": "1-1-02",
+          "title": "프롬프트 입력하고 보내기",
+          "url": "example.app/chat",
+          "body": [
+            { "t": "p", "html": "아래 문장을 입력창에 <b>직접 입력</b>한 다음 보내기 버튼을 눌러요." },
+            { "t": "copy", "label": "입력할 프롬프트", "text": "Hello Copilot" },
+            { "t": "ul", "items": ["대소문자는 구분하지 않아요.", "복사해서 붙여 넣어도 괜찮아요."] }
+          ],
+          "actions": [
+            {
+              "kind": "input",
+              "img": "shots/prompt.png",
+              "box": [260, 612, 760, 64],
+              "label": "프롬프트 입력창",
+              "hint": "화면 아래쪽 둥근 입력창을 눌러 입력해 보세요.",
+              "value": "Hello Copilot",
+              "match": "normalized"
+            },
+            {
+              "kind": "click",
+              "img": "shots/prompt.png",
+              "box": [966, 622, 44, 44],
+              "label": "보내기 버튼",
+              "hint": "입력창 오른쪽 끝의 파란 동그라미예요.",
+              "wait": { "img": "shots/loading.png", "ms": 1500, "label": "Copilot이 답을 만드는 중…" }
+            }
+          ]
+        },
+        {
+          "id": "1-1-03",
+          "title": "결과 공유하기",
+          "url": "example.app/result",
+          "body": [{ "t": "p", "html": "만들어진 결과를 오른쪽 위 <b>공유</b> 버튼으로 내보내요." }],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/result.png",
+              "box": [1040, 90, 160, 52],
+              "label": "공유 버튼",
+              "hint": "화면 오른쪽 위 모서리에 있어요."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1-2",
+      "title": "파일과 폴더 올리기",
+      "summary": "실제 OS 대화상자 화면에서 파일과 폴더를 직접 골라요.",
+      "estMinutes": 4,
+      "steps": [
+        {
+          "id": "1-2-01",
+          "title": "파일 올리기",
+          "url": "example.app/upload",
+          "body": [
+            { "t": "p", "html": "<b>업로드</b>를 누르면 열리는 파일 선택 창에서 <code>sales.xlsx</code> 를 골라요." },
+            { "t": "note", "tone": "warn", "html": "다른 파일을 고르면 다시 시도해야 해요." }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/home.png",
+              "box": [260, 440, 220, 60],
+              "label": "업로드 버튼",
+              "hint": "파란색 큰 버튼을 눌러 파일 선택 창을 열어요."
+            },
+            {
+              "kind": "filepick",
+              "img": "shots/file-dialog.png",
+              "box": [400, 278, 670, 40],
+              "label": "sales.xlsx 파일",
+              "hint": "목록의 세 번째 줄이에요.",
+              "choices": {
+                "target": "sales.xlsx",
+                "selectedImg": "shots/file-dialog-selected.png",
+                "confirm": { "box": [880, 560, 100, 36], "label": "열기" },
+                "decoys": [
+                  { "box": [400, 190, 670, 40], "label": "첫 번째 파일" },
+                  { "box": [400, 234, 670, 40], "label": "두 번째 파일" }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "1-2-02",
+          "title": "폴더 올리기",
+          "url": "example.app/upload-folder",
+          "body": [{ "t": "p", "html": "이번에는 폴더 선택 창에서 <code>reports</code> 폴더를 골라요." }],
+          "actions": [
+            {
+              "kind": "click",
+              "img": "shots/home.png",
+              "box": [260, 440, 220, 60],
+              "label": "폴더 업로드 버튼",
+              "hint": "파란색 큰 버튼을 눌러 폴더 선택 창을 열어요."
+            },
+            {
+              "kind": "folderpick",
+              "img": "shots/folder-dialog.png",
+              "box": [400, 278, 670, 40],
+              "label": "reports 폴더",
+              "hint": "목록의 세 번째 줄이에요.",
+              "choices": {
+                "target": "C:\\Users\\me\\Documents\\reports",
+                "selectedImg": "shots/folder-dialog-selected.png",
+                "confirm": { "box": [880, 560, 100, 36], "label": "폴더 선택" }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

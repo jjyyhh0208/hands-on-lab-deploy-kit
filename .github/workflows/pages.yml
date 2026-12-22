@@ -1,0 +1,141 @@
+name: Deploy site (GitHub Pages)
+
+# 정적 프론트엔드(포털/강사/수강생/플레이어 + 랩 데이터)를 GitHub Pages 프로젝트 사이트로 배포합니다.
+#   - 랩 검증 → labs/index.json 재생성 → 공개 파일만 dist/site 로 복사(api·infra·tests·tools·node_modules 제외) → 배포
+#   - 하위 경로(https://<user>.github.io/<repo>/)에서도 동작하도록 모든 URL 은 상대 경로예요.
+#   - API 주소(apiBase)는 저장소 Variable `API_BASE_URL` 에서 읽어
+#     배포 산출물의 assets/js/shared/config.js 에만 주입해요. 비어 있으면 브라우저 mock 모드로 배포돼요(데모용).
+#     【여기에 입력】 API_BASE_URL — API 주소(경로·슬래시 없이) — 예: https://<앱 이름>.azurewebsites.net — 확인 방법: az deployment group show -g <리소스 그룹> -n main --query properties.outputs.apiBaseUrl.value -o tsv
+#   - 필요한 설정: Settings → Pages → Source = "GitHub Actions". 비밀 값은 쓰지 않아요.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'admin/**'
+      - 'join/**'
+      - 'lab/**'
+      - 'login/**'
+      - 'challenges/**'
+      - 'portal/**'
+      - 'assets/**'
+      - 'labs/**'
+      - 'tools/build/**'
+      - 'docs/design-system.*'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/pages.yml'
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'admin/**'
+      - 'join/**'
+      - 'lab/**'
+      - 'login/**'
+      - 'challenges/**'
+      - 'portal/**'
+      - 'assets/**'
+      - 'labs/**'
+      - 'tools/build/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: '22'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      pages: ${{ steps.pages.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - run: npm ci
+
+      - name: Validate labs (schema, images, boxes, ids)
+        run: npm run validate
+
+      - name: Regenerate labs/index.json
+        run: npm run build-manifest
+
+      - name: labs/index.json must be committed (the API deploy reads the committed copy)
+        run: |
+          if ! git diff --quiet -- labs/index.json; then
+            echo "::error file=labs/index.json::labs/index.json 이 lab.json 과 달라요. 로컬에서 npm run build-manifest 를 실행하고 커밋해 주세요."
+            git --no-pager diff --stat -- labs/index.json
+            exit 1
+          fi
+
+      - name: Build the static site (public files only)
+        env:
+          API_BASE_URL: ${{ vars.API_BASE_URL }}
+          INCLUDE_DESIGN_SYSTEM: ${{ vars.INCLUDE_DESIGN_SYSTEM }}
+          # 계정 로그인(Microsoft Entra) 공개 식별자 — 시크릿이 아니에요. 모두 비우면 auth 없이 빌드(클래스 모드는 그대로, 로그인 페이지는 "아직 설정되지 않았어요").
+          # 값은 docs/auth-entra.md §4 · docs/configuration.md 참고. 일부만 채우면 빌드가 실패해요.
+          # 【여기에 입력】 저장소 Variables (로그인을 쓸 때만 5개 모두):
+          #   AUTH_AUTHORITY                  https://<외부 테넌트 서브도메인>.ciamlogin.com/ — 확인 방법: tools/deploy/entra.config.json 의 authorityHost 앞에 https:// 와 뒤에 / 를 붙여요
+          #   AUTH_CLIENT_ID                  HL SPA 앱의 클라이언트 ID — 확인 방법: tools/deploy/entra.config.json 의 spaClientId
+          #   AUTH_SCOPES                     api://<HL API 앱의 클라이언트 ID>/access_as_user — 확인 방법: entra.config.json 의 apiClientId 로 조립
+          #   AUTH_REDIRECT_URI               <사이트 주소>/login/ (끝 슬래시 포함, Entra 앱 등록의 SPA 리디렉션 URI 와 문자 그대로 같아야 해요) — 예: https://<user>.github.io/<repo>/login/
+          #   AUTH_POST_LOGOUT_REDIRECT_URI   보통 AUTH_REDIRECT_URI 와 같은 값
+          AUTH_AUTHORITY: ${{ vars.AUTH_AUTHORITY }}
+          AUTH_CLIENT_ID: ${{ vars.AUTH_CLIENT_ID }}
+          AUTH_SCOPES: ${{ vars.AUTH_SCOPES }}
+          AUTH_REDIRECT_URI: ${{ vars.AUTH_REDIRECT_URI }}
+          AUTH_POST_LOGOUT_REDIRECT_URI: ${{ vars.AUTH_POST_LOGOUT_REDIRECT_URI }}
+        run: |
+          if [ -z "$API_BASE_URL" ]; then
+            echo "::warning::Variable API_BASE_URL 이 없어서 브라우저 mock 모드로 배포돼요. 실제 수업에는 docs/deploy.md 를 따라 API 를 배포하고 API_BASE_URL 을 설정하세요."
+          fi
+          flags=""
+          if [ "$INCLUDE_DESIGN_SYSTEM" = "true" ]; then flags="--design-system"; fi
+          node tools/build/build-site.mjs --out dist/site $flags
+          test -f dist/site/index.html
+          test -f dist/site/labs/index.json
+          # 비밀/개발용 파일이 산출물에 섞이지 않았는지 마지막으로 확인
+          if find dist/site \( -name 'node_modules' -o -name 'local.settings.json' -o -name '.env*' -o -name 'package.json' \) | grep -q .; then
+            echo "::error::배포 산출물에 공개하면 안 되는 파일이 있어요."; exit 1
+          fi
+
+      - id: pages
+        uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
+        # Pages 를 쓸 수 없는 저장소(예: 요금제가 private 저장소의 Pages 를 지원하지 않는 경우)에서도 이 워크플로는 빌드 검증까지 성공해요.
+        continue-on-error: true
+
+      - name: Pages 를 사용할 수 없어서 배포는 건너뛰어요
+        if: github.event_name != 'pull_request' && steps.pages.outcome == 'failure'
+        run: |
+          echo "::warning::GitHub Pages 가 이 저장소에서 켜져 있지 않거나 요금제가 지원하지 않아요. 사이트 빌드는 검증했고 배포만 건너뛰었어요. Settings → Pages → Source 를 'GitHub Actions' 로 켠 뒤 이 워크플로를 다시 실행하세요."
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && steps.pages.outcome == 'success'
+        with:
+          path: dist/site
+
+  deploy:
+    if: github.event_name != 'pull_request' && needs.build.outputs.pages == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

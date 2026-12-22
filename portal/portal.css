@@ -1,0 +1,138 @@
+.ptl-hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 40px; align-items: center; }
+
+/* top bar: wordmark and actions stay on ONE row (a wrapped cluster used to push "강사 입장" above the bar and break "핸즈온 랩" in two);
+   on phones the header link gives way to the one in the footer / on every topic card */
+.hl-topbar__inner > .hl-brand { flex: none; white-space: nowrap; }
+.ptl-topbar__actions { flex-wrap: nowrap; flex: none; }
+@media (max-width: 560px) {
+  #instructorLink, #challengesLink { display: none; }
+}
+.ptl-hero__copy { display: grid; gap: 20px; justify-items: start; }
+.ptl-hero__actions { margin-top: 12px; }
+.ptl-hero__art { display: grid; gap: 14px; justify-items: end; }
+
+.ptl-mini {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(100%, 320px);
+  padding: 16px 20px 16px 16px;
+  border-radius: 24px;
+  background: var(--hl-surface);
+  box-shadow: var(--hl-shadow-2);
+  animation: ptl-float 5s ease-in-out infinite;
+}
+.ptl-mini:nth-child(2) { margin-right: 36px; animation-delay: -1.6s; }
+.ptl-mini:nth-child(3) { margin-right: 72px; animation-delay: -3.2s; }
+.ptl-mini__ico { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--hl-success-soft); color: var(--hl-success); }
+.ptl-mini__ico--now { background: var(--hl-primary-soft); color: var(--hl-primary); }
+.ptl-mini__ico--lock { background: var(--hl-surface-3); color: var(--hl-ink-3); }
+.ptl-mini__body { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.ptl-mini__title { font-weight: 700; line-height: 1.2; }
+.ptl-mini__sub { font-size: 13px; color: var(--hl-ink-3); line-height: 1.2; }
+@keyframes ptl-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ───────── topic cards ─────────
+   The grid is shared by 1..n topics: `auto-fit` lets the columns share the whole row (a single card is as wide as the row, two cards split it, three
+   make three columns) instead of leaving empty `auto-fill` tracks that squeeze the only card into the first 340px column.
+   Cards never let their content leave the card: every flex/grid child may shrink (min-width: 0) and long words wrap. */
+.ptl-topics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.ptl-topics > .ptl-topic { align-content: start; min-width: 0; }
+.ptl-topics > .ptl-topic:only-child { grid-column: 1 / -1; }
+.ptl-topic > * { min-width: 0; }
+.ptl-topic .hl-topic__title, .ptl-topic .hl-topic__sub { overflow-wrap: anywhere; }
+.ptl-topic__status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ptl-topic__meta-line { display: flex; flex-wrap: wrap; gap: 6px; }
+.ptl-topic__pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; min-width: 0; }
+.ptl-topic__pills > .kit-sec { max-width: 100%; min-width: 0; }
+.ptl-topic .hl-topic__actions { flex-wrap: wrap; }
+.ptl-topic .hl-topic__actions > * { min-width: min(100%, 132px); }
+.ptl-topic__foot { padding-inline: var(--hl-s-3); }
+.ptl-topic__foot a { display: inline-flex; align-items: center; gap: 6px; }
+.ptl-topic__thumb-empty { display: grid; place-items: center; width: 100%; height: 100%; color: var(--hl-primary); }
+.ptl-topic__thumb-empty .hl-icon { width: 44px; height: 44px; }
+.ptl-open-chip[hidden] { display: none; }
+
+/* a lone card on a wide row: picture on the left, text + actions on the right (the picture is the full card height, cropped from the top) */
+@media (min-width: 600px) and (max-width: 899px) {
+  .ptl-topics > .ptl-topic:only-child .hl-topic__thumb { aspect-ratio: 21 / 9; }
+}
+@media (min-width: 900px) {
+  .ptl-topics > .ptl-topic:only-child {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-areas: "thumb body" "thumb actions" "thumb foot";
+    grid-template-rows: auto auto 1fr;
+    column-gap: 36px;
+    row-gap: var(--hl-s-5);
+    padding: 20px 28px 20px 20px;
+    align-items: start;
+  }
+  .ptl-topics > .ptl-topic:only-child .hl-topic__thumb { grid-area: thumb; align-self: stretch; height: 100%; min-height: 280px; aspect-ratio: auto; }
+  .ptl-topics > .ptl-topic:only-child .hl-topic__thumb img { object-position: 50% 0; }
+  .ptl-topics > .ptl-topic:only-child .hl-topic__body { grid-area: body; padding-top: 12px; }
+  .ptl-topics > .ptl-topic:only-child .hl-topic__actions { grid-area: actions; }
+  .ptl-topics > .ptl-topic:only-child .ptl-topic__foot { grid-area: foot; align-self: end; }
+}
+
+.ptl-samples { margin-top: 8px; }
+.ptl-samples > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: var(--hl-r-pill);
+  background: var(--hl-surface-3);
+  color: var(--hl-ink-2);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.ptl-samples > summary::-webkit-details-marker { display: none; }
+.ptl-samples[open] > summary { margin-bottom: 20px; }
+
+.ptl-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.ptl-step { display: grid; gap: 12px; align-content: start; padding: var(--hl-s-6); border-radius: var(--hl-r-lg); background: var(--hl-surface); box-shadow: var(--hl-shadow-1); }
+.ptl-step__no { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 16px; font-weight: 800; color: var(--hl-primary-ink); background: var(--hl-primary-soft); }
+.ptl-step p { color: var(--hl-ink-3); }
+
+.ptl-foot { padding-block: var(--hl-s-8); color: var(--hl-ink-3); font-size: var(--hl-fs-sm); }
+
+@media (max-width: 860px) {
+  .ptl-hero { grid-template-columns: minmax(0, 1fr); }
+  .ptl-hero__art { display: none; }
+  .ptl-steps { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .ptl-hero__actions > .hl-btn { flex: 1 1 100%; }
+}
+
+/* ───────── entry cards (challenges first, then class and instructor) ───────── */
+.ptl-entries { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; }
+.ptl-entries[data-class-mode] { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr); }
+.ptl-entries > [hidden] { display: none; }
+.ptl-entry { display: grid; gap: 10px; align-content: start; min-width: 0; padding: var(--hl-s-6); color: var(--hl-ink); }
+.ptl-entry:hover { text-decoration: none; }
+.ptl-entry > * { min-width: 0; }
+.ptl-entry .hl-card__title, .ptl-entry .hl-card__desc { overflow-wrap: anywhere; }
+.ptl-entry__ico { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; background: var(--hl-primary-soft); color: var(--hl-primary); }
+.ptl-entry__ico .hl-icon { width: 24px; height: 24px; }
+.ptl-entry__chip { justify-self: start; max-width: 100%; }
+.ptl-entry__chip[hidden] { display: none; }
+.ptl-entry__go { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-weight: 700; color: var(--hl-primary); }
+.ptl-entry__go .hl-icon { width: 18px; height: 18px; transition: transform var(--hl-dur-2) var(--hl-ease); }
+.ptl-entry:hover .ptl-entry__go .hl-icon { transform: translateX(3px); }
+.ptl-entry--primary { background: var(--hl-gradient-soft); }
+.ptl-entry--primary .ptl-entry__ico { background: var(--hl-primary); color: var(--hl-on-primary); box-shadow: var(--hl-glow-primary); }
+.ptl-entry--primary .hl-card__desc { color: var(--hl-ink-2); }
+@media (max-width: 860px) {
+  .ptl-entries, .ptl-entries[data-class-mode] { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ───────── open-challenge preview (challenge-only portal): hub cards, each one a link to the hub ───────── */
+.ptl-ch { color: inherit; text-decoration: none; }
+.ptl-ch:hover { text-decoration: none; }
+.ptl-ch-grid .hl-ch-card__body { padding-bottom: 8px; }

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>exam paper (test page)</title>
+    <!-- Test page of the exam paper (tools/exam/paper-shots.mjs, tests/player/exam-paper.test.mjs): draws ONE page of the paper at a given scale, no sign-in, no server.
+         ?pages=all → the 8 bundles of the bank in the order of the original paper (20 questions, like its numbers); ?page=<n> | cover | answers; ?s=<scale> -->
+    <link rel="stylesheet" href="../../assets/player/exam.css" />
+    <style>
+      html, body { margin: 0; background: #7a7a7a; }
+      #holder { width: calc(595.28px * var(--s)); height: calc(841.89px * var(--s)); }
+      #holder > .ex-page { transform: scale(var(--s)); }
+    </style>
+  </head>
+  <body>
+    <div id="holder"></div>
+    <script type="module">
+      import { buildAnswerPages, buildCover, buildPage, composePaper, paginate, paperFontsReady } from '../../assets/player/exam-paper.js';
+      const q = new URLSearchParams(location.search);
+      const scale = Number(q.get('s') || 1);
+      document.documentElement.style.setProperty('--s', String(scale));
+      const bank = await (await fetch('../../labs/ch-copilot-exam/exam/questions.json')).json();
+      const bundles = q.get('bundles') ? q.get('bundles').split(',') : bank.bundles.map((b) => b.id);
+      await paperFontsReady();
+      const { units, questions } = composePaper(bank, bundles);
+      const laid = paginate(units);
+      const pages = new Map([['cover', buildCover({ name: q.get('name') || '', no: q.get('no') || '' })]]);
+      laid.forEach((cols, i) => pages.set(String(i + 2), buildPage(i + 2, cols)));
+      // a sample result (first choice marked everywhere) for the answers page
+      const items = questions.slice(0, 10).map((x, i) => ({ n: x.n, qid: x.id, chosen: i % 3 === 0 ? null : i % 5, answer: (i * 2 + 1) % 5, correct: i % 4 === 0, explanation: '이 해설은 화면 모양을 보기 위한 예시 문장이에요. 실제 해설은 채점한 뒤 서버가 보내 줘요.' }));
+      const result = { correct: items.filter((i) => i.correct).length, total: items.length, score: 15 * items.filter((i) => i.correct).length, items, sources: [{ title: 'Get started writing prompts in Microsoft Copilot (support.microsoft.com)', questions: [1, 2, 3, 4, 9] }, { title: 'Get started with Copilot in Excel / Format data for Copilot in Excel (support.microsoft.com)', questions: [5, 6, 7] }] };
+      const answerPages = buildAnswerPages(result, { best: 45, points: 150, perPoint: 15 }, laid.length + 2);
+      answerPages.forEach((el, i) => pages.set(i === 0 ? 'answers' : `answers${i + 1}`, el));
+      const which = q.get('page') || '2';
+      document.getElementById('holder').append(pages.get(which));
+      document.body.dataset.ready = '1';
+      window.__exam = { pages: [...pages.keys()], questions, count: laid.length };
+    </script>
+  </body>
+</html>

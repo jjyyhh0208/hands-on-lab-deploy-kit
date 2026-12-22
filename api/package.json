@@ -1,0 +1,36 @@
+{
+  "name": "hands-on-lab-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hands-on Lab API — Azure Functions v4 (Node/TypeScript) + Table Storage",
+  "type": "commonjs",
+  "main": "dist/functions/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "sync-labs": "node scripts/sync-labs.mjs",
+    "build": "npm run sync-labs && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "pretest": "npm run sync-labs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev": "npm run build && func start",
+    "dev:local": "npm run sync-labs && tsx src/local/server.ts",
+    "storage": "azurite --silent --location .azurite --skipApiVersionCheck",
+    "smoke:live": "node scripts/live-smoke.mjs",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@azure/data-tables": "^13.3.2",
+    "@azure/functions": "^4.17.1",
+    "@azure/identity": "^4.14.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "azurite": "^3.37.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

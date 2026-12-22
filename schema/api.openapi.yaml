@@ -1,0 +1,1259 @@
+openapi: 3.0.3
+info:
+  title: Hands-on Lab API
+  version: 1.0.0
+  description: >
+    Azure Functions backend contract. Human-readable version: docs/api-contract.md.
+    All timestamps are ISO 8601 UTC. Errors are always { error, code, ...extra }.
+servers:
+  - url: https://<function-app>.azurewebsites.net
+    description: Replace with the Function App origin (window.HL_CONFIG.apiBase)
+tags:
+  - { name: admin }
+  - { name: public }
+  - { name: me }
+  - { name: account, description: 'Accounts (Entra user token). Extension; 404 accounts_disabled when AUTH_MODE is unset.' }
+  - { name: challenges, description: 'Challenges + points (Entra user token).' }
+  - { name: admin-challenges, description: 'Instructor challenge mode (existing admin token).' }
+security: []
+
+paths:
+  /api/admin/login:
+    post:
+      tags: [admin]
+      summary: Exchange the instructor key for an 8h admin session token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [key]
+              properties: { key: { type: string } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/TokenResponse' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  /api/admin/classes:
+    get:
+      tags: [admin]
+      summary: List classes (createdAt desc)
+      security: [{ adminBearer: [] }]
+      parameters:
+        - { name: archived, in: query, required: false, schema: { type: boolean, default: false } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [classes]
+                properties:
+                  classes: { type: array, items: { $ref: '#/components/schemas/Class' } }
+        '401': { $ref: '#/components/responses/Error' }
+    post:
+      tags: [admin]
+      summary: Create a class for a lab (enrollment closed, all gates closed)
+      security: [{ adminBearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title, labId]
+              properties:
+                title: { type: string, minLength: 1, maxLength: 60 }
+                labId: { type: string }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/ClassEnvelope' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /api/admin/classes/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [admin]
+      summary: Class + roster (poll every ~2s)
+      security: [{ adminBearer: [] }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [class, roster, serverTime]
+                properties:
+                  class: { $ref: '#/components/schemas/Class' }
+                  roster: { type: array, items: { $ref: '#/components/schemas/Participant' } }
+                  serverTime: { type: string, format: date-time }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+    patch:
+      tags: [admin]
+      summary: Partial update; gates are merged; archiving also closes enrollment
+      security: [{ adminBearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                title: { type: string, minLength: 1, maxLength: 60 }
+                enrollmentOpen: { type: boolean }
+                archived: { type: boolean }
+                gates: { type: object, additionalProperties: { type: boolean } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ClassEnvelope' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /api/admin/classes/{id}/participants/{pid}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+      - { name: pid, in: path, required: true, schema: { type: string } }
+    delete:
+      tags: [admin]
+      summary: (extension) Remove a participant
+      security: [{ adminBearer: [] }]
+      responses:
+        '204': { description: Removed }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /api/admin/classes/{id}/participants/{pid}/reset:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+      - { name: pid, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [admin]
+      summary: (extension) Reset a participant's progress, misses, hints and raised-hand state (count included)
+      security: [{ adminBearer: [] }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [participant]
+                properties: { participant: { $ref: '#/components/schemas/Participant' } }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /api/admin/classes/{id}/participants/{pid}/help/resolve:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+      - { name: pid, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [admin]
+      summary: (extension) Instructor marks a raised hand as handled (idempotent)
+      description: >
+        If the hand is up, lowers it and sets help.lastResolvedAt to the server time (help.count is kept).
+        If it is already down nothing changes. Allowed on archived classes.
+      security: [{ adminBearer: [] }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [participant]
+                properties: { participant: { $ref: '#/components/schemas/Participant' } }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /api/classes/open:
+    get:
+      tags: [public]
+      summary: Classes currently accepting students (enrollmentOpen && !archived)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [classes]
+                properties:
+                  classes:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, title, labId, labTitle]
+                      properties:
+                        id: { type: string }
+                        title: { type: string }
+                        labId: { type: string }
+                        labTitle: { type: string }
+
+  /api/classes/{id}/join:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [public]
+      summary: Join with a nickname; returns a student token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [nickname]
+              properties: { nickname: { type: string, minLength: 1, maxLength: 20 } }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [token, expiresAt, participant]
+                properties:
+                  token: { type: string }
+                  expiresAt: { type: string, format: date-time }
+                  participant: { $ref: '#/components/schemas/Participant' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+
+  /api/me:
+    get:
+      tags: [me]
+      summary: Snapshot of class gates + my progress (also refreshes lastSeenAt)
+      security: [{ studentBearer: [] }]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Snapshot' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+
+  /api/me/progress:
+    post:
+      tags: [me]
+      summary: Report an event; only the next expected action is accepted (anti-skip)
+      security: [{ studentBearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sectionId, event]
+              properties:
+                sectionId: { type: string }
+                stepId: { type: string, description: Required unless event is sectionComplete }
+                actionIndex: { type: integer, minimum: 0, description: Required unless event is sectionComplete }
+                event: { type: string, enum: [action, miss, hint, sectionComplete] }
+      responses:
+        '200': { description: Updated snapshot, content: { application/json: { schema: { $ref: '#/components/schemas/Snapshot' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '409':
+          description: cursor_mismatch or section_incomplete
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Error'
+                  - type: object
+                    properties:
+                      expected: { $ref: '#/components/schemas/Cursor' }
+                      snapshot: { $ref: '#/components/schemas/Snapshot' }
+
+  /api/me/restart:
+    post:
+      tags: [me]
+      summary: Reset my progress, misses and hints; lowers a raised hand (help.count and lastResolvedAt are kept)
+      security: [{ studentBearer: [] }]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Snapshot' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+
+  /api/me/help:
+    post:
+      tags: [me]
+      summary: Raise or lower my hand (ask the instructor for help)
+      description: >
+        Never affects progress or status; allowed before starting and while the section gate is closed; progress events
+        never lower the hand. Idempotent (same state => 200, not rate limited). Otherwise at most one state change per
+        participant every 3 seconds (HELP_MIN_INTERVAL_MS) => 429 rate_limited with retryAfterSec. Archived class => 403 class_archived.
+      security: [{ studentBearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [raised]
+              properties: { raised: { type: boolean } }
+      responses:
+        '200':
+          description: Current help state
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [help, serverTime]
+                properties:
+                  help: { $ref: '#/components/schemas/Help' }
+                  serverTime: { type: string, format: date-time }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+
+  # ---------------------------------------------------------------------------------------------------------------
+  # Accounts, challenges, points (extension). Human-readable: docs/api-contract.md "계정 · 챌린지 · 포인트".
+  # Every endpoint below answers 404 accounts_disabled when AUTH_MODE is unset; 429 rate_limited per user.
+  # ---------------------------------------------------------------------------------------------------------------
+  /api/account:
+    get:
+      tags: [account]
+      summary: My account (created just-in-time on first call) and points
+      security: [{ userBearer: [] }]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/AccountResponse' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+    patch:
+      tags: [account]
+      summary: Set my nickname (class nickname rules, 1-20 chars; duplicates allowed; email cannot be changed)
+      security: [{ userBearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [nickname]
+              additionalProperties: false
+              properties: { nickname: { type: string, minLength: 1, maxLength: 20 } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/AccountResponse' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [account]
+      summary: Always refused for users - only operators delete users (admin DELETE /api/admin/users/{id})
+      description: Authenticates only, then answers 403 account_delete_disabled. Never reads, creates, or deletes rows (no rate-limit counter either).
+      security: [{ userBearer: [] }]
+      responses:
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { description: 'account_delete_disabled (a valid user token) or forbidden (wrong role)', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '404': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /api/challenges:
+    get:
+      tags: [challenges]
+      summary: Published challenges (order asc, then id) with my state
+      security: [{ userBearer: [] }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [challenges, points, serverTime]
+                properties:
+                  challenges: { type: array, items: { $ref: '#/components/schemas/ChallengeItem' } }
+                  points: { $ref: '#/components/schemas/PointsTotal' }
+                  serverTime: { type: string, format: date-time }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /api/challenges/{id}:
+    parameters:
+      - { $ref: '#/components/parameters/ChallengeId' }
+    get:
+      tags: [challenges]
+      summary: One challenge with my state and the next expected action
+      security: [{ userBearer: [] }]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ChallengeSnapshot' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /api/challenges/{id}/progress:
+    parameters:
+      - { $ref: '#/components/parameters/ChallengeId' }
+    post:
+      tags: [challenges]
+      summary: Report an event; only the next expected action is accepted (same strict rules as /api/me/progress)
+      description: >
+        The response carries `completion` only when this request accepted the LAST action. Points are granted once per
+        challenge via a conditional insert into the point ledger (concurrent or repeated completions yield
+        reason=already_completed). If elapsed time since the first accepted action is below
+        CHALLENGE_MIN_SECONDS_PER_ACTION x (totalActions - 1) the run completes with awarded=false, reason=too_fast and no ledger row.
+      security: [{ userBearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [stepId, actionIndex, event]
+              properties:
+                sectionId: { type: string, description: Optional; must be the challenge's only section when sent }
+                stepId: { type: string }
+                actionIndex: { type: integer, minimum: 0 }
+                event: { type: string, enum: [action, miss, hint] }
+                attempt: { type: string, description: 'Game challenges only: the signed attempt token from POST /game/attempt (required together with question and lane; plain action/miss/hint are refused with judge_required)' }
+                question: { type: integer, description: 'Game challenges only: the id of the question on screen (must be the current one in the attempt order, else question_mismatch)' }
+                lane: { type: integer, minimum: 0, description: 'Game challenges only: the chosen answer (0 .. choices-1). The server judges it; a wrong answer ends the attempt (misses+1, back to round 1) - except in a game with `game.lives` >= 2, where the first `lives - 1` wrong answers of a run are forgiven (misses+1, the run moves on to the next round) and the `lives`-th ends it. Optional only for a game with `game.maxSecondsPerRound`: no lane = no choice in time = a wrong answer with judge.timeout.' }
+                ticket: { type: string, description: 'Only for a game with `game.maxSecondsPerRound`: the round ticket from POST /game/round of THIS round (a lane without a valid, newer-than-the-last-event ticket is refused with round_invalid). Ignored by games without a time limit.' }
+                timeout: { type: boolean, description: 'Only for a game with `game.maxSecondsPerRound`: true = the countdown ran out without a choice (the same wrong answer as a missing lane). Ignored by games without a time limit.' }
+      responses:
+        '200':
+          description: Updated snapshot (+ completion on the last accepted action; + judge for a game challenge)
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/ChallengeSnapshot'
+                  - type: object
+                    properties:
+                      completion: { $ref: '#/components/schemas/Completion' }
+                      judge: { $ref: '#/components/schemas/Judgement' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409':
+          description: cursor_mismatch (expected is null when the run is already finished)
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Error'
+                  - type: object
+                    properties:
+                      expected: { $ref: '#/components/schemas/Cursor' }
+                      snapshot: { $ref: '#/components/schemas/ChallengeSnapshot' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /api/challenges/{id}/game/attempt:
+    parameters:
+      - { $ref: '#/components/parameters/ChallengeId' }
+    post:
+      tags: [challenges]
+      summary: Game challenges only - start a play-through; the server draws the question order (no answers) and signs it
+      description: >
+        The `attempt` token binds user + challenge + order (HMAC, 24 h), and the choice layout when the game shuffles the choices.
+        Send it with every judged round (POST /progress). A game with a bigger question bank than rounds draws `rounds` of its questions per attempt.
+        Answers and explanations are only returned by /progress for a round that was judged (and, for a game whose key says `reveal: after`, only for a right
+        answer). 404 for a challenge that is not a game; 503 game_unavailable when the server has no answer key for this game
+        (or it has fewer questions than totalActions).
+      security: [{ userBearer: [] }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [attempt, order, rounds, serverTime]
+                properties:
+                  attempt: { type: string }
+                  order: { type: array, items: { type: integer }, description: Question ids in the order they are asked }
+                  layout:
+                    type: array
+                    description: 'Only for a game that shuffles the choices: per round the order of the question''s own choices on screen (layout[round][position] = index of the choice); `lane` of /progress is the position'
+                    items: { type: array, items: { type: integer, minimum: 0 } }
+                  rounds: { type: integer, minimum: 1 }
+                  serverTime: { type: string, format: date-time }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /api/challenges/{id}/game/round:
+    parameters:
+      - { $ref: '#/components/parameters/ChallengeId' }
+    post:
+      tags: [challenges]
+      summary: Game challenges with `game.maxSecondsPerRound` only - start the clock of one round; returns a signed round ticket
+      description: >
+        Call it when the countdown of a round starts. The ticket binds user + challenge + attempt + round + question and the server's time now (HMAC, stateless).
+        Send it with the judged round (POST /progress `ticket`). A judged request that arrives more than `maxSeconds` + 4 s after the ticket was issued is a time-out:
+        wrong even when the choice was right (judge.correct false, judge.timeout true, misses+1, back to round 1). A ticket is used once: it must be newer than the run's
+        last event, so a wrong answer or a restart makes older tickets useless. 404 for a challenge that is not a game or has no time limit.
+      security: [{ userBearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [attempt, round, question]
+              properties:
+                attempt: { type: string, description: The signed attempt token from POST /game/attempt }
+                round: { type: integer, minimum: 1, description: 'The round (1-based) whose countdown starts' }
+                question: { type: integer, description: 'The id of the question shown in that round (must be order[round - 1] of the attempt, else question_mismatch)' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ticket, maxSeconds, serverTime]
+                properties:
+                  ticket: { type: string }
+                  maxSeconds: { type: integer, minimum: 3, maximum: 120, description: The limit of one round (the manifest's game.maxSecondsPerRound) }
+                  serverTime: { type: string, format: date-time }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /api/challenges/{id}/restart:
+    parameters:
+      - { $ref: '#/components/parameters/ChallengeId' }
+    post:
+      tags: [challenges]
+      summary: Reset my current run (progress, misses, hints); the completion record and points are kept (idempotent)
+      security: [{ userBearer: [] }]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ChallengeSnapshot' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
+  /api/admin/challenges/stats:
+    get:
+      tags: [admin-challenges]
+      summary: Challenge mode statistics (server may cache up to 30 s)
+      security: [{ adminBearer: [] }]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ChallengeStats' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /api/admin/report:
+    get:
+      tags: [admin-challenges]
+      summary: Anonymous usage report (counts only — no e-mail, nickname or user id)
+      description: Times are KST. The window applies to event times; users are those who joined before the end of the window. Event-based sections are empty (events.available false) until the activity log has records.
+      security: [{ adminBearer: [] }]
+      parameters:
+        - { name: from, in: query, required: false, description: 'KST date YYYY-MM-DD, inclusive', schema: { type: string, pattern: '^\d{4}-\d{2}-\d{2}$' } }
+        - { name: to, in: query, required: false, description: 'KST date YYYY-MM-DD, inclusive; at most 400 days after from', schema: { type: string, pattern: '^\d{4}-\d{2}-\d{2}$' } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/UsageReport' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /api/admin/challenges/{id}:
+    parameters:
+      - { $ref: '#/components/parameters/ChallengeId' }
+    patch:
+      tags: [admin-challenges]
+      summary: (optional extension) Override whether a challenge is published; existing records and points are kept
+      security: [{ adminBearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [published]
+              additionalProperties: false
+              properties: { published: { type: boolean } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [challenge]
+                properties:
+                  challenge:
+                    type: object
+                    required: [id, title, points, published]
+                    properties:
+                      id: { type: string }
+                      title: { type: string }
+                      points: { type: integer }
+                      published: { type: boolean }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /api/admin/users:
+    get:
+      tags: [admin-challenges]
+      summary: Search users by email/nickname (sorted, paged with an opaque cursor); admins are the only role that sees emails
+      security: [{ adminBearer: [] }]
+      parameters:
+        - { name: query, in: query, required: false, schema: { type: string, minLength: 1, maxLength: 100 }, description: Case-insensitive (NFKC) substring of email or nickname }
+        - { name: sort, in: query, required: false, schema: { type: string, enum: [lastSeenAt, createdAt, points, email], default: lastSeenAt } }
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+        - { name: cursor, in: query, required: false, schema: { type: string }, description: nextCursor of the previous page (opaque) }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [users, matched, nextCursor, serverTime]
+                properties:
+                  users: { type: array, items: { $ref: '#/components/schemas/AdminUserSummary' } }
+                  matched: { type: integer, minimum: 0 }
+                  nextCursor: { type: string, nullable: true }
+                  serverTime: { type: string, format: date-time }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /api/admin/users/{id}:
+    parameters:
+      - { $ref: '#/components/parameters/UserId' }
+    get:
+      tags: [admin-challenges]
+      summary: One user with per-challenge progress
+      security: [{ adminBearer: [] }]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/AdminUserDetail' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [admin-challenges]
+      summary: Delete a user's users / challengeprogress / pointledger rows (Entra side untouched)
+      security: [{ adminBearer: [] }]
+      responses:
+        '204': { description: Deleted }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /api/admin/users/{id}/challenges/{cid}/reset:
+    parameters:
+      - { $ref: '#/components/parameters/UserId' }
+      - { name: cid, in: path, required: true, schema: { type: string }, description: Challenge id }
+    post:
+      tags: [admin-challenges]
+      summary: Reset a user's current run for a challenge; optionally revoke the awarded points (idempotent)
+      security: [{ adminBearer: [] }]
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                revokePoints: { type: boolean, default: false, description: 'Also delete the ledger row (points lost; completed becomes false)' }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/AdminUserDetail' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+
+components:
+  parameters:
+    ChallengeId: { name: id, in: path, required: true, schema: { type: string }, description: 'Challenge (lab) id, e.g. ch-copilot-first-prompt' }
+    UserId: { name: id, in: path, required: true, schema: { type: string }, description: 'User id (Entra oid; lowercase GUID)' }
+  securitySchemes:
+    adminBearer: { type: http, scheme: bearer, description: HMAC-signed admin session (8h) }
+    studentBearer: { type: http, scheme: bearer, description: HMAC-signed participant token (7d) }
+    userBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: >
+        Microsoft Entra External ID v2 access token (RS256). Validated against JWKS (iss, aud, tid, exp/nbf with
+        USER_TOKEN_SKEW_SEC skew); userId = oid. AUTH_MODE=dev accepts locally signed test tokens (never in production).
+
+  responses:
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+
+  schemas:
+    Error:
+      type: object
+      required: [error, code]
+      properties:
+        error: { type: string, description: 'Korean, human-readable' }
+        code:
+          type: string
+          enum:
+            - bad_request
+            - invalid_key
+            - unauthorized
+            - token_expired
+            - forbidden
+            - enrollment_closed
+            - gate_closed
+            - class_archived
+            - not_found
+            - nickname_taken
+            - cursor_mismatch
+            - section_incomplete
+            - rate_limited
+            - server_error
+            - accounts_disabled
+            - account_delete_disabled
+            - auth_unavailable
+            - attempt_invalid
+            - attempt_expired
+            - question_mismatch
+            - round_invalid
+            - judge_required
+            - game_unavailable
+        retryAfterSec: { type: integer }
+        sectionId: { type: string }
+      additionalProperties: true
+
+    TokenResponse:
+      type: object
+      required: [token, expiresAt]
+      properties:
+        token: { type: string }
+        expiresAt: { type: string, format: date-time }
+
+    Cursor:
+      type: object
+      nullable: true
+      required: [sectionId, stepId, actionIndex]
+      properties:
+        sectionId: { type: string }
+        stepId: { type: string }
+        actionIndex: { type: integer, minimum: 0 }
+
+    ParticipantStatus:
+      type: string
+      enum: [not_started, working, waiting_gate, ready, finished]
+
+    SectionProgress:
+      type: object
+      required: [doneActions, totalActions, completed]
+      properties:
+        doneActions: { type: integer }
+        totalActions: { type: integer }
+        completed: { type: boolean }
+
+    Help:
+      type: object
+      description: Raised-hand (help request) state. Always present; defaults to { raised:false, count:0 }.
+      required: [raised, count]
+      properties:
+        raised: { type: boolean }
+        since: { type: string, format: date-time, description: Only when raised }
+        sectionId: { type: string, description: Only when raised; cursor section at request time (omitted when the lab was finished) }
+        stepId: { type: string, description: Only when raised; cursor step at request time }
+        count: { type: integer, minimum: 0, description: Cumulative number of times the hand was raised }
+        lastResolvedAt: { type: string, format: date-time, description: When the instructor last marked it handled (not set by self-cancel) }
+
+    Participant:
+      type: object
+      required: [id, nickname, status, joinedAt, cursor, progress, metrics, help]
+      properties:
+        id: { type: string }
+        nickname: { type: string }
+        status: { $ref: '#/components/schemas/ParticipantStatus' }
+        joinedAt: { type: string, format: date-time }
+        cursor: { $ref: '#/components/schemas/Cursor' }
+        help: { $ref: '#/components/schemas/Help' }
+        progress:
+          type: object
+          required: [doneActions, totalActions, percent, sections]
+          properties:
+            doneActions: { type: integer }
+            totalActions: { type: integer }
+            percent: { type: integer, minimum: 0, maximum: 100 }
+            sections: { type: object, additionalProperties: { $ref: '#/components/schemas/SectionProgress' } }
+        metrics:
+          type: object
+          required: [misses, hints, lastSeenAt, currentSectionId, currentStepId, completedSections]
+          properties:
+            misses: { type: integer }
+            hints: { type: integer }
+            lastSeenAt: { type: string, format: date-time }
+            currentSectionId: { type: string, nullable: true }
+            currentStepId: { type: string, nullable: true }
+            completedSections: { type: array, items: { type: string } }
+
+    ClassPublic:
+      type: object
+      required: [id, title, labId, labTitle, labVersion, enrollmentOpen, archived, gates, sections]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        labId: { type: string }
+        labTitle: { type: string }
+        labVersion: { type: string }
+        enrollmentOpen: { type: boolean }
+        archived: { type: boolean }
+        gates: { type: object, additionalProperties: { type: boolean } }
+        sections:
+          type: array
+          items:
+            type: object
+            required: [id, title]
+            properties: { id: { type: string }, title: { type: string } }
+
+    Class:
+      allOf:
+        - $ref: '#/components/schemas/ClassPublic'
+        - type: object
+          required: [createdAt, updatedAt, participantCount, helpCount, statusCounts]
+          properties:
+            createdAt: { type: string, format: date-time }
+            updatedAt: { type: string, format: date-time }
+            participantCount: { type: integer }
+            helpCount: { type: integer, minimum: 0, description: Number of students whose hand is currently raised }
+            statusCounts:
+              type: object
+              properties:
+                not_started: { type: integer }
+                working: { type: integer }
+                waiting_gate: { type: integer }
+                ready: { type: integer }
+                finished: { type: integer }
+
+    ClassEnvelope:
+      type: object
+      required: [class]
+      properties: { class: { $ref: '#/components/schemas/Class' } }
+
+    Snapshot:
+      type: object
+      required: [serverTime, class, participant]
+      properties:
+        serverTime: { type: string, format: date-time }
+        class: { $ref: '#/components/schemas/ClassPublic' }
+        participant: { $ref: '#/components/schemas/Participant' }
+
+    # ---- accounts / challenges / points (extension) -------------------------------------------------------------
+    User:
+      type: object
+      description: The caller's own account. Never exposed to other users; admins see AdminUserSummary/Detail.
+      required: [id, email, nickname, createdAt, lastLoginAt]
+      properties:
+        id: { type: string, description: Entra oid (lowercase GUID) }
+        email: { type: string, nullable: true, description: 'From a verified token claim only (email, else preferred_username); null when absent' }
+        nickname: { type: string, nullable: true, minLength: 1, maxLength: 20, description: null until set; duplicates allowed }
+        createdAt: { type: string, format: date-time }
+        lastLoginAt: { type: string, format: date-time }
+
+    Points:
+      type: object
+      required: [total, challengesCompleted]
+      properties:
+        total: { type: integer, minimum: 0 }
+        challengesCompleted: { type: integer, minimum: 0, description: 'Completed challenges (a game challenge counts only at a full score)' }
+
+    PointsTotal:
+      type: object
+      required: [total]
+      properties:
+        total: { type: integer, minimum: 0 }
+
+    AccountResponse:
+      type: object
+      required: [user, points, serverTime]
+      properties:
+        user: { $ref: '#/components/schemas/User' }
+        points: { $ref: '#/components/schemas/Points' }
+        serverTime: { type: string, format: date-time }
+
+    ChallengeState:
+      type: object
+      description: >
+        Current run progress plus the completion record. completed is true iff the point ledger has a row (stays true while redoing).
+        GAME challenges keep a BEST SCORE in that row instead: completed is true only at a full score, a partial score is in_progress
+        with bestRounds/bestPoints, and percent is the best run (see docs/game-challenge.md).
+      required: [status, doneActions, percent, completed, pointsAwarded, runFinished]
+      properties:
+        status: { type: string, enum: [not_started, in_progress, completed] }
+        doneActions: { type: integer, minimum: 0, description: Actions finished in the CURRENT run (0 after restart) }
+        percent: { type: integer, minimum: 0, maximum: 100 }
+        completed: { type: boolean }
+        completedAt: { type: string, format: date-time, description: Only when completed (first completion; a game - the time of the full score) }
+        pointsAwarded: { type: integer, minimum: 0, description: Points recorded in the ledger for this challenge (0 when none; a game - the best score) }
+        runFinished: { type: boolean, description: The current run reached the last action (also true after a too_fast completion) }
+        bestRounds: { type: integer, minimum: 0, description: 'Game challenges only: rounds the best run got right' }
+        bestPoints: { type: integer, minimum: 0, description: 'Game challenges only: the best score = points in the ledger = floor(points x bestRounds / rounds); only ever raised' }
+
+    ChallengeItem:
+      type: object
+      description: Static fields mirror labs/index.json (thumbnail/viewport are read from the manifest). Defaults - subtitle/summary "", tags [], order 9999.
+      required: [id, title, subtitle, summary, order, points, estMinutes, tags, totalActions, state]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        subtitle: { type: string }
+        summary: { type: string, maxLength: 140 }
+        order: { type: integer, description: Sort key inside a category (smaller first) }
+        category: { type: string, pattern: '^[a-z0-9][a-z0-9-]{0,31}$', description: 'Hub/instructor section id from the manifest (copilot-cowork | code-runtime | studio-agent365 | quiz). Present only when the manifest has it; the server checks the shape only, so a newer id may appear - screens file unknown ids under "기타".' }
+        points: { type: integer, minimum: 1, maximum: 1000 }
+        estMinutes: { type: integer, minimum: 5, maximum: 30 }
+        tags: { type: array, maxItems: 5, items: { type: string, maxLength: 20 } }
+        totalActions: { type: integer, minimum: 1 }
+        state: { $ref: '#/components/schemas/ChallengeState' }
+
+    ChallengeSnapshot:
+      type: object
+      required: [challenge, cursor, points, serverTime]
+      properties:
+        challenge: { $ref: '#/components/schemas/ChallengeItem' }
+        cursor: { $ref: '#/components/schemas/Cursor' }
+        points: { $ref: '#/components/schemas/PointsTotal' }
+        serverTime: { type: string, format: date-time }
+
+    Judgement:
+      type: object
+      description: >
+        Game challenges only - the server's verdict on the round that was just sent. answer/explanation belong to that question only.
+        A wrong answer carries the right choice and an explanation that ends with why the picked choice is not it, plus `study` (small print: where
+        to read more) when the question has one. A game whose key says `reveal: after` sends answer/explanation only with a right answer (or to someone
+        who already owns the points); a wrong answer then carries `study` and no answer.
+      required: [correct]
+      properties:
+        correct: { type: boolean }
+        timeout: { type: boolean, description: 'true only when the round was lost to the clock (game.maxSecondsPerRound): no choice in time, or the request came after max + 4 s. `correct` is then false and the answer/explanation are told like for any wrong answer (without a "why not" line: nothing was picked).' }
+        answer: { type: integer, minimum: 0, description: The right choice (lane = position on screen) of that question }
+        explanation: { type: string }
+        study: { type: string, description: 'On a wrong answer, a pointer to the challenge/step that covers the question (the only content of a wrong answer when the key says reveal: after)' }
+        wrong: { type: integer, minimum: 0, description: 'Only for a game with `game.lives` >= 2: the wrong answers of the run in progress so far, this one included.' }
+        ended: { type: boolean, description: 'Only for a game with `game.lives` >= 2: true when this verdict ended the run (the `lives`-th wrong answer: back to round 1); false on a right answer and on a forgiven wrong answer (the run goes on with the next round).' }
+
+    Completion:
+      type: object
+      description: Present only on the response to the request that accepted the last action.
+      required: [completed, firstTime, awarded, pointsAwarded, totalPoints]
+      properties:
+        completed: { type: boolean, enum: [true] }
+        firstTime: { type: boolean, description: This request created the ledger row and granted the points (same as awarded) }
+        awarded: { type: boolean }
+        pointsAwarded: { type: integer, minimum: 0, description: Newly granted by this request (0 when awarded is false) }
+        totalPoints: { type: integer, minimum: 0, description: The user's point total after this request }
+        reason: { type: string, enum: [already_completed, too_fast], description: Only when awarded is false }
+
+    ChallengeStats:
+      type: object
+      required: [users, challenges, pointsDistribution, serverTime]
+      properties:
+        users:
+          type: object
+          required: [total, activeLast7d]
+          properties:
+            total: { type: integer, minimum: 0 }
+            activeLast7d: { type: integer, minimum: 0, description: Users with lastSeenAt within 7 days }
+        challenges:
+          type: array
+          items:
+            type: object
+            required: [id, title, points, published, started, completed, completionRate, avgSeconds]
+            properties:
+              id: { type: string }
+              title: { type: string }
+              points: { type: integer }
+              published: { type: boolean }
+              started: { type: integer, minimum: 0, description: Users with at least one accepted action ever }
+              completed: { type: integer, minimum: 0, description: Ledger rows }
+              completionRate: { type: number, minimum: 0, maximum: 1, description: 'completed / started (0 when started is 0); 3 decimals' }
+              avgSeconds: { type: integer, nullable: true, description: Mean durationSec of awarded runs; null without completions }
+              p50Seconds: { type: integer, nullable: true, description: Median durationSec; may be omitted }
+              game: { type: boolean, description: 'Game challenges only: completed / completionRate / avgSeconds / p50Seconds then count FULL scores only' }
+              scored: { type: integer, minimum: 0, description: 'Game challenges only: users with a best score (ledger row)' }
+              avgBestPoints: { type: integer, nullable: true, description: 'Game challenges only: mean best points of those users' }
+        pointsDistribution:
+          type: object
+          required: [totalPointsAwarded, buckets]
+          properties:
+            totalPointsAwarded: { type: integer, minimum: 0 }
+            buckets:
+              type: array
+              description: Fixed buckets 0, 1-49, 50-99, 100-199, 200-499, 500+ (min/max inclusive; max null for the last)
+              items:
+                type: object
+                required: [label, min, max, users]
+                properties:
+                  label: { type: string }
+                  min: { type: integer }
+                  max: { type: integer, nullable: true }
+                  users: { type: integer, minimum: 0 }
+        serverTime: { type: string, format: date-time }
+
+    UsageReport:
+      type: object
+      required: [version, generatedAt, generatedAtKst, timezone, period, totals, summary, timeline, hourly, challenges, categories, quiz, questions, distributions, events]
+      properties:
+        version: { type: integer, enum: [1] }
+        generatedAt: { type: string, format: date-time }
+        generatedAtKst: { type: string, description: 'YYYY-MM-DD HH:mm, Korean time' }
+        timezone: { type: string, enum: [Asia/Seoul] }
+        period:
+          type: object
+          required: [from, to, firstActivity, lastActivity]
+          properties:
+            from: { type: string, nullable: true }
+            to: { type: string, nullable: true }
+            firstActivity: { type: string, nullable: true, description: 'KST date of the first sign-up / start / completion in the window' }
+            lastActivity: { type: string, nullable: true }
+        totals:
+          type: object
+          required: [users, joined, participants, participationRate, completions, avgCompleted, avgPoints, pointsAwarded, prizesReceived, prizesPending]
+          properties:
+            users: { type: integer, minimum: 0, description: Users who joined before the end of the window }
+            joined: { type: integer, minimum: 0, description: Users who joined inside the window }
+            participants: { type: integer, minimum: 0, description: Users who started (or scored) at least once inside the window }
+            participationRate: { type: number, minimum: 0, maximum: 1 }
+            completions: { type: integer, minimum: 0, description: 'Finished runs; game and exam challenges count full scores only' }
+            avgCompleted: { type: number, description: Completions per user (1 decimal) }
+            avgPoints: { type: number, description: Points per user (1 decimal) }
+            pointsAwarded: { type: integer, minimum: 0 }
+            prizesReceived: { type: integer, minimum: 0 }
+            prizesPending: { type: integer, minimum: 0 }
+        summary:
+          type: object
+          description: 'The "핵심 성과 요약" card at the top of the report screen (added later; an older server does not send it). One number per metric — no per-person rows, and the best score has no owner. Participants = people who started or scored at least once inside the window (= totals.participants).'
+          required: [participants, signups, playUsers, avgPlaySeconds, avgChallengeSeconds, avgPoints, maxPoints, maxPossiblePoints, avgCompletedPerUser, challengeCount, tiers]
+          properties:
+            participants: { type: integer, minimum: 0, description: Same as totals.participants }
+            signups: { type: integer, minimum: 0, description: Same as totals.users (everyone who joined before the end of the window) }
+            playUsers: { type: integer, minimum: 0, description: People with at least one finished challenge (click run, full score) that has a duration; the base of the two play-time averages }
+            avgPlaySeconds: { type: integer, nullable: true, description: 'Average over playUsers of the sum of the durations of the challenges one person finished (pointledger.durationSec, seconds). Leaves out unfinished attempts and waiting time; a game row is the duration of the run that set its best score.' }
+            avgChallengeSeconds: { type: integer, nullable: true, description: Average duration of one finished challenge (seconds) }
+            avgPoints: { type: number, nullable: true, description: 'Average of the ledger-summed points of one participant (1 decimal); null without participants' }
+            maxPoints: { type: integer, nullable: true, description: 'Highest ledger-summed points of one participant; a bare number, no owner' }
+            maxPossiblePoints: { type: integer, minimum: 0, description: Points of every published challenge added up }
+            avgCompletedPerUser: { type: number, nullable: true, description: totals.completions / participants (1 decimal) }
+            challengeCount: { type: integer, minimum: 0, description: Published challenges }
+            tiers:
+              type: array
+              description: 'One entry per step (800, 1600, 2000), ascending. Cumulative: a participant with 2,000 points is in every step; the bound is inclusive.'
+              items:
+                type: object
+                required: [min, users, share]
+                properties:
+                  min: { type: integer, minimum: 0 }
+                  users: { type: integer, minimum: 0, description: Participants whose total points are at least min }
+                  share: { type: number, minimum: 0, maximum: 1, description: users / participants (0 without participants) }
+          type: object
+          required: [unit, buckets]
+          properties:
+            unit: { type: string, enum: [hour, day], description: 'hour up to 72 h, else day' }
+            buckets:
+              type: array
+              items:
+                type: object
+                required: [t, signups, starts, completes]
+                properties:
+                  t: { type: string, description: 'KST wall clock: YYYY-MM-DD (day) or YYYY-MM-DDTHH (hour)' }
+                  signups: { type: integer, minimum: 0 }
+                  starts: { type: integer, minimum: 0 }
+                  completes: { type: integer, minimum: 0 }
+        hourly:
+          type: object
+          required: [days]
+          description: Always 24 hourly slots per KST day (index = KST hour 0..23). The screen shows one day or adds all days up per hour.
+          properties:
+            days:
+              type: array
+              description: Every KST day of the window with a sign-up, start, completion or login, oldest first
+              items:
+                type: object
+                required: [date, signups, starts, completes, access]
+                properties:
+                  date: { type: string, pattern: '^\d{4}-\d{2}-\d{2}$' }
+                  signups: { type: array, minItems: 24, maxItems: 24, items: { type: integer, minimum: 0 } }
+                  starts: { type: array, minItems: 24, maxItems: 24, items: { type: integer, minimum: 0 } }
+                  completes: { type: array, minItems: 24, maxItems: 24, items: { type: integer, minimum: 0 }, description: Same rule as totals.completions }
+                  access: { type: array, minItems: 24, maxItems: 24, items: { type: integer, minimum: 0 }, description: Distinct people with a login line in that hour (all 0 without the activity log) }
+        categories:
+          type: array
+          description: 'The four hub categories in screen order (also with nothing in them) and, when it has a challenge or a record, "other" (no / unknown category, or a challenge that left the manifest). The sum of completions is totals.completions.'
+          items:
+            type: object
+            required: [id, label, challengeIds, challengeCount, completions, completionShare, completedUsers, startedUsers, scoredUsers, completionRate, pointsAwarded, avgPerChallenge, avgCompletionRate]
+            properties:
+              id: { type: string, description: 'copilot-cowork | code-runtime | studio-agent365 | quiz | other' }
+              label: { type: string }
+              challengeIds: { type: array, items: { type: string }, description: Ids of the entries of challenges that belong here (hub order) }
+              challengeCount: { type: integer, minimum: 0, description: challengeIds plus ids that have records but are not in the manifest any more }
+              completions: { type: integer, minimum: 0, description: 'Finished runs (click) or full scores (game, exam)' }
+              completionShare: { type: number, minimum: 0, maximum: 1, description: completions / totals.completions }
+              completedUsers: { type: integer, minimum: 0 }
+              startedUsers: { type: integer, minimum: 0 }
+              scoredUsers: { type: integer, minimum: 0, description: People with a ledger row here (finished or any score) }
+              completionRate: { type: number, minimum: 0, maximum: 1, description: completedUsers / startedUsers }
+              pointsAwarded: { type: integer, minimum: 0 }
+              avgPerChallenge: { type: number, nullable: true, description: 'completions / challengeCount (1 decimal); null without challenges' }
+              avgCompletionRate: { type: number, minimum: 0, maximum: 1, description: completions / (challengeCount × startedUsers) }
+        quiz:
+          type: object
+          required: [maxPoints, participants, avgPoints, distribution]
+          description: Points of one person added over all quiz-category challenges (per-challenge scores are in challenges[].score)
+          properties:
+            maxPoints: { type: integer, minimum: 0 }
+            participants: { type: integer, minimum: 0 }
+            avgPoints: { type: number, nullable: true }
+            distribution:
+              type: array
+              description: '0, then up to five equal steps of maxPoints; empty without quiz challenges'
+              items:
+                type: object
+                required: [label, min, max, users]
+                properties: { label: { type: string }, min: { type: integer }, max: { type: integer }, users: { type: integer, minimum: 0 } }
+        challenges:
+          type: array
+          description: In hub order; an unpublished challenge without records is left out
+          items:
+            type: object
+            required: [id, title, kind, points, published, total, started, completed, completionRate, avgSeconds, p50Seconds, popularityRank, dropoff, score]
+            properties:
+              id: { type: string }
+              title: { type: string }
+              kind: { type: string, enum: [click, game, exam] }
+              points: { type: integer }
+              published: { type: boolean }
+              total: { type: integer, description: Actions of a run (click) or rounds / questions (game, exam) }
+              started: { type: integer, minimum: 0 }
+              completed: { type: integer, minimum: 0 }
+              completionRate: { type: number, minimum: 0, maximum: 1 }
+              avgSeconds: { type: integer, nullable: true }
+              p50Seconds: { type: integer, nullable: true }
+              popularityRank: { type: integer, nullable: true, description: 1 = most started; null while nobody started it }
+              dropoff:
+                nullable: true
+                description: 'Click challenges only: where runs that did not finish stand now (share of the run done: 0~25, 25~50, 50~75, 75~100 %)'
+                type: array
+                items:
+                  type: object
+                  required: [label, min, max, users]
+                  properties: { label: { type: string }, min: { type: integer }, max: { type: integer }, users: { type: integer, minimum: 0 } }
+              score:
+                nullable: true
+                description: Game and exam only — best score per person (0 = started, never scored)
+                type: object
+                required: [total, avg, distribution, perfect, perfectRate]
+                properties:
+                  total: { type: integer }
+                  avg: { type: number, nullable: true }
+                  distribution: { type: array, items: { type: object, required: [score, users], properties: { score: { type: integer }, users: { type: integer, minimum: 0 } } } }
+                  perfect: { type: integer, minimum: 0 }
+                  perfectRate: { type: number, minimum: 0, maximum: 1 }
+        questions:
+          type: array
+          description: Wrong-answer ranking from the activity events (empty without events); highest wrong rate first
+          items:
+            type: object
+            required: [challengeId, challengeTitle, qid, label, attempts, wrong, wrongRate, rank]
+            properties:
+              challengeId: { type: string }
+              challengeTitle: { type: string }
+              qid: { type: integer }
+              label: { type: string, description: '"문제 N"' }
+              attempts: { type: integer, minimum: 0 }
+              wrong: { type: integer, minimum: 0 }
+              wrongRate: { type: number, minimum: 0, maximum: 1 }
+              rank: { type: integer, minimum: 1 }
+        distributions:
+          type: object
+          required: [completed, points]
+          properties:
+            completed: { type: array, description: 'Users by number of completed challenges (0 … at most 20, the last bar is "or more")', items: { type: object, required: [count, users], properties: { count: { type: integer }, users: { type: integer, minimum: 0 } } } }
+            points: { type: array, description: Same six buckets as the stats, items: { type: object, required: [label, min, max, users], properties: { label: { type: string }, min: { type: integer }, max: { type: integer, nullable: true }, users: { type: integer, minimum: 0 } } } }
+        events:
+          type: object
+          required: [available, count, since, incomplete, dailyAccess, returning, retries, plays]
+          properties:
+            available: { type: boolean, description: false while the activity log has no record in the window }
+            count: { type: integer, minimum: 0 }
+            since: { type: string, nullable: true, description: 'KST YYYY-MM-DD HH:mm of the first log line in the window' }
+            incomplete: { type: boolean, description: 'Records of the window are older than the first log line: answers, logins and retries before `since` were not recorded' }
+            dailyAccess: { type: array, items: { type: object, required: [date, users, logins], properties: { date: { type: string }, users: { type: integer }, logins: { type: integer } } } }
+            returning: { type: object, required: [loginUsers, returningUsers], properties: { loginUsers: { type: integer }, returningUsers: { type: integer, description: Users who logged in on two or more days } } }
+            retries: { type: array, items: { type: object, required: [challengeId, challengeTitle, runStarts, users, retryUsers], properties: { challengeId: { type: string }, challengeTitle: { type: string }, runStarts: { type: integer }, users: { type: integer }, retryUsers: { type: integer, description: Users who started it two or more times } } } }
+            plays: { type: array, items: { type: object, required: [challengeId, challengeTitle, kind, plays, avgScore, perfect, over, examDone], properties: { challengeId: { type: string }, challengeTitle: { type: string }, kind: { type: string, enum: [click, game, exam] }, plays: { type: integer }, avgScore: { type: number, nullable: true }, perfect: { type: integer }, over: { type: integer }, examDone: { type: integer } } } }
+
+    AdminUserSummary:
+      type: object
+      required: [id, email, nickname, totalPoints, completedChallenges, lastSeenAt, createdAt]
+      properties:
+        id: { type: string }
+        email: { type: string, nullable: true }
+        nickname: { type: string, nullable: true }
+        totalPoints: { type: integer, minimum: 0 }
+        completedChallenges: { type: array, items: { type: string } }
+        lastSeenAt: { type: string, format: date-time }
+        createdAt: { type: string, format: date-time }
+
+    AdminUserChallenge:
+      type: object
+      required: [id, title, points, published, state, misses, hints]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        points: { type: integer }
+        published: { type: boolean }
+        state: { $ref: '#/components/schemas/ChallengeState' }
+        misses: { type: integer, minimum: 0, description: Current run }
+        hints: { type: integer, minimum: 0, description: Current run }
+        startedAt: { type: string, format: date-time, description: First time any action was accepted }
+        lastEventAt: { type: string, format: date-time }
+        durationSec: { type: integer, minimum: 0, description: Duration of the awarded run (only when completed) }
+
+    AdminUserDetail:
+      type: object
+      required: [user, points, challenges, serverTime]
+      properties:
+        user:
+          allOf:
+            - $ref: '#/components/schemas/User'
+            - type: object
+              required: [lastSeenAt]
+              properties:
+                lastSeenAt: { type: string, format: date-time }
+        points: { $ref: '#/components/schemas/Points' }
+        challenges:
+          type: array
+          description: All published challenges plus any challenge the user has records for (even if unpublished)
+          items: { $ref: '#/components/schemas/AdminUserChallenge' }
+        serverTime: { type: string, format: date-time }
